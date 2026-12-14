@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/app_config.h"
 #include "core/lang_loader.h"
 #include "core/skin_loader.h"
 #include "telemetry/hwmon_monitor.h"
@@ -11,13 +12,24 @@
 #include <QString>
 #include <QWidget>
 
+#include <string>
+#include <vector>
+
 namespace tm_linux {
+
+struct PluginItemSnapshot {
+    std::string plugin_id;
+    std::string item_id;
+    std::string label;
+    std::string value;
+};
 
 struct MonitorSnapshot {
     NetSpeedSample net;
     SystemSample sys;
     HardwareSample hw;
     uint64_t today_total_kib = 0;
+    std::vector<PluginItemSnapshot> plugin_items;
 };
 
 class FloatingWindow : public QWidget {
@@ -28,12 +40,15 @@ public:
 
     void SetSkin(const SkinData& skin);
     void SetLanguage(const LanguagePack& lang);
+    void ApplyConfig(const AppConfig& config);
     void SetShowMoreInfo(bool show_more);
     bool ShowMoreInfo() const { return show_more_info_; }
 
     void UpdateSnapshot(const MonitorSnapshot& snapshot);
 
-    static QString FormatSpeed(double bytes_per_sec);
+    static QString FormatSpeed(double bytes_per_sec,
+                               SpeedUnitMode mode = SpeedUnitMode::AutoBytes,
+                               bool short_unit = false);
     static QString FormatTrafficKib(uint64_t kib);
 
 signals:
@@ -51,11 +66,13 @@ protected:
 
 private:
     void RefreshGeometry();
+    QPoint SnapPosition(const QPoint& pos) const;
     QString LabelForItem(DisplayItem item) const;
     QString ValueForItem(DisplayItem item) const;
 
     SkinData skin_;
     LanguagePack lang_;
+    AppConfig config_;
     MonitorSnapshot snapshot_;
     bool show_more_info_ = true;
 

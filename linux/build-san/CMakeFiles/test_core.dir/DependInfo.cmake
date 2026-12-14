@@ -8,6 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "" "test_core_autogen/timestamp" "custom" "test_core_autogen/deps"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_core_autogen/mocs_compilation.cpp" "CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp" "CMakeFiles/test_core.dir/tests/test_core.cpp.o" "gcc" "CMakeFiles/test_core.dir/tests/test_core.cpp.o.d"
   "" "test_core" "gcc" "CMakeFiles/test_core.dir/link.d"
   )

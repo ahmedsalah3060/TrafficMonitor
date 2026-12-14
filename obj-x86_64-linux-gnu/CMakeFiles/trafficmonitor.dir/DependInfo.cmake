@@ -10,8 +10,12 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "" "trafficmonitor_autogen/timestamp" "custom" "trafficmonitor_autogen/deps"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/mocs_compilation.cpp" "CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o.d"
   "" "trafficmonitor" "gcc" "CMakeFiles/trafficmonitor.dir/link.d"

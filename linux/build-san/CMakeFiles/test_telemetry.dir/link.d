@@ -4,6 +4,7 @@ test_telemetry: \
   /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o \
   /usr/lib/gcc/x86_64-linux-gnu/16/libasan_preinit.o \
   /usr/lib/gcc/x86_64-linux-gnu/16/libasan.so \
+  CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o \
   CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o \
   libtm_telemetry.a \
   /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/libdl.a \
@@ -49,6 +50,8 @@ test_telemetry: \
 /usr/lib/gcc/x86_64-linux-gnu/16/libasan_preinit.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/16/libasan.so:
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o:
 

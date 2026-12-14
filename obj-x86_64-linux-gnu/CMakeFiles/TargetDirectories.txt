@@ -1,5 +1,9 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_telemetry.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_core.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_battery.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_local_ip.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_demo.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_platform.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/trafficmonitor.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/Experimental.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/Nightly.dir
@@ -31,6 +35,9 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/ContinuousSubmit.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_telemetry.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_core.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_platform.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_bad_abi.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_plugins.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/edit_cache.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/rebuild_cache.dir
@@ -38,9 +45,17 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/install.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/install/local.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/install/strip.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_platform_autogen_timestamp_deps.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_platform_autogen.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/trafficmonitor_autogen.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_telemetry_autogen_timestamp_deps.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_telemetry_autogen.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_core_autogen_timestamp_deps.dir
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_core_autogen.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_platform_autogen_timestamp_deps.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_platform_autogen.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_bad_abi_autogen_timestamp_deps.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/tm_plugin_bad_abi_autogen.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_plugins_autogen_timestamp_deps.dir
+/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/test_plugins_autogen.dir

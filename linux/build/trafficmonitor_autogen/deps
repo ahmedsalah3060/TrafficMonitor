@@ -3,18 +3,35 @@ trafficmonitor_autogen/timestamp: \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/4.3.4/CMakeCXXCompiler.cmake \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/4.3.4/CMakeSystem.cmake \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/moc_predefs.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.h \
 	/usr/include/alloca.h \
@@ -326,11 +343,18 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
 	/usr/include/x86_64-linux-gnu/gnu/stubs.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QElapsedTimer \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint \
-	/usr/include/x86_64-linux-gnu/qt6/QtCore/QSettings \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q20bit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q20functional.h \
@@ -340,7 +364,9 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qabstracteventdispatcher.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractitemmodel.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qalloc.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h \
@@ -357,6 +383,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcheckedint_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare.h \
@@ -369,8 +396,10 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdeadlinetimer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qelapsedtimer.h \
@@ -387,18 +416,22 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qitemselectionmodel.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qline.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qlogging.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmalloc.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmargins.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmath.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qminmax.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h \
@@ -413,10 +446,10 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qregularexpression.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedpointer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qscopeguard.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qset.h \
-	/usr/include/x86_64-linux-gnu/qt6/QtCore/qsettings.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h \
@@ -460,8 +493,10 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtversionchecks.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h \
@@ -473,6 +508,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfont.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontdatabase.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontmetrics.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontvariableaxis.h \
@@ -481,23 +517,80 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpalette.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpicture.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpolygon.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocument.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtransform.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvalidator.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QCheckBox \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QComboBox \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDialog \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QFontComboBox \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QKeySequenceEdit \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QListWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMenu \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSystemTrayIcon \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTableWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemdelegate.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractscrollarea.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractslider.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractspinbox.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qcheckbox.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qcombobox.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qdialog.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qfontcombobox.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qframe.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qkeysequenceedit.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlabel.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistwidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmenu.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qrubberband.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsizepolicy.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qslider.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qspinbox.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyle.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyleoption.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsystemtrayicon.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabbar.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtableview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtablewidget.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabwidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgets-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsexports.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsglobal.h \
@@ -623,6 +716,15 @@ trafficmonitor_autogen/timestamp: \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargetsPrecheck.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargetsPrecheck.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \
@@ -661,17 +763,22 @@ trafficmonitor_autogen/timestamp: \
 	/usr/share/cmake-4.3/Modules/CTestUseLaunchers.cmake \
 	/usr/share/cmake-4.3/Modules/CheckCXXCompilerFlag.cmake \
 	/usr/share/cmake-4.3/Modules/CheckCXXSourceCompiles.cmake \
+	/usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake \
 	/usr/share/cmake-4.3/Modules/CheckIncludeFileCXX.cmake \
 	/usr/share/cmake-4.3/Modules/CheckLibraryExists.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/GNU.cmake \
 	/usr/share/cmake-4.3/Modules/DartConfiguration.tcl.in \
+	/usr/share/cmake-4.3/Modules/FindFontconfig.cmake \
+	/usr/share/cmake-4.3/Modules/FindFreetype.cmake \
 	/usr/share/cmake-4.3/Modules/FindOpenGL.cmake \
 	/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake \
 	/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake \
+	/usr/share/cmake-4.3/Modules/FindPkgConfig.cmake \
 	/usr/share/cmake-4.3/Modules/FindThreads.cmake \
 	/usr/share/cmake-4.3/Modules/FindVulkan.cmake \
+	/usr/share/cmake-4.3/Modules/FindX11.cmake \
 	/usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake \
 	/usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake \
 	/usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake \
@@ -689,5 +796,6 @@ trafficmonitor_autogen/timestamp: \
 	/usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake \
 	/usr/share/cmake-4.3/Modules/Platform/Linux.cmake \
 	/usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake \
+	/usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake \
 	/usr/share/cmake-4.3/Templates/CTestScript.cmake.in \
 	/usr/bin/cmake

@@ -1,24 +1,30 @@
 #pragma once
 
+#include "core/alert_engine.h"
+#include "core/app_config.h"
 #include "core/history_store.h"
 #include "core/lang_loader.h"
 #include "core/paths.h"
+#include "core/plugin_manager.h"
 #include "core/skin_loader.h"
+#include "core/update_checker.h"
+#include "platform/dbus_service.h"
+#include "platform/fullscreen_detector.h"
+#include "platform/hotkey_manager.h"
 #include "telemetry/hwmon_monitor.h"
 #include "telemetry/net_monitor.h"
 #include "telemetry/sys_monitor.h"
 #include "ui/autostart.h"
 #include "ui/floating_window.h"
+#include "ui/taskbar_window.h"
 
 #include <QElapsedTimer>
 #include <QMenu>
 #include <QObject>
-#include <QSettings>
 #include <QSystemTrayIcon>
 #include <QTimer>
 
 #include <filesystem>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -36,13 +42,22 @@ public:
     void Start();
     void SaveState();
 
-private slots:
-    void OnTick();
-    void ShowContextMenu(const QPoint& global_pos);
+public slots:
+    void ShowOptionsDialog();
+    void ShowConnectionDetailsDialog();
     void ShowHistoryDialog();
+    void CheckForUpdates(bool user_initiated = true);
     void ShowAboutDialog();
 
+private slots:
+    void OnTick();
+    void OnHotkeyTriggered(HotkeyAction action);
+    void ShowContextMenu(const QPoint& global_pos);
+
 private:
+    void ApplyConfig(const AppConfig& new_config);
+    void RegisterHotkeys();
+    void SendDesktopNotification(const QString& title, const QString& body);
     void RebuildMenu();
     void ApplySkinByName(const std::string& skin_name);
     void ApplyLanguageByFile(const std::string& lang_filename);
@@ -52,24 +67,31 @@ private:
     AppPaths paths_;
     std::filesystem::path fallback_assets_root_;
     AutostartManager autostart_;
-    std::unique_ptr<QSettings> settings_;
+    std::filesystem::path config_path_;
+    AppConfig config_;
 
     NetMonitor net_monitor_;
     SysMonitor sys_monitor_;
     HwmonMonitor hwmon_monitor_;
     HistoryStore history_store_;
+    PluginManager plugin_manager_;
+    AlertEngine alert_engine_;
+    UpdateChecker update_checker_;
+    bool update_check_user_initiated_ = false;
     std::filesystem::path history_path_;
 
     std::vector<std::filesystem::path> available_skins_;
     std::vector<std::filesystem::path> available_langs_;
-    std::string active_skin_name_;
-    std::string active_lang_file_;
-    std::string selected_interface_;
 
     SkinData current_skin_;
     LanguagePack current_lang_;
 
     FloatingWindow window_;
+    TaskbarWindow taskbar_window_;
+    DbusTelemetryService dbus_service_;
+    FullscreenDetector fullscreen_detector_;
+    HotkeyManager hotkey_manager_;
+    bool hidden_by_fullscreen_ = false;
     QSystemTrayIcon tray_icon_;
     QMenu menu_;
     QTimer poll_timer_;

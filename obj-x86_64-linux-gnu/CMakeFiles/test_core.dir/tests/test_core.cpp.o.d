@@ -1,7 +1,9 @@
 CMakeFiles/test_core.dir/tests/test_core.cpp.o: \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp \
  /usr/include/stdc-predef.h \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
  /usr/include/c++/16/cstdint \
  /usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h \
@@ -200,16 +202,17 @@ CMakeFiles/test_core.dir/tests/test_core.cpp.o: \
  /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/bits/unique_ptr.h \
  /usr/include/c++/16/ext/aligned_buffer.h \
  /usr/include/c++/16/bits/fs_dir.h /usr/include/c++/16/bits/fs_ops.h \
- /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
- /usr/include/c++/16/bits/stl_vector.h \
- /usr/include/c++/16/bits/stl_bvector.h \
- /usr/include/c++/16/bits/vector.tcc \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /usr/include/c++/16/map /usr/include/c++/16/bits/stl_tree.h \
  /usr/include/c++/16/bits/node_handle.h \
  /usr/include/c++/16/bits/stl_map.h \
- /usr/include/c++/16/bits/stl_multimap.h \
+ /usr/include/c++/16/bits/stl_multimap.h /usr/include/c++/16/vector \
+ /usr/include/c++/16/bits/stl_uninitialized.h \
+ /usr/include/c++/16/bits/stl_vector.h \
+ /usr/include/c++/16/bits/stl_bvector.h \
+ /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/optional \
+ /usr/include/c++/16/bits/enable_special_members.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/url_guard.h \
  /usr/include/c++/16/iostream

@@ -1,3 +1,12 @@
+/usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
+/usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_local_ip.so
+/usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so
+/usr/include/trafficmonitor/tm_plugin_api.h
+/usr/share/trafficmonitor/applets/xfce-genmon/trafficmonitor-genmon.sh
+/usr/share/trafficmonitor/applets/kde-plasmoid/org.trafficmonitor.panel/metadata.json
+/usr/share/trafficmonitor/applets/kde-plasmoid/org.trafficmonitor.panel/contents/ui/main.qml
+/usr/share/trafficmonitor/applets/gnome-extension/trafficmonitor@linux/extension.js
+/usr/share/trafficmonitor/applets/gnome-extension/trafficmonitor@linux/metadata.json
 /usr/bin/trafficmonitor
 /usr/share/applications/trafficmonitor.desktop
 /usr/share/man/man1/trafficmonitor.1

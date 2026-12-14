@@ -1,5 +1,6 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_floating_window.cpp: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
   /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/moc_predefs.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \

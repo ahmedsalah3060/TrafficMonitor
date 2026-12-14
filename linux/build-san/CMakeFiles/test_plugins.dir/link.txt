@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -fsanitize=address,undefined -Wl,--dependency-file=CMakeFiles/test_plugins.dir/link.d CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.o CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o -o test_plugins  libtm_core.a /usr/lib/x86_64-linux-gnu/libtinyxml2.so.11.0.0 -ldl

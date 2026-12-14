@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(trafficmonitor VERSION 1.85.1 LANGUAGES CXX)
+project(trafficmonitor VERSION 1.86.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -13,6 +13,12 @@ target_compile_options(tm_build_options INTERFACE
     -Wall -Wextra -Wpedantic
 )
 
+add_library(tm_plugin_build_options INTERFACE)
+target_compile_options(tm_plugin_build_options INTERFACE
+    -Wall -Wextra -Wpedantic
+    -fPIC
+)
+
 if(TM_ENABLE_HARDENING)
     target_compile_options(tm_build_options INTERFACE
         -fstack-protector-strong
@@ -24,16 +30,27 @@ if(TM_ENABLE_HARDENING)
         -Wl,-z,relro
         -Wl,-z,now
     )
+    target_compile_options(tm_plugin_build_options INTERFACE
+        -fstack-protector-strong
+        $<$<NOT:$<CONFIG:Debug>>:-D_FORTIFY_SOURCE=2>
+    )
+    target_link_options(tm_plugin_build_options INTERFACE
+        -Wl,-z,relro
+        -Wl,-z,now
+    )
 endif()
 
 if(TM_ENABLE_SANITIZERS)
     target_compile_options(tm_build_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
     target_link_options(tm_build_options INTERFACE -fsanitize=address,undefined)
+    target_compile_options(tm_plugin_build_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(tm_plugin_build_options INTERFACE -fsanitize=address,undefined)
 endif()
 
 # Phase 1: Telemetry Library
 add_library(tm_telemetry STATIC
     src/telemetry/net_monitor.cpp
+    src/telemetry/net_details.cpp
     src/telemetry/sys_monitor.cpp
     src/telemetry/hwmon_monitor.cpp
 )
@@ -49,19 +66,72 @@ add_library(tm_core STATIC
     src/core/lang_loader.cpp
     src/core/history_store.cpp
     src/core/url_guard.cpp
+    src/core/app_config.cpp
+    src/core/alert_engine.cpp
+    src/core/plugin_manager.cpp
 )
-target_include_directories(tm_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(tm_core PUBLIC tm_build_options tinyxml2::tinyxml2)
+target_include_directories(tm_core PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+target_link_libraries(tm_core PUBLIC tm_build_options tinyxml2::tinyxml2 ${CMAKE_DL_LIBS})
 
-# Phase 3: Qt 6 Desktop Application
+# Phase P5: Built-in Native Linux Plugins
+include(GNUInstallDirs)
+set(TM_PLUGIN_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/plugins")
+
+function(tm_add_plugin target_name src_file)
+    add_library(${target_name} SHARED ${src_file})
+    target_include_directories(${target_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+    target_link_libraries(${target_name} PRIVATE tm_plugin_build_options)
+    set_target_properties(${target_name} PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${TM_PLUGIN_OUTPUT_DIR}"
+        CXX_VISIBILITY_PRESET hidden
+    )
+    install(TARGETS ${target_name}
+            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/trafficmonitor/plugins)
+endfunction()
+
+tm_add_plugin(tm_plugin_battery plugins/battery/battery_plugin.cpp)
+tm_add_plugin(tm_plugin_local_ip plugins/local_ip/local_ip_plugin.cpp)
+tm_add_plugin(tm_plugin_demo plugins/demo/demo_plugin.cpp)
+
+install(FILES include/tm_plugin_api.h
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/trafficmonitor)
+install(DIRECTORY applets
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor
+        USE_SOURCE_PERMISSIONS)
+
+# Phase 3: Qt 6 Desktop Application + Platform Integration
 option(TM_BUILD_UI "Build Qt 6 desktop application" ON)
 if(TM_BUILD_UI)
     set(CMAKE_AUTOMOC ON)
-    find_package(Qt6 REQUIRED COMPONENTS Widgets)
+    find_package(Qt6 REQUIRED COMPONENTS Widgets DBus Network)
+    find_package(X11 REQUIRED)
+
+    add_library(tm_platform STATIC
+        src/platform/fullscreen_detector.cpp
+        src/platform/hotkey_manager.cpp
+        src/platform/dbus_service.cpp
+        src/core/update_checker.cpp
+    )
+    target_include_directories(tm_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(tm_platform PUBLIC
+        tm_core
+        Qt6::Core
+        Qt6::DBus
+        Qt6::Network
+        X11::X11
+        tm_build_options
+    )
 
     add_executable(trafficmonitor
         src/ui/autostart.cpp
         src/ui/floating_window.cpp
+        src/ui/taskbar_window.cpp
+        src/ui/options_dialog.cpp
+        src/ui/connection_details_dialog.cpp
+        src/ui/history_dialog.cpp
         src/ui/tray_controller.cpp
         src/ui/main.cpp
     )
@@ -69,7 +139,10 @@ if(TM_BUILD_UI)
     target_link_libraries(trafficmonitor PRIVATE
         tm_telemetry
         tm_core
+        tm_platform
         Qt6::Widgets
+        Qt6::DBus
+        Qt6::Network
         tm_build_options
     )
 
@@ -105,4 +178,25 @@ if(BUILD_TESTING)
     target_compile_definitions(test_core PRIVATE TM_REPO_ROOT="${TM_REPO_ROOT}")
     target_link_libraries(test_core PRIVATE tm_core tm_build_options)
     add_test(NAME core_unit_tests COMMAND test_core)
+
+    if(TM_BUILD_UI)
+        add_executable(test_platform tests/test_platform.cpp)
+        target_link_libraries(test_platform PRIVATE tm_platform tm_build_options)
+        add_test(NAME platform_unit_tests COMMAND test_platform)
+    endif()
+
+    add_library(tm_plugin_bad_abi SHARED tests/bad_abi_plugin.cpp)
+    target_link_libraries(tm_plugin_bad_abi PRIVATE tm_plugin_build_options)
+    set_target_properties(tm_plugin_bad_abi PROPERTIES
+        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/bad_plugins"
+    )
+
+    add_executable(test_plugins tests/test_plugins.cpp)
+    target_compile_definitions(test_plugins PRIVATE
+        TM_PLUGIN_BUILD_DIR="${TM_PLUGIN_OUTPUT_DIR}"
+        TM_BAD_PLUGIN_PATH="$<TARGET_FILE:tm_plugin_bad_abi>"
+    )
+    target_link_libraries(test_plugins PRIVATE tm_core tm_build_options)
+    add_dependencies(test_plugins tm_plugin_battery tm_plugin_local_ip tm_plugin_demo tm_plugin_bad_abi)
+    add_test(NAME plugin_unit_tests COMMAND test_plugins)
 endif()

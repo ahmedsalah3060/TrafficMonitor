@@ -7,6 +7,7 @@
 *****************************************************************************/
 
 #include "../../../linux/src/ui/tray_controller.h"
+#include <QtNetwork/QSslError>
 #include <QtCore/qmetatype.h>
 
 #include <QtCore/qtmochelpers.h>
@@ -39,26 +40,47 @@ template <> constexpr inline auto tm_linux::TrayController::qt_create_metaobject
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "tm_linux::TrayController",
-        "OnTick",
+        "ShowOptionsDialog",
         "",
+        "ShowConnectionDetailsDialog",
+        "ShowHistoryDialog",
+        "CheckForUpdates",
+        "user_initiated",
+        "ShowAboutDialog",
+        "OnTick",
+        "OnHotkeyTriggered",
+        "HotkeyAction",
+        "action",
         "ShowContextMenu",
         "QPoint",
-        "global_pos",
-        "ShowHistoryDialog",
-        "ShowAboutDialog"
+        "global_pos"
     };
 
     QtMocHelpers::UintData qt_methods {
-        // Slot 'OnTick'
-        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'ShowContextMenu'
-        QtMocHelpers::SlotData<void(const QPoint &)>(3, 2, QMC::AccessPrivate, QMetaType::Void, {{
-            { 0x80000000 | 4, 5 },
-        }}),
+        // Slot 'ShowOptionsDialog'
+        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'ShowConnectionDetailsDialog'
+        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'ShowHistoryDialog'
-        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'CheckForUpdates'
+        QtMocHelpers::SlotData<void(bool)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Bool, 6 },
+        }}),
+        // Slot 'CheckForUpdates'
+        QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
         // Slot 'ShowAboutDialog'
-        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'OnTick'
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'OnHotkeyTriggered'
+        QtMocHelpers::SlotData<void(HotkeyAction)>(9, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 10, 11 },
+        }}),
+        // Slot 'ShowContextMenu'
+        QtMocHelpers::SlotData<void(const QPoint &)>(12, 2, QMC::AccessPrivate, QMetaType::Void, {{
+            { 0x80000000 | 13, 14 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -82,10 +104,15 @@ void tm_linux::TrayController::qt_static_metacall(QObject *_o, QMetaObject::Call
     auto *_t = static_cast<TrayController *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->OnTick(); break;
-        case 1: _t->ShowContextMenu((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
+        case 0: _t->ShowOptionsDialog(); break;
+        case 1: _t->ShowConnectionDetailsDialog(); break;
         case 2: _t->ShowHistoryDialog(); break;
-        case 3: _t->ShowAboutDialog(); break;
+        case 3: _t->CheckForUpdates((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 4: _t->CheckForUpdates(); break;
+        case 5: _t->ShowAboutDialog(); break;
+        case 6: _t->OnTick(); break;
+        case 7: _t->OnHotkeyTriggered((*reinterpret_cast<std::add_pointer_t<HotkeyAction>>(_a[1]))); break;
+        case 8: _t->ShowContextMenu((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
         default: ;
         }
     }
@@ -110,14 +137,14 @@ int tm_linux::TrayController::qt_metacall(QMetaObject::Call _c, int _id, void **
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 9)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 9;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 9)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 4;
+        _id -= 9;
     }
     return _id;
 }

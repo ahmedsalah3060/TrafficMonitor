@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,-z,relro -Wl,-z,now -Wl,--dependency-file=CMakeFiles/tm_plugin_demo.dir/link.d -Wl,-soname,libtm_plugin_demo.so -o plugins/libtm_plugin_demo.so CMakeFiles/tm_plugin_demo.dir/plugins/demo/demo_plugin.cpp.o

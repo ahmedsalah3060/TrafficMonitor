@@ -198,6 +198,58 @@ tm_core/fast:
 .PHONY : tm_core/fast
 
 #=============================================================================
+# Target rules for targets named tm_plugin_battery
+
+# Build rule for target.
+tm_plugin_battery: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_battery
+.PHONY : tm_plugin_battery
+
+# fast build rule for target.
+tm_plugin_battery/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_battery.dir/build.make CMakeFiles/tm_plugin_battery.dir/build
+.PHONY : tm_plugin_battery/fast
+
+#=============================================================================
+# Target rules for targets named tm_plugin_local_ip
+
+# Build rule for target.
+tm_plugin_local_ip: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_local_ip
+.PHONY : tm_plugin_local_ip
+
+# fast build rule for target.
+tm_plugin_local_ip/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_local_ip.dir/build.make CMakeFiles/tm_plugin_local_ip.dir/build
+.PHONY : tm_plugin_local_ip/fast
+
+#=============================================================================
+# Target rules for targets named tm_plugin_demo
+
+# Build rule for target.
+tm_plugin_demo: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_demo
+.PHONY : tm_plugin_demo
+
+# fast build rule for target.
+tm_plugin_demo/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_demo.dir/build.make CMakeFiles/tm_plugin_demo.dir/build
+.PHONY : tm_plugin_demo/fast
+
+#=============================================================================
+# Target rules for targets named tm_platform
+
+# Build rule for target.
+tm_platform: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_platform
+.PHONY : tm_platform
+
+# fast build rule for target.
+tm_platform/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/build
+.PHONY : tm_platform/fast
+
+#=============================================================================
 # Target rules for targets named trafficmonitor
 
 # Build rule for target.
@@ -601,6 +653,71 @@ test_core/fast:
 .PHONY : test_core/fast
 
 #=============================================================================
+# Target rules for targets named test_platform
+
+# Build rule for target.
+test_platform: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_platform
+.PHONY : test_platform
+
+# fast build rule for target.
+test_platform/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/build
+.PHONY : test_platform/fast
+
+#=============================================================================
+# Target rules for targets named tm_plugin_bad_abi
+
+# Build rule for target.
+tm_plugin_bad_abi: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_bad_abi
+.PHONY : tm_plugin_bad_abi
+
+# fast build rule for target.
+tm_plugin_bad_abi/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/build
+.PHONY : tm_plugin_bad_abi/fast
+
+#=============================================================================
+# Target rules for targets named test_plugins
+
+# Build rule for target.
+test_plugins: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_plugins
+.PHONY : test_plugins
+
+# fast build rule for target.
+test_plugins/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/build
+.PHONY : test_plugins/fast
+
+#=============================================================================
+# Target rules for targets named tm_platform_autogen_timestamp_deps
+
+# Build rule for target.
+tm_platform_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_platform_autogen_timestamp_deps
+.PHONY : tm_platform_autogen_timestamp_deps
+
+# fast build rule for target.
+tm_platform_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform_autogen_timestamp_deps.dir/build.make CMakeFiles/tm_platform_autogen_timestamp_deps.dir/build
+.PHONY : tm_platform_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named tm_platform_autogen
+
+# Build rule for target.
+tm_platform_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_platform_autogen
+.PHONY : tm_platform_autogen
+
+# fast build rule for target.
+tm_platform_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform_autogen.dir/build.make CMakeFiles/tm_platform_autogen.dir/build
+.PHONY : tm_platform_autogen/fast
+
+#=============================================================================
 # Target rules for targets named trafficmonitor_autogen_timestamp_deps
 
 # Build rule for target.
@@ -678,6 +795,204 @@ test_core_autogen/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core_autogen.dir/build.make CMakeFiles/test_core_autogen.dir/build
 .PHONY : test_core_autogen/fast
 
+#=============================================================================
+# Target rules for targets named test_platform_autogen_timestamp_deps
+
+# Build rule for target.
+test_platform_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_platform_autogen_timestamp_deps
+.PHONY : test_platform_autogen_timestamp_deps
+
+# fast build rule for target.
+test_platform_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform_autogen_timestamp_deps.dir/build.make CMakeFiles/test_platform_autogen_timestamp_deps.dir/build
+.PHONY : test_platform_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named test_platform_autogen
+
+# Build rule for target.
+test_platform_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_platform_autogen
+.PHONY : test_platform_autogen
+
+# fast build rule for target.
+test_platform_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform_autogen.dir/build.make CMakeFiles/test_platform_autogen.dir/build
+.PHONY : test_platform_autogen/fast
+
+#=============================================================================
+# Target rules for targets named tm_plugin_bad_abi_autogen_timestamp_deps
+
+# Build rule for target.
+tm_plugin_bad_abi_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_bad_abi_autogen_timestamp_deps
+.PHONY : tm_plugin_bad_abi_autogen_timestamp_deps
+
+# fast build rule for target.
+tm_plugin_bad_abi_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi_autogen_timestamp_deps.dir/build.make CMakeFiles/tm_plugin_bad_abi_autogen_timestamp_deps.dir/build
+.PHONY : tm_plugin_bad_abi_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named tm_plugin_bad_abi_autogen
+
+# Build rule for target.
+tm_plugin_bad_abi_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tm_plugin_bad_abi_autogen
+.PHONY : tm_plugin_bad_abi_autogen
+
+# fast build rule for target.
+tm_plugin_bad_abi_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi_autogen.dir/build.make CMakeFiles/tm_plugin_bad_abi_autogen.dir/build
+.PHONY : tm_plugin_bad_abi_autogen/fast
+
+#=============================================================================
+# Target rules for targets named test_plugins_autogen_timestamp_deps
+
+# Build rule for target.
+test_plugins_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_plugins_autogen_timestamp_deps
+.PHONY : test_plugins_autogen_timestamp_deps
+
+# fast build rule for target.
+test_plugins_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins_autogen_timestamp_deps.dir/build.make CMakeFiles/test_plugins_autogen_timestamp_deps.dir/build
+.PHONY : test_plugins_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named test_plugins_autogen
+
+# Build rule for target.
+test_plugins_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_plugins_autogen
+.PHONY : test_plugins_autogen
+
+# fast build rule for target.
+test_plugins_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins_autogen.dir/build.make CMakeFiles/test_plugins_autogen.dir/build
+.PHONY : test_plugins_autogen/fast
+
+plugins/battery/battery_plugin.o: plugins/battery/battery_plugin.cpp.o
+.PHONY : plugins/battery/battery_plugin.o
+
+# target to build an object file
+plugins/battery/battery_plugin.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_battery.dir/build.make CMakeFiles/tm_plugin_battery.dir/plugins/battery/battery_plugin.cpp.o
+.PHONY : plugins/battery/battery_plugin.cpp.o
+
+plugins/battery/battery_plugin.i: plugins/battery/battery_plugin.cpp.i
+.PHONY : plugins/battery/battery_plugin.i
+
+# target to preprocess a source file
+plugins/battery/battery_plugin.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_battery.dir/build.make CMakeFiles/tm_plugin_battery.dir/plugins/battery/battery_plugin.cpp.i
+.PHONY : plugins/battery/battery_plugin.cpp.i
+
+plugins/battery/battery_plugin.s: plugins/battery/battery_plugin.cpp.s
+.PHONY : plugins/battery/battery_plugin.s
+
+# target to generate assembly for a file
+plugins/battery/battery_plugin.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_battery.dir/build.make CMakeFiles/tm_plugin_battery.dir/plugins/battery/battery_plugin.cpp.s
+.PHONY : plugins/battery/battery_plugin.cpp.s
+
+plugins/demo/demo_plugin.o: plugins/demo/demo_plugin.cpp.o
+.PHONY : plugins/demo/demo_plugin.o
+
+# target to build an object file
+plugins/demo/demo_plugin.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_demo.dir/build.make CMakeFiles/tm_plugin_demo.dir/plugins/demo/demo_plugin.cpp.o
+.PHONY : plugins/demo/demo_plugin.cpp.o
+
+plugins/demo/demo_plugin.i: plugins/demo/demo_plugin.cpp.i
+.PHONY : plugins/demo/demo_plugin.i
+
+# target to preprocess a source file
+plugins/demo/demo_plugin.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_demo.dir/build.make CMakeFiles/tm_plugin_demo.dir/plugins/demo/demo_plugin.cpp.i
+.PHONY : plugins/demo/demo_plugin.cpp.i
+
+plugins/demo/demo_plugin.s: plugins/demo/demo_plugin.cpp.s
+.PHONY : plugins/demo/demo_plugin.s
+
+# target to generate assembly for a file
+plugins/demo/demo_plugin.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_demo.dir/build.make CMakeFiles/tm_plugin_demo.dir/plugins/demo/demo_plugin.cpp.s
+.PHONY : plugins/demo/demo_plugin.cpp.s
+
+plugins/local_ip/local_ip_plugin.o: plugins/local_ip/local_ip_plugin.cpp.o
+.PHONY : plugins/local_ip/local_ip_plugin.o
+
+# target to build an object file
+plugins/local_ip/local_ip_plugin.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_local_ip.dir/build.make CMakeFiles/tm_plugin_local_ip.dir/plugins/local_ip/local_ip_plugin.cpp.o
+.PHONY : plugins/local_ip/local_ip_plugin.cpp.o
+
+plugins/local_ip/local_ip_plugin.i: plugins/local_ip/local_ip_plugin.cpp.i
+.PHONY : plugins/local_ip/local_ip_plugin.i
+
+# target to preprocess a source file
+plugins/local_ip/local_ip_plugin.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_local_ip.dir/build.make CMakeFiles/tm_plugin_local_ip.dir/plugins/local_ip/local_ip_plugin.cpp.i
+.PHONY : plugins/local_ip/local_ip_plugin.cpp.i
+
+plugins/local_ip/local_ip_plugin.s: plugins/local_ip/local_ip_plugin.cpp.s
+.PHONY : plugins/local_ip/local_ip_plugin.s
+
+# target to generate assembly for a file
+plugins/local_ip/local_ip_plugin.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_local_ip.dir/build.make CMakeFiles/tm_plugin_local_ip.dir/plugins/local_ip/local_ip_plugin.cpp.s
+.PHONY : plugins/local_ip/local_ip_plugin.cpp.s
+
+src/core/alert_engine.o: src/core/alert_engine.cpp.o
+.PHONY : src/core/alert_engine.o
+
+# target to build an object file
+src/core/alert_engine.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o
+.PHONY : src/core/alert_engine.cpp.o
+
+src/core/alert_engine.i: src/core/alert_engine.cpp.i
+.PHONY : src/core/alert_engine.i
+
+# target to preprocess a source file
+src/core/alert_engine.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.i
+.PHONY : src/core/alert_engine.cpp.i
+
+src/core/alert_engine.s: src/core/alert_engine.cpp.s
+.PHONY : src/core/alert_engine.s
+
+# target to generate assembly for a file
+src/core/alert_engine.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.s
+.PHONY : src/core/alert_engine.cpp.s
+
+src/core/app_config.o: src/core/app_config.cpp.o
+.PHONY : src/core/app_config.o
+
+# target to build an object file
+src/core/app_config.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_config.cpp.o
+.PHONY : src/core/app_config.cpp.o
+
+src/core/app_config.i: src/core/app_config.cpp.i
+.PHONY : src/core/app_config.i
+
+# target to preprocess a source file
+src/core/app_config.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_config.cpp.i
+.PHONY : src/core/app_config.cpp.i
+
+src/core/app_config.s: src/core/app_config.cpp.s
+.PHONY : src/core/app_config.s
+
+# target to generate assembly for a file
+src/core/app_config.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_config.cpp.s
+.PHONY : src/core/app_config.cpp.s
+
 src/core/history_store.o: src/core/history_store.cpp.o
 .PHONY : src/core/history_store.o
 
@@ -750,6 +1065,30 @@ src/core/paths.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/paths.cpp.s
 .PHONY : src/core/paths.cpp.s
 
+src/core/plugin_manager.o: src/core/plugin_manager.cpp.o
+.PHONY : src/core/plugin_manager.o
+
+# target to build an object file
+src/core/plugin_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o
+.PHONY : src/core/plugin_manager.cpp.o
+
+src/core/plugin_manager.i: src/core/plugin_manager.cpp.i
+.PHONY : src/core/plugin_manager.i
+
+# target to preprocess a source file
+src/core/plugin_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.i
+.PHONY : src/core/plugin_manager.cpp.i
+
+src/core/plugin_manager.s: src/core/plugin_manager.cpp.s
+.PHONY : src/core/plugin_manager.s
+
+# target to generate assembly for a file
+src/core/plugin_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.s
+.PHONY : src/core/plugin_manager.cpp.s
+
 src/core/skin_loader.o: src/core/skin_loader.cpp.o
 .PHONY : src/core/skin_loader.o
 
@@ -773,6 +1112,30 @@ src/core/skin_loader.s: src/core/skin_loader.cpp.s
 src/core/skin_loader.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/skin_loader.cpp.s
 .PHONY : src/core/skin_loader.cpp.s
+
+src/core/update_checker.o: src/core/update_checker.cpp.o
+.PHONY : src/core/update_checker.o
+
+# target to build an object file
+src/core/update_checker.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o
+.PHONY : src/core/update_checker.cpp.o
+
+src/core/update_checker.i: src/core/update_checker.cpp.i
+.PHONY : src/core/update_checker.i
+
+# target to preprocess a source file
+src/core/update_checker.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.i
+.PHONY : src/core/update_checker.cpp.i
+
+src/core/update_checker.s: src/core/update_checker.cpp.s
+.PHONY : src/core/update_checker.s
+
+# target to generate assembly for a file
+src/core/update_checker.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.s
+.PHONY : src/core/update_checker.cpp.s
 
 src/core/url_guard.o: src/core/url_guard.cpp.o
 .PHONY : src/core/url_guard.o
@@ -798,6 +1161,78 @@ src/core/url_guard.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/url_guard.cpp.s
 .PHONY : src/core/url_guard.cpp.s
 
+src/platform/dbus_service.o: src/platform/dbus_service.cpp.o
+.PHONY : src/platform/dbus_service.o
+
+# target to build an object file
+src/platform/dbus_service.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o
+.PHONY : src/platform/dbus_service.cpp.o
+
+src/platform/dbus_service.i: src/platform/dbus_service.cpp.i
+.PHONY : src/platform/dbus_service.i
+
+# target to preprocess a source file
+src/platform/dbus_service.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.i
+.PHONY : src/platform/dbus_service.cpp.i
+
+src/platform/dbus_service.s: src/platform/dbus_service.cpp.s
+.PHONY : src/platform/dbus_service.s
+
+# target to generate assembly for a file
+src/platform/dbus_service.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.s
+.PHONY : src/platform/dbus_service.cpp.s
+
+src/platform/fullscreen_detector.o: src/platform/fullscreen_detector.cpp.o
+.PHONY : src/platform/fullscreen_detector.o
+
+# target to build an object file
+src/platform/fullscreen_detector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o
+.PHONY : src/platform/fullscreen_detector.cpp.o
+
+src/platform/fullscreen_detector.i: src/platform/fullscreen_detector.cpp.i
+.PHONY : src/platform/fullscreen_detector.i
+
+# target to preprocess a source file
+src/platform/fullscreen_detector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.i
+.PHONY : src/platform/fullscreen_detector.cpp.i
+
+src/platform/fullscreen_detector.s: src/platform/fullscreen_detector.cpp.s
+.PHONY : src/platform/fullscreen_detector.s
+
+# target to generate assembly for a file
+src/platform/fullscreen_detector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.s
+.PHONY : src/platform/fullscreen_detector.cpp.s
+
+src/platform/hotkey_manager.o: src/platform/hotkey_manager.cpp.o
+.PHONY : src/platform/hotkey_manager.o
+
+# target to build an object file
+src/platform/hotkey_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o
+.PHONY : src/platform/hotkey_manager.cpp.o
+
+src/platform/hotkey_manager.i: src/platform/hotkey_manager.cpp.i
+.PHONY : src/platform/hotkey_manager.i
+
+# target to preprocess a source file
+src/platform/hotkey_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.i
+.PHONY : src/platform/hotkey_manager.cpp.i
+
+src/platform/hotkey_manager.s: src/platform/hotkey_manager.cpp.s
+.PHONY : src/platform/hotkey_manager.s
+
+# target to generate assembly for a file
+src/platform/hotkey_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.s
+.PHONY : src/platform/hotkey_manager.cpp.s
+
 src/telemetry/hwmon_monitor.o: src/telemetry/hwmon_monitor.cpp.o
 .PHONY : src/telemetry/hwmon_monitor.o
 
@@ -821,6 +1256,30 @@ src/telemetry/hwmon_monitor.s: src/telemetry/hwmon_monitor.cpp.s
 src/telemetry/hwmon_monitor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.s
 .PHONY : src/telemetry/hwmon_monitor.cpp.s
+
+src/telemetry/net_details.o: src/telemetry/net_details.cpp.o
+.PHONY : src/telemetry/net_details.o
+
+# target to build an object file
+src/telemetry/net_details.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o
+.PHONY : src/telemetry/net_details.cpp.o
+
+src/telemetry/net_details.i: src/telemetry/net_details.cpp.i
+.PHONY : src/telemetry/net_details.i
+
+# target to preprocess a source file
+src/telemetry/net_details.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.i
+.PHONY : src/telemetry/net_details.cpp.i
+
+src/telemetry/net_details.s: src/telemetry/net_details.cpp.s
+.PHONY : src/telemetry/net_details.s
+
+# target to generate assembly for a file
+src/telemetry/net_details.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.s
+.PHONY : src/telemetry/net_details.cpp.s
 
 src/telemetry/net_monitor.o: src/telemetry/net_monitor.cpp.o
 .PHONY : src/telemetry/net_monitor.o
@@ -894,6 +1353,30 @@ src/ui/autostart.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.s
 .PHONY : src/ui/autostart.cpp.s
 
+src/ui/connection_details_dialog.o: src/ui/connection_details_dialog.cpp.o
+.PHONY : src/ui/connection_details_dialog.o
+
+# target to build an object file
+src/ui/connection_details_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o
+.PHONY : src/ui/connection_details_dialog.cpp.o
+
+src/ui/connection_details_dialog.i: src/ui/connection_details_dialog.cpp.i
+.PHONY : src/ui/connection_details_dialog.i
+
+# target to preprocess a source file
+src/ui/connection_details_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.i
+.PHONY : src/ui/connection_details_dialog.cpp.i
+
+src/ui/connection_details_dialog.s: src/ui/connection_details_dialog.cpp.s
+.PHONY : src/ui/connection_details_dialog.s
+
+# target to generate assembly for a file
+src/ui/connection_details_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.s
+.PHONY : src/ui/connection_details_dialog.cpp.s
+
 src/ui/floating_window.o: src/ui/floating_window.cpp.o
 .PHONY : src/ui/floating_window.o
 
@@ -918,6 +1401,30 @@ src/ui/floating_window.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.s
 .PHONY : src/ui/floating_window.cpp.s
 
+src/ui/history_dialog.o: src/ui/history_dialog.cpp.o
+.PHONY : src/ui/history_dialog.o
+
+# target to build an object file
+src/ui/history_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o
+.PHONY : src/ui/history_dialog.cpp.o
+
+src/ui/history_dialog.i: src/ui/history_dialog.cpp.i
+.PHONY : src/ui/history_dialog.i
+
+# target to preprocess a source file
+src/ui/history_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.i
+.PHONY : src/ui/history_dialog.cpp.i
+
+src/ui/history_dialog.s: src/ui/history_dialog.cpp.s
+.PHONY : src/ui/history_dialog.s
+
+# target to generate assembly for a file
+src/ui/history_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.s
+.PHONY : src/ui/history_dialog.cpp.s
+
 src/ui/main.o: src/ui/main.cpp.o
 .PHONY : src/ui/main.o
 
@@ -941,6 +1448,54 @@ src/ui/main.s: src/ui/main.cpp.s
 src/ui/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.s
 .PHONY : src/ui/main.cpp.s
+
+src/ui/options_dialog.o: src/ui/options_dialog.cpp.o
+.PHONY : src/ui/options_dialog.o
+
+# target to build an object file
+src/ui/options_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o
+.PHONY : src/ui/options_dialog.cpp.o
+
+src/ui/options_dialog.i: src/ui/options_dialog.cpp.i
+.PHONY : src/ui/options_dialog.i
+
+# target to preprocess a source file
+src/ui/options_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.i
+.PHONY : src/ui/options_dialog.cpp.i
+
+src/ui/options_dialog.s: src/ui/options_dialog.cpp.s
+.PHONY : src/ui/options_dialog.s
+
+# target to generate assembly for a file
+src/ui/options_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.s
+.PHONY : src/ui/options_dialog.cpp.s
+
+src/ui/taskbar_window.o: src/ui/taskbar_window.cpp.o
+.PHONY : src/ui/taskbar_window.o
+
+# target to build an object file
+src/ui/taskbar_window.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o
+.PHONY : src/ui/taskbar_window.cpp.o
+
+src/ui/taskbar_window.i: src/ui/taskbar_window.cpp.i
+.PHONY : src/ui/taskbar_window.i
+
+# target to preprocess a source file
+src/ui/taskbar_window.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.i
+.PHONY : src/ui/taskbar_window.cpp.i
+
+src/ui/taskbar_window.s: src/ui/taskbar_window.cpp.s
+.PHONY : src/ui/taskbar_window.s
+
+# target to generate assembly for a file
+src/ui/taskbar_window.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.s
+.PHONY : src/ui/taskbar_window.cpp.s
 
 src/ui/tray_controller.o: src/ui/tray_controller.cpp.o
 .PHONY : src/ui/tray_controller.o
@@ -990,6 +1545,54 @@ test_core_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core.dir/build.make CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.s
 .PHONY : test_core_autogen/mocs_compilation.cpp.s
 
+test_platform_autogen/mocs_compilation.o: test_platform_autogen/mocs_compilation.cpp.o
+.PHONY : test_platform_autogen/mocs_compilation.o
+
+# target to build an object file
+test_platform_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/test_platform_autogen/mocs_compilation.cpp.o
+.PHONY : test_platform_autogen/mocs_compilation.cpp.o
+
+test_platform_autogen/mocs_compilation.i: test_platform_autogen/mocs_compilation.cpp.i
+.PHONY : test_platform_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+test_platform_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/test_platform_autogen/mocs_compilation.cpp.i
+.PHONY : test_platform_autogen/mocs_compilation.cpp.i
+
+test_platform_autogen/mocs_compilation.s: test_platform_autogen/mocs_compilation.cpp.s
+.PHONY : test_platform_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+test_platform_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/test_platform_autogen/mocs_compilation.cpp.s
+.PHONY : test_platform_autogen/mocs_compilation.cpp.s
+
+test_plugins_autogen/mocs_compilation.o: test_plugins_autogen/mocs_compilation.cpp.o
+.PHONY : test_plugins_autogen/mocs_compilation.o
+
+# target to build an object file
+test_plugins_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.o
+.PHONY : test_plugins_autogen/mocs_compilation.cpp.o
+
+test_plugins_autogen/mocs_compilation.i: test_plugins_autogen/mocs_compilation.cpp.i
+.PHONY : test_plugins_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+test_plugins_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.i
+.PHONY : test_plugins_autogen/mocs_compilation.cpp.i
+
+test_plugins_autogen/mocs_compilation.s: test_plugins_autogen/mocs_compilation.cpp.s
+.PHONY : test_plugins_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+test_plugins_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.s
+.PHONY : test_plugins_autogen/mocs_compilation.cpp.s
+
 test_telemetry_autogen/mocs_compilation.o: test_telemetry_autogen/mocs_compilation.cpp.o
 .PHONY : test_telemetry_autogen/mocs_compilation.o
 
@@ -1013,6 +1616,30 @@ test_telemetry_autogen/mocs_compilation.s: test_telemetry_autogen/mocs_compilati
 test_telemetry_autogen/mocs_compilation.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_telemetry.dir/build.make CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.s
 .PHONY : test_telemetry_autogen/mocs_compilation.cpp.s
+
+tests/bad_abi_plugin.o: tests/bad_abi_plugin.cpp.o
+.PHONY : tests/bad_abi_plugin.o
+
+# target to build an object file
+tests/bad_abi_plugin.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o
+.PHONY : tests/bad_abi_plugin.cpp.o
+
+tests/bad_abi_plugin.i: tests/bad_abi_plugin.cpp.i
+.PHONY : tests/bad_abi_plugin.i
+
+# target to preprocess a source file
+tests/bad_abi_plugin.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.i
+.PHONY : tests/bad_abi_plugin.cpp.i
+
+tests/bad_abi_plugin.s: tests/bad_abi_plugin.cpp.s
+.PHONY : tests/bad_abi_plugin.s
+
+# target to generate assembly for a file
+tests/bad_abi_plugin.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.s
+.PHONY : tests/bad_abi_plugin.cpp.s
 
 tests/test_core.o: tests/test_core.cpp.o
 .PHONY : tests/test_core.o
@@ -1038,6 +1665,54 @@ tests/test_core.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_core.dir/build.make CMakeFiles/test_core.dir/tests/test_core.cpp.s
 .PHONY : tests/test_core.cpp.s
 
+tests/test_platform.o: tests/test_platform.cpp.o
+.PHONY : tests/test_platform.o
+
+# target to build an object file
+tests/test_platform.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/tests/test_platform.cpp.o
+.PHONY : tests/test_platform.cpp.o
+
+tests/test_platform.i: tests/test_platform.cpp.i
+.PHONY : tests/test_platform.i
+
+# target to preprocess a source file
+tests/test_platform.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/tests/test_platform.cpp.i
+.PHONY : tests/test_platform.cpp.i
+
+tests/test_platform.s: tests/test_platform.cpp.s
+.PHONY : tests/test_platform.s
+
+# target to generate assembly for a file
+tests/test_platform.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/tests/test_platform.cpp.s
+.PHONY : tests/test_platform.cpp.s
+
+tests/test_plugins.o: tests/test_plugins.cpp.o
+.PHONY : tests/test_plugins.o
+
+# target to build an object file
+tests/test_plugins.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o
+.PHONY : tests/test_plugins.cpp.o
+
+tests/test_plugins.i: tests/test_plugins.cpp.i
+.PHONY : tests/test_plugins.i
+
+# target to preprocess a source file
+tests/test_plugins.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.i
+.PHONY : tests/test_plugins.cpp.i
+
+tests/test_plugins.s: tests/test_plugins.cpp.s
+.PHONY : tests/test_plugins.s
+
+# target to generate assembly for a file
+tests/test_plugins.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins.dir/build.make CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.s
+.PHONY : tests/test_plugins.cpp.s
+
 tests/test_telemetry.o: tests/test_telemetry.cpp.o
 .PHONY : tests/test_telemetry.o
 
@@ -1061,6 +1736,54 @@ tests/test_telemetry.s: tests/test_telemetry.cpp.s
 tests/test_telemetry.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_telemetry.dir/build.make CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.s
 .PHONY : tests/test_telemetry.cpp.s
+
+tm_platform_autogen/mocs_compilation.o: tm_platform_autogen/mocs_compilation.cpp.o
+.PHONY : tm_platform_autogen/mocs_compilation.o
+
+# target to build an object file
+tm_platform_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.o
+.PHONY : tm_platform_autogen/mocs_compilation.cpp.o
+
+tm_platform_autogen/mocs_compilation.i: tm_platform_autogen/mocs_compilation.cpp.i
+.PHONY : tm_platform_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+tm_platform_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.i
+.PHONY : tm_platform_autogen/mocs_compilation.cpp.i
+
+tm_platform_autogen/mocs_compilation.s: tm_platform_autogen/mocs_compilation.cpp.s
+.PHONY : tm_platform_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+tm_platform_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.s
+.PHONY : tm_platform_autogen/mocs_compilation.cpp.s
+
+tm_plugin_bad_abi_autogen/mocs_compilation.o: tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.o
+
+# target to build an object file
+tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+
+tm_plugin_bad_abi_autogen/mocs_compilation.i: tm_plugin_bad_abi_autogen/mocs_compilation.cpp.i
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.i
+
+# target to preprocess a source file
+tm_plugin_bad_abi_autogen/mocs_compilation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.i
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.cpp.i
+
+tm_plugin_bad_abi_autogen/mocs_compilation.s: tm_plugin_bad_abi_autogen/mocs_compilation.cpp.s
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.s
+
+# target to generate assembly for a file
+tm_plugin_bad_abi_autogen/mocs_compilation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_plugin_bad_abi.dir/build.make CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.s
+.PHONY : tm_plugin_bad_abi_autogen/mocs_compilation.cpp.s
 
 trafficmonitor_autogen/mocs_compilation.o: trafficmonitor_autogen/mocs_compilation.cpp.o
 .PHONY : trafficmonitor_autogen/mocs_compilation.o
@@ -1129,15 +1852,45 @@ help:
 	@echo "... NightlyUpdate"
 	@echo "... test_core_autogen"
 	@echo "... test_core_autogen_timestamp_deps"
+	@echo "... test_platform_autogen"
+	@echo "... test_platform_autogen_timestamp_deps"
+	@echo "... test_plugins_autogen"
+	@echo "... test_plugins_autogen_timestamp_deps"
 	@echo "... test_telemetry_autogen"
 	@echo "... test_telemetry_autogen_timestamp_deps"
+	@echo "... tm_platform_autogen"
+	@echo "... tm_platform_autogen_timestamp_deps"
+	@echo "... tm_plugin_bad_abi_autogen"
+	@echo "... tm_plugin_bad_abi_autogen_timestamp_deps"
 	@echo "... trafficmonitor_autogen"
 	@echo "... trafficmonitor_autogen_timestamp_deps"
 	@echo "... test_core"
+	@echo "... test_platform"
+	@echo "... test_plugins"
 	@echo "... test_telemetry"
 	@echo "... tm_core"
+	@echo "... tm_platform"
+	@echo "... tm_plugin_bad_abi"
+	@echo "... tm_plugin_battery"
+	@echo "... tm_plugin_demo"
+	@echo "... tm_plugin_local_ip"
 	@echo "... tm_telemetry"
 	@echo "... trafficmonitor"
+	@echo "... plugins/battery/battery_plugin.o"
+	@echo "... plugins/battery/battery_plugin.i"
+	@echo "... plugins/battery/battery_plugin.s"
+	@echo "... plugins/demo/demo_plugin.o"
+	@echo "... plugins/demo/demo_plugin.i"
+	@echo "... plugins/demo/demo_plugin.s"
+	@echo "... plugins/local_ip/local_ip_plugin.o"
+	@echo "... plugins/local_ip/local_ip_plugin.i"
+	@echo "... plugins/local_ip/local_ip_plugin.s"
+	@echo "... src/core/alert_engine.o"
+	@echo "... src/core/alert_engine.i"
+	@echo "... src/core/alert_engine.s"
+	@echo "... src/core/app_config.o"
+	@echo "... src/core/app_config.i"
+	@echo "... src/core/app_config.s"
 	@echo "... src/core/history_store.o"
 	@echo "... src/core/history_store.i"
 	@echo "... src/core/history_store.s"
@@ -1147,15 +1900,33 @@ help:
 	@echo "... src/core/paths.o"
 	@echo "... src/core/paths.i"
 	@echo "... src/core/paths.s"
+	@echo "... src/core/plugin_manager.o"
+	@echo "... src/core/plugin_manager.i"
+	@echo "... src/core/plugin_manager.s"
 	@echo "... src/core/skin_loader.o"
 	@echo "... src/core/skin_loader.i"
 	@echo "... src/core/skin_loader.s"
+	@echo "... src/core/update_checker.o"
+	@echo "... src/core/update_checker.i"
+	@echo "... src/core/update_checker.s"
 	@echo "... src/core/url_guard.o"
 	@echo "... src/core/url_guard.i"
 	@echo "... src/core/url_guard.s"
+	@echo "... src/platform/dbus_service.o"
+	@echo "... src/platform/dbus_service.i"
+	@echo "... src/platform/dbus_service.s"
+	@echo "... src/platform/fullscreen_detector.o"
+	@echo "... src/platform/fullscreen_detector.i"
+	@echo "... src/platform/fullscreen_detector.s"
+	@echo "... src/platform/hotkey_manager.o"
+	@echo "... src/platform/hotkey_manager.i"
+	@echo "... src/platform/hotkey_manager.s"
 	@echo "... src/telemetry/hwmon_monitor.o"
 	@echo "... src/telemetry/hwmon_monitor.i"
 	@echo "... src/telemetry/hwmon_monitor.s"
+	@echo "... src/telemetry/net_details.o"
+	@echo "... src/telemetry/net_details.i"
+	@echo "... src/telemetry/net_details.s"
 	@echo "... src/telemetry/net_monitor.o"
 	@echo "... src/telemetry/net_monitor.i"
 	@echo "... src/telemetry/net_monitor.s"
@@ -1165,27 +1936,60 @@ help:
 	@echo "... src/ui/autostart.o"
 	@echo "... src/ui/autostart.i"
 	@echo "... src/ui/autostart.s"
+	@echo "... src/ui/connection_details_dialog.o"
+	@echo "... src/ui/connection_details_dialog.i"
+	@echo "... src/ui/connection_details_dialog.s"
 	@echo "... src/ui/floating_window.o"
 	@echo "... src/ui/floating_window.i"
 	@echo "... src/ui/floating_window.s"
+	@echo "... src/ui/history_dialog.o"
+	@echo "... src/ui/history_dialog.i"
+	@echo "... src/ui/history_dialog.s"
 	@echo "... src/ui/main.o"
 	@echo "... src/ui/main.i"
 	@echo "... src/ui/main.s"
+	@echo "... src/ui/options_dialog.o"
+	@echo "... src/ui/options_dialog.i"
+	@echo "... src/ui/options_dialog.s"
+	@echo "... src/ui/taskbar_window.o"
+	@echo "... src/ui/taskbar_window.i"
+	@echo "... src/ui/taskbar_window.s"
 	@echo "... src/ui/tray_controller.o"
 	@echo "... src/ui/tray_controller.i"
 	@echo "... src/ui/tray_controller.s"
 	@echo "... test_core_autogen/mocs_compilation.o"
 	@echo "... test_core_autogen/mocs_compilation.i"
 	@echo "... test_core_autogen/mocs_compilation.s"
+	@echo "... test_platform_autogen/mocs_compilation.o"
+	@echo "... test_platform_autogen/mocs_compilation.i"
+	@echo "... test_platform_autogen/mocs_compilation.s"
+	@echo "... test_plugins_autogen/mocs_compilation.o"
+	@echo "... test_plugins_autogen/mocs_compilation.i"
+	@echo "... test_plugins_autogen/mocs_compilation.s"
 	@echo "... test_telemetry_autogen/mocs_compilation.o"
 	@echo "... test_telemetry_autogen/mocs_compilation.i"
 	@echo "... test_telemetry_autogen/mocs_compilation.s"
+	@echo "... tests/bad_abi_plugin.o"
+	@echo "... tests/bad_abi_plugin.i"
+	@echo "... tests/bad_abi_plugin.s"
 	@echo "... tests/test_core.o"
 	@echo "... tests/test_core.i"
 	@echo "... tests/test_core.s"
+	@echo "... tests/test_platform.o"
+	@echo "... tests/test_platform.i"
+	@echo "... tests/test_platform.s"
+	@echo "... tests/test_plugins.o"
+	@echo "... tests/test_plugins.i"
+	@echo "... tests/test_plugins.s"
 	@echo "... tests/test_telemetry.o"
 	@echo "... tests/test_telemetry.i"
 	@echo "... tests/test_telemetry.s"
+	@echo "... tm_platform_autogen/mocs_compilation.o"
+	@echo "... tm_platform_autogen/mocs_compilation.i"
+	@echo "... tm_platform_autogen/mocs_compilation.s"
+	@echo "... tm_plugin_bad_abi_autogen/mocs_compilation.o"
+	@echo "... tm_plugin_bad_abi_autogen/mocs_compilation.i"
+	@echo "... tm_plugin_bad_abi_autogen/mocs_compilation.s"
 	@echo "... trafficmonitor_autogen/mocs_compilation.o"
 	@echo "... trafficmonitor_autogen/mocs_compilation.i"
 	@echo "... trafficmonitor_autogen/mocs_compilation.s"

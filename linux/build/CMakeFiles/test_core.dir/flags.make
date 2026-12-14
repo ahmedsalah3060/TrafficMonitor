@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DTINYXML2_IMPORT -DTM_REPO_ROOT=\"/home/mr_hacker/Downloads/TrafficMonitor\" -D_FILE_OFFSET_BITS=64
 
-CXX_INCLUDES = -I/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_core_autogen/include -I/home/mr_hacker/Downloads/TrafficMonitor/linux/src
+CXX_INCLUDES = -I/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_core_autogen/include -I/home/mr_hacker/Downloads/TrafficMonitor/linux/src -I/home/mr_hacker/Downloads/TrafficMonitor/linux/include
 
 CXX_FLAGS = -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wpedantic -fstack-protector-strong -fPIE -D_FORTIFY_SOURCE=2
 

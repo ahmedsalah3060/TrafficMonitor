@@ -104,6 +104,91 @@ Track phase status, created files, verified command outputs, and open prerequisi
 
 ---
 
+## Parity Phase P1 — Unified Config Model & Advanced Options Dialog
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/core/app_config.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h)
+  - [linux/src/core/app_config.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp)
+  - [linux/src/ui/options_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h)
+  - [linux/src/ui/options_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp)
+  - [linux/src/ui/floating_window.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h)
+  - [linux/src/ui/floating_window.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.cpp)
+  - [linux/tests/test_core.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `2/2` passed, zero warnings, `xvfb-run` smoke exit `124` (clean timeout).
+
+## Parity Phase P2 — Fullscreen Auto-Hide & Global Hotkeys
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/platform/fullscreen_detector.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h)
+  - [linux/src/platform/fullscreen_detector.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.cpp)
+  - [linux/src/platform/hotkey_manager.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h)
+  - [linux/src/platform/hotkey_manager.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.cpp)
+  - [linux/tests/test_platform.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_platform.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `3/3` passed (`telemetry_unit_tests`, `core_unit_tests`, `platform_unit_tests`), zero warnings, `xvfb-run` smoke exit `124`.
+
+## Parity Phase P3 — Alerts Engine, Connection Details, Traffic Graph & Auto-Update
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/core/alert_engine.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h)
+  - [linux/src/core/alert_engine.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp)
+  - [linux/src/core/update_checker.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.h)
+  - [linux/src/core/update_checker.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.cpp)
+  - [linux/src/telemetry/net_details.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h)
+  - [linux/src/telemetry/net_details.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.cpp)
+  - [linux/src/ui/connection_details_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h)
+  - [linux/src/ui/connection_details_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp)
+  - [linux/src/ui/history_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h)
+  - [linux/src/ui/history_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `3/3` passed (including `AlertEngine` cooldown, `NetDetails` sysfs parsing, and `UpdateChecker` SemVer/HTTPS tests), zero warnings, `xvfb-run` smoke exit `124`.
+
+## Parity Phase P4 — Native Taskbar / Panel Embedding & D-Bus Bridge
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/ui/taskbar_window.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h)
+  - [linux/src/ui/taskbar_window.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp)
+  - [linux/src/platform/dbus_service.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h)
+  - [linux/src/platform/dbus_service.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp)
+  - [linux/applets/xfce-genmon/trafficmonitor-genmon.sh](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/xfce-genmon/trafficmonitor-genmon.sh)
+  - [linux/applets/gnome-extension/trafficmonitor@linux/metadata.json](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/gnome-extension/trafficmonitor@linux/metadata.json)
+  - [linux/applets/gnome-extension/trafficmonitor@linux/extension.js](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/gnome-extension/trafficmonitor@linux/extension.js)
+  - [linux/applets/kde-plasmoid/org.trafficmonitor.panel/metadata.json](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/kde-plasmoid/org.trafficmonitor.panel/metadata.json)
+  - [linux/applets/kde-plasmoid/org.trafficmonitor.panel/contents/ui/main.qml](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/kde-plasmoid/org.trafficmonitor.panel/contents/ui/main.qml)
+- **Verification Gate Output:**
+  - Applet syntax (`bash -n`, `json.load`): `JSON_OK`, exit code `0`.
+  - ASan+UBSan & Release `ctest`: `3/3` passed, `xvfb-run` smoke exit `124`.
+
+## Parity Phase P5 — Native Linux Plugin System (`dlopen` ABI + Reference Plugins)
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/include/tm_plugin_api.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h)
+  - [linux/src/core/plugin_manager.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h)
+  - [linux/src/core/plugin_manager.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.cpp)
+  - [linux/plugins/battery/battery_plugin.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/plugins/battery/battery_plugin.cpp)
+  - [linux/plugins/local_ip/local_ip_plugin.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/plugins/local_ip/local_ip_plugin.cpp)
+  - [linux/plugins/demo/demo_plugin.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/plugins/demo/demo_plugin.cpp)
+  - [linux/tests/test_plugins.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_plugins.cpp)
+  - [linux/tests/bad_abi_plugin.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/bad_abi_plugin.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `4/4` passed (`telemetry_unit_tests`, `core_unit_tests`, `platform_unit_tests`, `plugin_unit_tests`) with zero leaks, zero compiler warnings, `xvfb-run` smoke exit `124`.
+
+## Parity Phase P6 — Debian Packaging (`1.86.0`), Hardening & Release CI Update
+- **Status:** DONE
+- **Files Updated:**
+  - [linux/CMakeLists.txt](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt)
+  - [debian/control](file:///home/mr_hacker/Downloads/TrafficMonitor/debian/control)
+  - [debian/changelog](file:///home/mr_hacker/Downloads/TrafficMonitor/debian/changelog)
+  - [.github/workflows/release-linux-deb.yml](file:///home/mr_hacker/Downloads/TrafficMonitor/.github/workflows/release-linux-deb.yml)
+- **Verification Gate Output:**
+  - `checksec --file=linux/build/trafficmonitor`: `Full RELRO`, `Canary found`, `NX enabled`, `PIE enabled`, `No RPATH`, `No RUNPATH`, `FORTIFY: Yes`.
+  - `dpkg-buildpackage -us -uc -b`: Exit code `0`, produced `../trafficmonitor_1.86.0_amd64.deb` (`640676` bytes, SHA256 `51255cfd7fcef07f1b9fd2fb72ce63c53e78bc45bf7b2deb9f1e7fbda2fe3579`).
+  - `lintian --fail-on error ../trafficmonitor_1.86.0_amd64.deb`: Exit code `0` (0 errors, 0 warnings).
+  - CI YAML (`yaml.safe_load`): `YAML_VALID: ['build-deb', 'release']`.
+
+---
+
 ## Security & Anti-Regression Checklist
 - [x] **Least privilege:** Runs as unprivileged user via `/proc` and `/sys/class/hwmon`; zero `WinRing0` / root requirements.
 - [x] **No vulnerable bundled deps:** Links system `libtinyxml2-11` (`11.0.0`) via `find_package(tinyxml2 REQUIRED)`; excludes Windows binaries/DLLs.

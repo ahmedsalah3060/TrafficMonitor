@@ -35,6 +35,7 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-config.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-shared-targets.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-shared-targets-none.cmake",
+		"/usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Config.cmake",
@@ -233,6 +234,31 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsMacros.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsPlugins.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsVersionlessAliasTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+		"/usr/share/cmake-4.3/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargetsPrecheck.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake",
+		"/usr/share/cmake-4.3/Modules/FindX11.cmake",
+		"/usr/share/cmake-4.3/Modules/FindFreetype.cmake",
+		"/usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-4.3/Modules/FindFontconfig.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPkgConfig.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake",
+		"/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake",
+		"/usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake",
+		"/usr/share/cmake-4.3/Modules/CheckLibraryExists.cmake",
 		"/usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake",
 		"/usr/share/cmake-4.3/Modules/CTest.cmake",
 		"/usr/share/cmake-4.3/Modules/CTestUseLaunchers.cmake",
@@ -253,9 +279,33 @@
 			null
 		],
 		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h",
+			"Mu",
+			"YPKJ5OE7LN/moc_connection_details_dialog.cpp",
+			null
+		],
+		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h",
 			"Mu",
 			"YPKJ5OE7LN/moc_floating_window.cpp",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h",
+			"Mu",
+			"YPKJ5OE7LN/moc_history_dialog.cpp",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h",
+			"Mu",
+			"YPKJ5OE7LN/moc_options_dialog.cpp",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h",
+			"Mu",
+			"YPKJ5OE7LN/moc_taskbar_window.cpp",
 			null
 		],
 		[
@@ -271,7 +321,9 @@
 	"MOC_DEFINITIONS" : 
 	[
 		"QT_CORE_LIB",
+		"QT_DBUS_LIB",
 		"QT_GUI_LIB",
+		"QT_NETWORK_LIB",
 		"QT_NO_DEBUG",
 		"QT_WIDGETS_LIB",
 		"TINYXML2_IMPORT",
@@ -287,10 +339,13 @@
 	"MOC_INCLUDES" : 
 	[
 		"/home/mr_hacker/Downloads/TrafficMonitor/linux/src",
-		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
-		"/usr/include/x86_64-linux-gnu/qt6",
+		"/home/mr_hacker/Downloads/TrafficMonitor/linux/include",
 		"/usr/include/x86_64-linux-gnu/qt6/QtCore",
+		"/usr/include/x86_64-linux-gnu/qt6",
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
+		"/usr/include/x86_64-linux-gnu/qt6/QtDBus",
+		"/usr/include/x86_64-linux-gnu/qt6/QtNetwork",
+		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
 		"/usr/include/x86_64-linux-gnu/qt6/QtGui",
 		"/usr/include",
 		"/usr/include/c++/16",
@@ -322,7 +377,10 @@
 	],
 	"MOC_PREDEFS_FILE" : "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/moc_predefs.h",
 	"MOC_RELAXED_MODE" : false,
-	"MOC_SKIP" : [],
+	"MOC_SKIP" : 
+	[
+		"/home/mr_hacker/Downloads/TrafficMonitor/linux/build/tm_platform_autogen/mocs_compilation.cpp"
+	],
 	"MULTI_CONFIG" : false,
 	"PARALLEL" : 6,
 	"PARSE_CACHE_FILE" : "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/trafficmonitor_autogen.dir/ParseCache.txt",
@@ -339,12 +397,32 @@
 			null
 		],
 		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp",
+			"Mu",
+			null
+		],
+		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.cpp",
 			"Mu",
 			null
 		],
 		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp",
+			"Mu",
+			null
+		],
+		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp",
+			"Mu",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp",
+			"Mu",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp",
 			"Mu",
 			null
 		],

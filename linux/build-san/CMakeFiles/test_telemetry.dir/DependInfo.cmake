@@ -8,6 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "" "test_telemetry_autogen/timestamp" "custom" "test_telemetry_autogen/deps"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_telemetry_autogen/mocs_compilation.cpp" "CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_telemetry.cpp" "CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o" "gcc" "CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o.d"
   "" "test_telemetry" "gcc" "CMakeFiles/test_telemetry.dir/link.d"
   )

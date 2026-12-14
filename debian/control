@@ -7,6 +7,7 @@ Build-Depends:
  cmake,
  pkgconf | pkg-config,
  qt6-base-dev,
+ libx11-dev,
  libtinyxml2-dev
 Standards-Version: 4.7.0
 Homepage: https://github.com/zhongyang219/TrafficMonitor
@@ -20,6 +21,8 @@ Description: Native Linux network speed and hardware monitor
  network upload and download speeds, CPU and memory usage, and unprivileged
  hardware temperatures read from /proc and /sys/class/hwmon.
  .
- Features include a translucent always-on-top floating widget, skin support
- (skin.xml and skin.ini), StatusNotifierItem system tray integration, daily
- traffic history tracking, and XDG login autostart.
+ Features include a translucent always-on-top floating widget, docked taskbar
+ panel bar with D-Bus telemetry and XFCE/GNOME/KDE applets, skin support
+ (skin.xml and skin.ini), fullscreen auto-hide, global hotkeys, threshold
+ alerts, connection details, historical traffic graph and CSV export, and a
+ native C++17 dlopen plugin system.

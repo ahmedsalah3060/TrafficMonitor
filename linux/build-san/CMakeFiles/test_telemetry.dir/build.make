@@ -69,13 +69,33 @@ include CMakeFiles/test_telemetry.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/test_telemetry.dir/flags.make
 
+test_telemetry_autogen/timestamp: /usr/lib/qt6/libexec/moc
+test_telemetry_autogen/timestamp: CMakeFiles/test_telemetry.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC for target test_telemetry"
+	/usr/bin/cmake -E cmake_autogen /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles/test_telemetry_autogen.dir/AutogenInfo.json Debug
+	/usr/bin/cmake -E touch /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_telemetry_autogen/timestamp
+
 CMakeFiles/test_telemetry.dir/codegen:
 .PHONY : CMakeFiles/test_telemetry.dir/codegen
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o: CMakeFiles/test_telemetry.dir/flags.make
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o: test_telemetry_autogen/mocs_compilation.cpp
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o: CMakeFiles/test_telemetry.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o -MF CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_telemetry_autogen/mocs_compilation.cpp
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_telemetry_autogen/mocs_compilation.cpp > CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.i
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_telemetry_autogen/mocs_compilation.cpp -o CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.s
 
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: CMakeFiles/test_telemetry.dir/flags.make
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_telemetry.cpp
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: CMakeFiles/test_telemetry.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o -MF CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o.d -o CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_telemetry.cpp
 
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.i: cmake_force
@@ -88,17 +108,19 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.s: cmake_force
 
 # Object files for target test_telemetry
 test_telemetry_OBJECTS = \
+"CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o" \
 "CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o"
 
 # External object files for target test_telemetry
 test_telemetry_EXTERNAL_OBJECTS =
 
+test_telemetry: CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o
 test_telemetry: CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o
 test_telemetry: CMakeFiles/test_telemetry.dir/build.make
 test_telemetry: CMakeFiles/test_telemetry.dir/compiler_depend.ts
 test_telemetry: libtm_telemetry.a
 test_telemetry: CMakeFiles/test_telemetry.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_telemetry"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable test_telemetry"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_telemetry.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -109,7 +131,7 @@ CMakeFiles/test_telemetry.dir/clean:
 	$(CMAKE_COMMAND) -P CMakeFiles/test_telemetry.dir/cmake_clean.cmake
 .PHONY : CMakeFiles/test_telemetry.dir/clean
 
-CMakeFiles/test_telemetry.dir/depend:
+CMakeFiles/test_telemetry.dir/depend: test_telemetry_autogen/timestamp
 	cd /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mr_hacker/Downloads/TrafficMonitor/linux /home/mr_hacker/Downloads/TrafficMonitor/linux /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles/test_telemetry.dir/DependInfo.cmake "--color=$(COLOR)" test_telemetry
 .PHONY : CMakeFiles/test_telemetry.dir/depend
 

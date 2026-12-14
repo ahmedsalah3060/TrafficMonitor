@@ -1,3 +1,17 @@
+trafficmonitor (1.86.0) unstable; urgency=medium
+
+  * Full Windows feature-parity Linux release (Phases P1-P5):
+    - Unified AppConfig INI model and 5-tab Qt 6 Options dialog.
+    - X11 fullscreen auto-hide and global hotkeys with Wayland fallback.
+    - Threshold alerts via org.freedesktop.Notifications, Connection Details,
+      tabbed Historical Traffic graph/table with CSV export, and HTTPS updater.
+    - Docked Taskbar/Panel bar, org.trafficmonitor.Daemon D-Bus service, and
+      XFCE/GNOME/KDE panel applets.
+    - Native C++17 dlopen plugin SDK (tm_plugin_api.h) and built-in battery,
+      local_ip, and demo plugins.
+
+ -- TrafficMonitor Contributors <noreply@github.com>  Mon, 14 Dec 2026 14:35:00 +0200
+
 trafficmonitor (1.85.1) unstable; urgency=medium
 
   * Initial native Linux Qt 6 release and Debian packaging.

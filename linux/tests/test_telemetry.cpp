@@ -1,4 +1,5 @@
 #include "telemetry/hwmon_monitor.h"
+#include "telemetry/net_details.h"
 #include "telemetry/net_monitor.h"
 #include "telemetry/sys_monitor.h"
 
@@ -153,6 +154,39 @@ void TestLiveProcReadSmoke() {
     AssertTrue(s.memory.valid && s.memory.total_kib > 0, "live /proc/meminfo read failed");
 }
 
+void TestNetDetailsParsing() {
+    namespace fs = std::filesystem;
+    const fs::path root = fs::temp_directory_path() / "tm_test_sys_net";
+    std::error_code ec;
+    fs::remove_all(root, ec);
+    fs::create_directories(root / "eth0" / "statistics");
+
+    auto write_txt = [](const fs::path& p, const std::string& v) {
+        std::ofstream ofs(p);
+        ofs << v << "\n";
+    };
+    write_txt(root / "eth0" / "operstate", "up");
+    write_txt(root / "eth0" / "address", "aa:bb:cc:dd:ee:ff");
+    write_txt(root / "eth0" / "mtu", "1500");
+    write_txt(root / "eth0" / "speed", "1000");
+    write_txt(root / "eth0" / "statistics" / "rx_bytes", "123456");
+    write_txt(root / "eth0" / "statistics" / "tx_bytes", "654321");
+    write_txt(root / "eth0" / "statistics" / "rx_packets", "100");
+    write_txt(root / "eth0" / "statistics" / "tx_packets", "200");
+
+    tm_linux::InterfaceDetails d;
+    AssertTrue(tm_linux::ReadInterfaceSysfsDetails(root, "eth0", d),
+               "ReadInterfaceSysfsDetails failed");
+    AssertTrue(d.operstate == "up", "operstate mismatch");
+    AssertTrue(d.mac_address == "aa:bb:cc:dd:ee:ff", "mac mismatch");
+    AssertTrue(d.mtu == 1500, "mtu mismatch");
+    AssertTrue(d.link_speed_mbps == 1000, "link speed mismatch");
+    AssertTrue(d.rx_bytes == 123456 && d.tx_bytes == 654321, "byte counters mismatch");
+    AssertTrue(d.rx_packets == 100 && d.tx_packets == 200, "packet counters mismatch");
+
+    fs::remove_all(root, ec);
+}
+
 }  // namespace
 
 int main() {
@@ -161,6 +195,7 @@ int main() {
         TestSysMonitorParsing();
         TestHwmonSyntheticFixtures();
         TestLiveProcReadSmoke();
+        TestNetDetailsParsing();
         std::cout << "All telemetry tests passed!\n";
         return 0;
     } catch (const std::exception& ex) {

@@ -115,6 +115,15 @@ test_telemetry_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
   /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargetsPrecheck.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargetsPrecheck.cmake \
+  /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
   /usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \
@@ -153,17 +162,22 @@ test_telemetry_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
   /usr/share/cmake-4.3/Modules/CTestUseLaunchers.cmake \
   /usr/share/cmake-4.3/Modules/CheckCXXCompilerFlag.cmake \
   /usr/share/cmake-4.3/Modules/CheckCXXSourceCompiles.cmake \
+  /usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake \
   /usr/share/cmake-4.3/Modules/CheckIncludeFileCXX.cmake \
   /usr/share/cmake-4.3/Modules/CheckLibraryExists.cmake \
   /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
   /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake \
   /usr/share/cmake-4.3/Modules/Compiler/GNU.cmake \
   /usr/share/cmake-4.3/Modules/DartConfiguration.tcl.in \
+  /usr/share/cmake-4.3/Modules/FindFontconfig.cmake \
+  /usr/share/cmake-4.3/Modules/FindFreetype.cmake \
   /usr/share/cmake-4.3/Modules/FindOpenGL.cmake \
   /usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake \
   /usr/share/cmake-4.3/Modules/FindPackageMessage.cmake \
+  /usr/share/cmake-4.3/Modules/FindPkgConfig.cmake \
   /usr/share/cmake-4.3/Modules/FindThreads.cmake \
   /usr/share/cmake-4.3/Modules/FindVulkan.cmake \
+  /usr/share/cmake-4.3/Modules/FindX11.cmake \
   /usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake \
   /usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake \
   /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake \
@@ -181,10 +195,15 @@ test_telemetry_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
   /usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake \
   /usr/share/cmake-4.3/Modules/Platform/Linux.cmake \
   /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake \
+  /usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake \
   /usr/share/cmake-4.3/Templates/CTestScript.cmake.in
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o: test_telemetry_autogen/mocs_compilation.cpp \
+  /usr/include/stdc-predef.h
 
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_telemetry.cpp \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
   /usr/include/alloca.h \
@@ -498,6 +517,7 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
   /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
   /usr/lib/x86_64-linux-gnu/libm.so.6 \
   /usr/lib/x86_64-linux-gnu/libmvec.so.1 \
+  CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o \
   CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o \
   libtm_telemetry.a
 
@@ -656,8 +676,6 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/stdlib.h:
 
-/usr/include/stdc-predef.h:
-
 /usr/include/pthread.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
@@ -695,8 +713,6 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 /usr/include/c++/16/tr1/ell_integral.tcc:
 
 /usr/include/c++/16/tr1/beta_function.tcc:
-
-/usr/include/c++/16/tr1/bessel_function.tcc:
 
 /usr/include/c++/16/system_error:
 
@@ -756,11 +772,11 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/c++/16/bits/version.h:
 
-/usr/include/c++/16/bits/vector.tcc:
-
 /usr/include/c++/16/bits/utility.h:
 
 /usr/include/c++/16/bits/streambuf.tcc:
+
+CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 
 /usr/include/c++/16/bits/stl_uninitialized.h:
 
@@ -792,27 +808,73 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/c++/16/bits/stdexcept_except.h:
 
-/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h:
+/usr/include/c++/16/bits/std_abs.h:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargets.cmake:
+/usr/include/c++/16/bits/sstream.tcc:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomDocumentNamespaceHelpers.cmake:
+/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargets-none.cmake:
+/usr/include/c++/16/bits/specfun.h:
 
-/usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake:
+/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+
+/usr/include/c++/16/bits/shared_ptr_base.h:
+
+/usr/include/c++/16/bits/stringfwd.h:
+
+/usr/include/c++/16/bits/shared_ptr.h:
+
+/usr/include/c++/16/bits/requires_hosted.h:
 
 /usr/include/c++/16/bits/range_access.h:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake:
+/usr/include/c++/16/bits/quoted_string.h:
+
+/usr/include/c++/16/bits/ptr_traits.h:
+
+/usr/include/c++/16/bits/predefined_ops.h:
+
+/usr/include/c++/16/bits/ostream_print.h:
+
+/usr/include/c++/16/bits/ostream_insert.h:
+
+/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h:
+
+/usr/include/c++/16/bits/ostream.tcc:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake:
+
+/usr/include/c++/16/bits/exception_defines.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake:
+
+/usr/share/cmake-4.3/Modules/FindFontconfig.cmake:
+
+/usr/include/c++/16/bits/vector.tcc:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsDependencies.cmake:
+
+/usr/include/c++/16/bits/refwrap.h:
+
+/usr/share/cmake-4.3/Modules/Internal/CheckSourceCompiles.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake:
 
 /usr/include/c++/16/tr1/gamma.tcc:
 
 /usr/include/c++/16/bits/erase_if.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTargetHelpers.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/iscanonical.h:
 
@@ -834,13 +896,7 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsDependencies.cmake:
-
 /usr/include/c++/16/bits/localefwd.h:
-
-/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h:
-
-/usr/include/c++/16/bits/ostream.tcc:
 
 /usr/include/c++/16/bits/string_view.tcc:
 
@@ -875,6 +931,8 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o:
 
 /usr/include/c++/16/filesystem:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/FindWrapOpenGL.cmake:
 
@@ -916,17 +974,13 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersion.cmake:
 
+/usr/include/c++/16/bits/parse_numbers.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsPlugins.cmake:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsConfig.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreTargetsPrecheck.cmake:
-
-/usr/include/c++/16/bits/ostream_print.h:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreMacros.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/crtn.o:
 
@@ -934,7 +988,11 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicExternalProjectHelpers.cmake:
 
-/usr/include/c++/16/bits/predefined_ops.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomDocumentNamespaceHelpers.cmake:
+
+/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargets.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicDependencyHelpers.cmake:
 
@@ -1000,6 +1058,10 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFinalizerHelpers.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake:
+
+/usr/include/c++/16/bits/ios_base.h:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6TargetsPrecheck.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake:
@@ -1052,6 +1114,8 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/c++/16/ext/alloc_traits.h:
 
+/usr/share/cmake-4.3/Modules/FindFreetype.cmake:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeatureCommon.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
@@ -1074,25 +1138,13 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake:
 
-/usr/include/c++/16/bits/stringfwd.h:
-
-/usr/include/c++/16/bits/shared_ptr.h:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Dependencies.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeIncludeGuardHelpers.cmake:
 
 /usr/include/c++/16/bits/locale_facets_nonio.tcc:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargetsPrecheck.cmake:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiConfigVersionImpl.cmake:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomOpsHelpers.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsMacros.cmake:
 
 /usr/include/c++/16/bits/hash_bytes.h:
 
@@ -1136,6 +1188,10 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Config.cmake:
 
+/usr/include/c++/16/bits/postypes.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomQtEntityHelpers.cmake:
+
 /usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake:
 
 /usr/lib/x86_64-linux-gnu/crti.o:
@@ -1152,31 +1208,15 @@ test_telemetry: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake:
 
-/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/c++/16/bits/specfun.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsDependencies.cmake:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake:
-
-/usr/include/c++/16/bits/refwrap.h:
-
-/usr/share/cmake-4.3/Modules/Internal/CheckSourceCompiles.cmake:
-
 CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o:
 
 /usr/share/cmake-4.3/Modules/FindVulkan.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicPluginHelpers_v2.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreTargetsPrecheck.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfig.cmake:
-
-/usr/include/c++/16/bits/ios_base.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/FindWrapVulkanHeaders.cmake:
 
@@ -1184,9 +1224,9 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o:
 
 /usr/include/c++/16/cstdio:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomDepHelpers.cmake:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomDepHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomPurlHelpers.cmake:
 
@@ -1210,27 +1250,49 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicTargetHelpers.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiConfigVersionImpl.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargetsPrecheck.cmake:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreVersionlessAliasTargets.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
 
 CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsDependencies.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsMacros.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargets-none.cmake:
+
+/usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake:
+
 /lib64/ld-linux-x86-64.so.2:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfig.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsAdditionalTargetInfo.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfig.cmake:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfig.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets-none.cmake:
 
 /usr/include/c++/16/iosfwd:
 
-/usr/include/c++/16/bits/fs_dir.h:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake:
 
+/usr/include/c++/16/bits/fs_dir.h:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargetsPrecheck.cmake:
+
+/usr/share/cmake-4.3/Modules/FindPkgConfig.cmake:
 
 /usr/share/cmake-4.3/Modules/CTestTargets.cmake:
 
@@ -1262,6 +1324,14 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/share/cmake-4.3/Modules/CMakeCommonLanguageInclude.cmake:
 
+/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
+
+/usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/usr/include/c++/16/bits/node_handle.h:
+
+/usr/share/cmake-4.3/Modules/CMakeFindDependencyMacro.cmake:
+
 CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake:
@@ -1286,13 +1356,25 @@ libtm_telemetry.a:
 
 /usr/share/cmake-4.3/Modules/CheckCXXCompilerFlag.cmake:
 
+/usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake:
+
+/usr/include/stdc-predef.h:
+
+/usr/include/c++/16/bits/uses_allocator.h:
+
+/usr/include/asm-generic/posix_types.h:
+
 /usr/include/c++/16/tr1/riemann_zeta.tcc:
 
 /usr/include/c++/16/initializer_list:
 
 /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake:
 
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h:
+
 /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargetsPrecheck.cmake:
 
 /usr/share/cmake-4.3/Modules/FindOpenGL.cmake:
 
@@ -1302,13 +1384,21 @@ libtm_telemetry.a:
 
 /usr/share/cmake-4.3/Modules/FindPackageMessage.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake:
+
 /usr/include/c++/16/bits/cxxabi_init_exception.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfigVersion.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake:
+
 /usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake:
 
 /usr/include/c++/16/bits/allocated_ptr.h:
+
+/usr/bin/cmake:
+
+/usr/include/c++/16/bits/exception_ptr.h:
 
 /usr/include/c++/16/bits/streambuf_iterator.h:
 
@@ -1324,14 +1414,6 @@ libtm_telemetry.a:
 
 /usr/share/cmake-4.3/Modules/Internal/CheckFlagCommonConfig.cmake:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
-
-/usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
-
-/usr/share/cmake-4.3/Modules/CMakeFindDependencyMacro.cmake:
-
-/usr/include/c++/16/bits/node_handle.h:
-
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
 /usr/share/cmake-4.3/Modules/MacroAddFileDependencies.cmake:
@@ -1346,9 +1428,11 @@ libtm_telemetry.a:
 
 /usr/share/cmake-4.3/Modules/Platform/Linux.cmake:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomQtEntityHelpers.cmake:
+/usr/include/c++/16/tr1/bessel_function.tcc:
 
-/usr/include/c++/16/bits/postypes.h:
+/usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake:
+
+test_telemetry_autogen/mocs_compilation.cpp:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h:
 
@@ -1380,10 +1464,6 @@ libtm_telemetry.a:
 
 /usr/include/asm-generic/int-ll64.h:
 
-/usr/include/c++/16/bits/uses_allocator.h:
-
-/usr/include/asm-generic/posix_types.h:
-
 /usr/include/c++/16/bit:
 
 /usr/include/c++/16/pstl/pstl_config.h:
@@ -1412,8 +1492,6 @@ libtm_telemetry.a:
 
 /usr/include/c++/16/bits/charconv.h:
 
-/usr/include/c++/16/bits/std_abs.h:
-
 /usr/include/c++/16/bits/codecvt.h:
 
 /usr/include/c++/16/bits/concept_check.h:
@@ -1422,21 +1500,15 @@ libtm_telemetry.a:
 
 /usr/include/c++/16/bits/enable_special_members.h:
 
-/usr/include/c++/16/bits/ptr_traits.h:
-
 /usr/include/stdint.h:
 
 /usr/include/endian.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomCommonGenerationHelpers.cmake:
 
+/usr/share/cmake-4.3/Modules/FindX11.cmake:
+
 /usr/include/c++/16/bits/exception.h:
-
-/usr/include/c++/16/bits/exception_defines.h:
-
-/usr/bin/cmake:
-
-/usr/include/c++/16/bits/exception_ptr.h:
 
 /usr/include/c++/16/backward/binders.h:
 
@@ -1477,19 +1549,3 @@ libtm_telemetry.a:
 /usr/include/c++/16/map:
 
 /usr/include/c++/16/bits/new_allocator.h:
-
-/usr/include/c++/16/bits/ostream_insert.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsPlugins.cmake:
-
-/usr/include/c++/16/bits/parse_numbers.h:
-
-/usr/include/c++/16/bits/quoted_string.h:
-
-/usr/include/c++/16/bits/requires_hosted.h:
-
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
-
-/usr/include/c++/16/bits/shared_ptr_base.h:
-
-/usr/include/c++/16/bits/sstream.tcc:

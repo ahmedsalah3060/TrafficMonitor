@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/x86_64-linux-gnu-g++
 CXX_DEFINES = -DTINYXML2_IMPORT -D_FILE_OFFSET_BITS=64
 
-CXX_INCLUDES = -I/home/mr_hacker/Downloads/TrafficMonitor/linux/src
+CXX_INCLUDES = -I/home/mr_hacker/Downloads/TrafficMonitor/linux/src -I/home/mr_hacker/Downloads/TrafficMonitor/linux/include
 
 CXX_FLAGS = -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -O3 -DNDEBUG -std=c++17 -Wall -Wextra -Wpedantic -fstack-protector-strong -fPIE -D_FORTIFY_SOURCE=2
 

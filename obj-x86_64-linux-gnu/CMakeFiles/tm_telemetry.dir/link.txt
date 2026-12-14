@@ -1,2 +1,2 @@
-/usr/bin/x86_64-linux-gnu-ar qc libtm_telemetry.a CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o
+/usr/bin/x86_64-linux-gnu-ar qc libtm_telemetry.a CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o
 /usr/bin/x86_64-linux-gnu-ranlib libtm_telemetry.a

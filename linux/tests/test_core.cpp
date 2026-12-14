@@ -1,3 +1,5 @@
+#include "core/alert_engine.h"
+#include "core/app_config.h"
 #include "core/history_store.h"
 #include "core/lang_loader.h"
 #include "core/paths.h"
@@ -168,6 +170,124 @@ void TestPaths() {
     Expect(paths.system_data == "/usr/share/trafficmonitor", "system_data mismatch");
 }
 
+void TestAppConfig() {
+    tm_linux::AppConfig cfg;
+    cfg.interface_name = "eth0";
+    cfg.skin_name = "xml_test";
+    cfg.language_file = "English.ini";
+    cfg.check_updates_on_startup = true;
+    cfg.show_more_info = false;
+    cfg.use_custom_font = true;
+    cfg.font_family = "DejaVu Sans";
+    cfg.font_size = 999;  // should clamp to 48
+    cfg.use_custom_colors = true;
+    cfg.bg_color = {10, 20, 30};
+    cfg.text_colors[tm_linux::DisplayItem::Up] = {255, 128, 0};
+    cfg.text_colors[tm_linux::DisplayItem::Down] = {0, 200, 255};
+    cfg.opacity = 0.05;  // should clamp to 0.2
+    cfg.unit_mode = tm_linux::SpeedUnitMode::AutoBits;
+    cfg.swap_up_down = true;
+    cfg.short_unit = true;
+    cfg.always_on_top = false;
+    cfg.lock_position = true;
+    cfg.mouse_through = true;
+    cfg.snap_to_edges = false;
+    cfg.hide_when_fullscreen = false;
+    cfg.has_window_pos = true;
+    cfg.window_x = 123;
+    cfg.window_y = 456;
+    cfg.show_taskbar_window = true;
+    cfg.taskbar_position = tm_linux::TaskbarPosition::Bottom;
+    cfg.taskbar_theme = tm_linux::TaskbarTheme::Custom;
+    cfg.taskbar_bg_color = {1, 2, 3};
+    cfg.taskbar_text_color = {250, 251, 252};
+    cfg.taskbar_x_offset = -50;  // should clamp to 0
+    cfg.visible_items = {"up", "down", "cpu_temperature"};
+    cfg.alert_daily_traffic_enabled = true;
+    cfg.alert_daily_traffic_mib = 2048;
+    cfg.alert_cpu_temp_enabled = true;
+    cfg.alert_cpu_temp_c = 500;  // should clamp to 120
+    cfg.alert_cooldown_seconds = 1;  // should clamp to 10
+    cfg.hotkey_toggle_floating = "Ctrl+Alt+F";
+    cfg.hotkey_open_options = "Ctrl+Alt+O";
+    cfg.SetPluginDisabled("battery", true);
+
+    const std::filesystem::path tmp_cfg =
+        std::filesystem::temp_directory_path() / "tm_test_settings.ini";
+    Expect(cfg.SaveToFile(tmp_cfg), "AppConfig SaveToFile failed");
+
+    tm_linux::AppConfig loaded;
+    Expect(loaded.LoadFromFile(tmp_cfg), "AppConfig LoadFromFile failed");
+    Expect(loaded.interface_name == "eth0", "AppConfig interface_name mismatch");
+    Expect(loaded.skin_name == "xml_test", "AppConfig skin_name mismatch");
+    Expect(loaded.check_updates_on_startup, "AppConfig check_updates mismatch");
+    Expect(!loaded.show_more_info, "AppConfig show_more_info mismatch");
+    Expect(loaded.use_custom_font && loaded.font_family == "DejaVu Sans",
+           "AppConfig font mismatch");
+    Expect(loaded.font_size == 48, "AppConfig font_size clamping mismatch");
+    Expect(loaded.use_custom_colors && loaded.bg_color.r == 10 && loaded.bg_color.g == 20 &&
+               loaded.bg_color.b == 30,
+           "AppConfig bg_color mismatch");
+    Expect(loaded.text_colors.count(tm_linux::DisplayItem::Up) == 1 &&
+               loaded.text_colors.at(tm_linux::DisplayItem::Up).r == 255 &&
+               loaded.text_colors.at(tm_linux::DisplayItem::Up).g == 128,
+           "AppConfig text_colors[Up] mismatch");
+    Expect(loaded.opacity >= 0.19 && loaded.opacity <= 0.21, "AppConfig opacity clamping mismatch");
+    Expect(loaded.unit_mode == tm_linux::SpeedUnitMode::AutoBits, "AppConfig unit_mode mismatch");
+    Expect(loaded.swap_up_down && loaded.short_unit, "AppConfig swap/short_unit mismatch");
+    Expect(!loaded.always_on_top && loaded.lock_position && loaded.mouse_through &&
+               !loaded.snap_to_edges && !loaded.hide_when_fullscreen,
+           "AppConfig window behavior flags mismatch");
+    Expect(loaded.has_window_pos && loaded.window_x == 123 && loaded.window_y == 456,
+           "AppConfig window_pos mismatch");
+    Expect(loaded.show_taskbar_window &&
+               loaded.taskbar_position == tm_linux::TaskbarPosition::Bottom &&
+               loaded.taskbar_theme == tm_linux::TaskbarTheme::Custom &&
+               loaded.taskbar_x_offset == 0,
+           "AppConfig taskbar mismatch");
+    Expect(loaded.visible_items.size() == 3 && loaded.visible_items[2] == "cpu_temperature",
+           "AppConfig visible_items mismatch");
+    Expect(loaded.alert_daily_traffic_enabled && loaded.alert_daily_traffic_mib == 2048 &&
+               loaded.alert_cpu_temp_c == 120 && loaded.alert_cooldown_seconds == 10,
+           "AppConfig alerts clamping mismatch");
+    Expect(loaded.hotkey_toggle_floating == "Ctrl+Alt+F" &&
+               loaded.hotkey_open_options == "Ctrl+Alt+O",
+           "AppConfig hotkeys mismatch");
+    Expect(loaded.IsPluginDisabled("battery"), "AppConfig disabled_plugins mismatch");
+
+    std::error_code ec;
+    std::filesystem::remove(tmp_cfg, ec);
+}
+
+void TestAlertEngine() {
+    tm_linux::AppConfig cfg;
+    cfg.alert_daily_traffic_enabled = true;
+    cfg.alert_daily_traffic_mib = 500;
+    cfg.alert_cpu_temp_enabled = true;
+    cfg.alert_cpu_temp_c = 80;
+    cfg.alert_cpu_usage_enabled = true;
+    cfg.alert_cpu_usage_pct = 90;
+    cfg.alert_cooldown_seconds = 300;
+
+    tm_linux::AlertEngine engine;
+    tm_linux::AlertMetrics m;
+    m.today_total_kib = 500ULL * 1024ULL;
+    m.cpu_temp_c = 82.5;
+    m.cpu_usage_percent = 95.0;
+
+    // First evaluation should trigger all 3 rules
+    auto ev1 = engine.Evaluate(cfg, m, 1000);
+    Expect(ev1.size() == 3, "AlertEngine should fire 3 alerts initially");
+
+    // Within cooldown: 0 alerts
+    auto ev2 = engine.Evaluate(cfg, m, 1100);
+    Expect(ev2.empty(), "AlertEngine should respect cooldown");
+
+    // After cooldown expires: fires again
+    auto ev3 = engine.Evaluate(cfg, m, 1301);
+    Expect(ev3.size() == 3, "AlertEngine should fire again after cooldown");
+}
+
 }  // namespace
 
 int main() {
@@ -176,6 +296,8 @@ int main() {
     TestHistoryStore();
     TestUrlGuard();
     TestPaths();
+    TestAppConfig();
+    TestAlertEngine();
 
     if (g_failures == 0) {
         std::cout << "All core unit tests passed.\n";

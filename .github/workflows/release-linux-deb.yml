@@ -41,6 +41,7 @@ jobs:
             debhelper \
             dpkg-dev \
             qt6-base-dev \
+            libx11-dev \
             libtinyxml2-dev \
             lintian \
             xvfb \
@@ -52,9 +53,11 @@ jobs:
             -DCMAKE_BUILD_TYPE=Debug \
             -DTM_ENABLE_HARDENING=OFF \
             -DTM_ENABLE_SANITIZERS=ON \
-            -DTM_BUILD_UI=OFF
+            -DTM_BUILD_UI=ON
           cmake --build linux/build-san -j"$(nproc)"
           ctest --test-dir linux/build-san --output-on-failure
+          bash -n linux/applets/xfce-genmon/trafficmonitor-genmon.sh
+          python3 -c "import json; json.load(open('linux/applets/gnome-extension/trafficmonitor@linux/metadata.json')); json.load(open('linux/applets/kde-plasmoid/org.trafficmonitor.panel/metadata.json'))"
           rm -rf linux/build-san
 
       - name: Build Debian package

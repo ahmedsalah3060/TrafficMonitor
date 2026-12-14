@@ -1,9 +1,9 @@
 Package: trafficmonitor
-Version: 1.85.1
+Version: 1.86.0
 Architecture: amd64
 Maintainer: TrafficMonitor Contributors <noreply@github.com>
-Installed-Size: 2090
-Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6gui6 (>= 6.11.2), libqt6widgets6 (>= 6.3.0), libstdc++6 (>= 13.1), libtinyxml2-11 (>= 11.0.0)
+Installed-Size: 2565
+Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.11.2), libqt6network6 (>= 6.7.2), libqt6widgets6 (>= 6.6.0), libstdc++6 (>= 13.1), libtinyxml2-11 (>= 11.0.0), libx11-6
 Section: utils
 Priority: optional
 Homepage: https://github.com/zhongyang219/TrafficMonitor
@@ -12,6 +12,8 @@ Description: Native Linux network speed and hardware monitor
  network upload and download speeds, CPU and memory usage, and unprivileged
  hardware temperatures read from /proc and /sys/class/hwmon.
  .
- Features include a translucent always-on-top floating widget, skin support
- (skin.xml and skin.ini), StatusNotifierItem system tray integration, daily
- traffic history tracking, and XDG login autostart.
+ Features include a translucent always-on-top floating widget, docked taskbar
+ panel bar with D-Bus telemetry and XFCE/GNOME/KDE applets, skin support
+ (skin.xml and skin.ini), fullscreen auto-hide, global hotkeys, threshold
+ alerts, connection details, historical traffic graph and CSV export, and a
+ native C++17 dlopen plugin system.

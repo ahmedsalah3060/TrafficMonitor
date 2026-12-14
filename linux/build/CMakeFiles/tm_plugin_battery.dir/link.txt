@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC -O3 -DNDEBUG -shared -Wl,-z,relro -Wl,-z,now -Wl,--dependency-file=CMakeFiles/tm_plugin_battery.dir/link.d -Wl,-soname,libtm_plugin_battery.so -o plugins/libtm_plugin_battery.so CMakeFiles/tm_plugin_battery.dir/plugins/battery/battery_plugin.cpp.o

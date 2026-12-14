@@ -112,6 +112,15 @@ test_telemetry_autogen/timestamp: \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargetsPrecheck.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargetsPrecheck.cmake \
+	/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsAdditionalTargetInfo.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfig.cmake \
 	/usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsConfigVersion.cmake \
@@ -150,17 +159,22 @@ test_telemetry_autogen/timestamp: \
 	/usr/share/cmake-4.3/Modules/CTestUseLaunchers.cmake \
 	/usr/share/cmake-4.3/Modules/CheckCXXCompilerFlag.cmake \
 	/usr/share/cmake-4.3/Modules/CheckCXXSourceCompiles.cmake \
+	/usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake \
 	/usr/share/cmake-4.3/Modules/CheckIncludeFileCXX.cmake \
 	/usr/share/cmake-4.3/Modules/CheckLibraryExists.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake \
 	/usr/share/cmake-4.3/Modules/Compiler/GNU.cmake \
 	/usr/share/cmake-4.3/Modules/DartConfiguration.tcl.in \
+	/usr/share/cmake-4.3/Modules/FindFontconfig.cmake \
+	/usr/share/cmake-4.3/Modules/FindFreetype.cmake \
 	/usr/share/cmake-4.3/Modules/FindOpenGL.cmake \
 	/usr/share/cmake-4.3/Modules/FindPackageHandleStandardArgs.cmake \
 	/usr/share/cmake-4.3/Modules/FindPackageMessage.cmake \
+	/usr/share/cmake-4.3/Modules/FindPkgConfig.cmake \
 	/usr/share/cmake-4.3/Modules/FindThreads.cmake \
 	/usr/share/cmake-4.3/Modules/FindVulkan.cmake \
+	/usr/share/cmake-4.3/Modules/FindX11.cmake \
 	/usr/share/cmake-4.3/Modules/GNUInstallDirs.cmake \
 	/usr/share/cmake-4.3/Modules/Internal/CMakeCXXLinkerInformation.cmake \
 	/usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake \
@@ -178,5 +192,6 @@ test_telemetry_autogen/timestamp: \
 	/usr/share/cmake-4.3/Modules/Platform/Linux-Initialize.cmake \
 	/usr/share/cmake-4.3/Modules/Platform/Linux.cmake \
 	/usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake \
+	/usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake \
 	/usr/share/cmake-4.3/Templates/CTestScript.cmake.in \
 	/usr/bin/cmake

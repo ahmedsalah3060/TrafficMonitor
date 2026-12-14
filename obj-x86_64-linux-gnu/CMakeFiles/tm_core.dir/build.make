@@ -145,13 +145,58 @@ CMakeFiles/tm_core.dir/src/core/url_guard.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_core.dir/src/core/url_guard.cpp.s"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/url_guard.cpp -o CMakeFiles/tm_core.dir/src/core/url_guard.cpp.s
 
+CMakeFiles/tm_core.dir/src/core/app_config.cpp.o: CMakeFiles/tm_core.dir/flags.make
+CMakeFiles/tm_core.dir/src/core/app_config.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp
+CMakeFiles/tm_core.dir/src/core/app_config.cpp.o: CMakeFiles/tm_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/tm_core.dir/src/core/app_config.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_core.dir/src/core/app_config.cpp.o -MF CMakeFiles/tm_core.dir/src/core/app_config.cpp.o.d -o CMakeFiles/tm_core.dir/src/core/app_config.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp
+
+CMakeFiles/tm_core.dir/src/core/app_config.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tm_core.dir/src/core/app_config.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp > CMakeFiles/tm_core.dir/src/core/app_config.cpp.i
+
+CMakeFiles/tm_core.dir/src/core/app_config.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_core.dir/src/core/app_config.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp -o CMakeFiles/tm_core.dir/src/core/app_config.cpp.s
+
+CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o: CMakeFiles/tm_core.dir/flags.make
+CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp
+CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o: CMakeFiles/tm_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o -MF CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o.d -o CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp
+
+CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp > CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.i
+
+CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp -o CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.s
+
+CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o: CMakeFiles/tm_core.dir/flags.make
+CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.cpp
+CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o: CMakeFiles/tm_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o -MF CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o.d -o CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.cpp
+
+CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.cpp > CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.i
+
+CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.cpp -o CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.s
+
 # Object files for target tm_core
 tm_core_OBJECTS = \
 "CMakeFiles/tm_core.dir/src/core/paths.cpp.o" \
 "CMakeFiles/tm_core.dir/src/core/skin_loader.cpp.o" \
 "CMakeFiles/tm_core.dir/src/core/lang_loader.cpp.o" \
 "CMakeFiles/tm_core.dir/src/core/history_store.cpp.o" \
-"CMakeFiles/tm_core.dir/src/core/url_guard.cpp.o"
+"CMakeFiles/tm_core.dir/src/core/url_guard.cpp.o" \
+"CMakeFiles/tm_core.dir/src/core/app_config.cpp.o" \
+"CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o" \
+"CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o"
 
 # External object files for target tm_core
 tm_core_EXTERNAL_OBJECTS =
@@ -161,9 +206,12 @@ libtm_core.a: CMakeFiles/tm_core.dir/src/core/skin_loader.cpp.o
 libtm_core.a: CMakeFiles/tm_core.dir/src/core/lang_loader.cpp.o
 libtm_core.a: CMakeFiles/tm_core.dir/src/core/history_store.cpp.o
 libtm_core.a: CMakeFiles/tm_core.dir/src/core/url_guard.cpp.o
+libtm_core.a: CMakeFiles/tm_core.dir/src/core/app_config.cpp.o
+libtm_core.a: CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o
+libtm_core.a: CMakeFiles/tm_core.dir/src/core/plugin_manager.cpp.o
 libtm_core.a: CMakeFiles/tm_core.dir/build.make
 libtm_core.a: CMakeFiles/tm_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libtm_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libtm_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/tm_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tm_core.dir/link.txt --verbose=$(VERBOSE)
 

@@ -69,13 +69,33 @@ include CMakeFiles/test_core.dir/progress.make
 # Include the compile flags for this target's objects.
 include CMakeFiles/test_core.dir/flags.make
 
+test_core_autogen/timestamp: /usr/lib/qt6/libexec/moc
+test_core_autogen/timestamp: CMakeFiles/test_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC for target test_core"
+	/usr/bin/cmake -E cmake_autogen /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles/test_core_autogen.dir/AutogenInfo.json Debug
+	/usr/bin/cmake -E touch /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_core_autogen/timestamp
+
 CMakeFiles/test_core.dir/codegen:
 .PHONY : CMakeFiles/test_core.dir/codegen
+
+CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o: CMakeFiles/test_core.dir/flags.make
+CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o: test_core_autogen/mocs_compilation.cpp
+CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o: CMakeFiles/test_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o -MF CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_core_autogen/mocs_compilation.cpp
+
+CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_core_autogen/mocs_compilation.cpp > CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.i
+
+CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/test_core_autogen/mocs_compilation.cpp -o CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.s
 
 CMakeFiles/test_core.dir/tests/test_core.cpp.o: CMakeFiles/test_core.dir/flags.make
 CMakeFiles/test_core.dir/tests/test_core.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp
 CMakeFiles/test_core.dir/tests/test_core.cpp.o: CMakeFiles/test_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_core.dir/tests/test_core.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/test_core.dir/tests/test_core.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_core.dir/tests/test_core.cpp.o -MF CMakeFiles/test_core.dir/tests/test_core.cpp.o.d -o CMakeFiles/test_core.dir/tests/test_core.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp
 
 CMakeFiles/test_core.dir/tests/test_core.cpp.i: cmake_force
@@ -88,18 +108,20 @@ CMakeFiles/test_core.dir/tests/test_core.cpp.s: cmake_force
 
 # Object files for target test_core
 test_core_OBJECTS = \
+"CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o" \
 "CMakeFiles/test_core.dir/tests/test_core.cpp.o"
 
 # External object files for target test_core
 test_core_EXTERNAL_OBJECTS =
 
+test_core: CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o
 test_core: CMakeFiles/test_core.dir/tests/test_core.cpp.o
 test_core: CMakeFiles/test_core.dir/build.make
 test_core: CMakeFiles/test_core.dir/compiler_depend.ts
 test_core: libtm_core.a
 test_core: /usr/lib/x86_64-linux-gnu/libtinyxml2.so.11.0.0
 test_core: CMakeFiles/test_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable test_core"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_core.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -110,7 +132,7 @@ CMakeFiles/test_core.dir/clean:
 	$(CMAKE_COMMAND) -P CMakeFiles/test_core.dir/cmake_clean.cmake
 .PHONY : CMakeFiles/test_core.dir/clean
 
-CMakeFiles/test_core.dir/depend:
+CMakeFiles/test_core.dir/depend: test_core_autogen/timestamp
 	cd /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mr_hacker/Downloads/TrafficMonitor/linux /home/mr_hacker/Downloads/TrafficMonitor/linux /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san /home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles/test_core.dir/DependInfo.cmake "--color=$(COLOR)" test_core
 .PHONY : CMakeFiles/test_core.dir/depend
 
