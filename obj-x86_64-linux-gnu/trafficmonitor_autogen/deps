@@ -24,9 +24,13 @@ trafficmonitor_autogen/timestamp: \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp \
@@ -67,6 +71,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/c++/16/bits/cpp_type_traits.h \
 	/usr/include/c++/16/bits/cxxabi_forced.h \
 	/usr/include/c++/16/bits/cxxabi_init_exception.h \
+	/usr/include/c++/16/bits/deque.tcc \
 	/usr/include/c++/16/bits/enable_special_members.h \
 	/usr/include/c++/16/bits/erase_if.h \
 	/usr/include/c++/16/bits/exception.h \
@@ -127,6 +132,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/c++/16/bits/stl_algobase.h \
 	/usr/include/c++/16/bits/stl_bvector.h \
 	/usr/include/c++/16/bits/stl_construct.h \
+	/usr/include/c++/16/bits/stl_deque.h \
 	/usr/include/c++/16/bits/stl_function.h \
 	/usr/include/c++/16/bits/stl_heap.h \
 	/usr/include/c++/16/bits/stl_iterator.h \
@@ -179,6 +185,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/c++/16/cwctype \
 	/usr/include/c++/16/debug/assertions.h \
 	/usr/include/c++/16/debug/debug.h \
+	/usr/include/c++/16/deque \
 	/usr/include/c++/16/exception \
 	/usr/include/c++/16/ext/aligned_buffer.h \
 	/usr/include/c++/16/ext/alloc_traits.h \
@@ -501,6 +508,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/QIcon \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QPixmap \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qaction.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h \
@@ -561,6 +569,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSystemTrayIcon \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTableWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h \

@@ -1,5 +1,6 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_connection_details_dialog.cpp: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h \
   /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/moc_predefs.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \

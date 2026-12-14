@@ -1,6 +1,7 @@
 /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_options_dialog.cpp: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h \
   /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/moc_predefs.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -483,6 +484,7 @@
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h \
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemdelegate.h \
   /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemview.h \

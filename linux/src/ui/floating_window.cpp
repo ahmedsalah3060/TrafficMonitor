@@ -83,6 +83,11 @@ void FloatingWindow::UpdateSnapshot(const MonitorSnapshot& snapshot) {
     if (prev_plugins != snapshot_.plugin_items.size()) {
         RefreshGeometry();
     }
+    if (config_.show_tool_tip) {
+        setToolTip(BuildMonitorTooltip(snapshot_, config_, lang_));
+    } else if (!toolTip().isEmpty()) {
+        setToolTip(QString());
+    }
     update();
 }
 
@@ -98,9 +103,6 @@ void FloatingWindow::RefreshGeometry() {
 }
 
 QPoint FloatingWindow::SnapPosition(const QPoint& pos) const {
-    if (!config_.snap_to_edges) {
-        return pos;
-    }
     QScreen* screen = QGuiApplication::screenAt(pos + QPoint(width() / 2, height() / 2));
     if (!screen) {
         screen = QGuiApplication::primaryScreen();
@@ -109,27 +111,38 @@ QPoint FloatingWindow::SnapPosition(const QPoint& pos) const {
         return pos;
     }
 
-    constexpr int kSnapPx = 12;
     const QRect area = screen->availableGeometry();
     int x = pos.x();
     int y = pos.y();
 
-    if (std::abs(x - area.left()) <= kSnapPx) {
-        x = area.left();
-    } else if (std::abs((x + width()) - (area.right() + 1)) <= kSnapPx) {
-        x = area.right() + 1 - width();
+    if (config_.snap_to_edges) {
+        constexpr int kSnapPx = 12;
+        if (std::abs(x - area.left()) <= kSnapPx) {
+            x = area.left();
+        } else if (std::abs((x + width()) - (area.right() + 1)) <= kSnapPx) {
+            x = area.right() + 1 - width();
+        }
+
+        if (std::abs(y - area.top()) <= kSnapPx) {
+            y = area.top();
+        } else if (std::abs((y + height()) - (area.bottom() + 1)) <= kSnapPx) {
+            y = area.bottom() + 1 - height();
+        }
     }
 
-    if (std::abs(y - area.top()) <= kSnapPx) {
-        y = area.top();
-    } else if (std::abs((y + height()) - (area.bottom() + 1)) <= kSnapPx) {
-        y = area.bottom() + 1 - height();
+    if (!config_.allow_out_of_border) {
+        x = std::clamp(x, area.left(), std::max(area.left(), area.right() + 1 - width()));
+        y = std::clamp(y, area.top(), std::max(area.top(), area.bottom() + 1 - height()));
     }
 
     return QPoint(x, y);
 }
 
-QString FloatingWindow::FormatSpeed(double bytes_per_sec, SpeedUnitMode mode, bool short_unit) {
+QString FloatingWindow::FormatSpeed(double bytes_per_sec,
+                                    SpeedUnitMode mode,
+                                    bool short_unit,
+                                    bool hide_unit,
+                                    bool separate_space) {
     if (bytes_per_sec < 0.0) {
         bytes_per_sec = 0.0;
     }
@@ -141,31 +154,100 @@ QString FloatingWindow::FormatSpeed(double bytes_per_sec, SpeedUnitMode mode, bo
                           mode == SpeedUnitMode::FixedMb);
     const double val = is_bits ? (bytes_per_sec * 8.0) : bytes_per_sec;
 
-    auto unit = [is_bits, short_unit](const char* full_byte, const char* short_byte,
-                                      const char* full_bit, const char* short_bit) -> QString {
-        if (is_bits) {
-            return QString::fromLatin1(short_unit ? short_bit : full_bit);
+    auto unit = [is_bits, short_unit, hide_unit, separate_space](
+                    const char* full_byte, const char* short_byte, const char* full_bit,
+                    const char* short_bit) -> QString {
+        if (hide_unit) {
+            return {};
         }
-        return QString::fromLatin1(short_unit ? short_byte : full_byte);
+        const QString u =
+            is_bits ? QString::fromLatin1(short_unit ? short_bit : full_bit)
+                    : QString::fromLatin1(short_unit ? short_byte : full_byte);
+        return (separate_space && !short_unit) ? (QStringLiteral(" ") + u) : u;
     };
 
+    const int dec_kb = short_unit ? 0 : 1;
+    const int dec_mb = short_unit ? 1 : 2;
+
     if (mode == SpeedUnitMode::FixedKB || mode == SpeedUnitMode::FixedKb) {
-        return QString::number(val / kKiB, 'f', 1) + unit(" KB/s", "K", " Kb/s", "k");
+        return QString::number(val / kKiB, 'f', dec_kb) + unit("KB/s", "K", "Kb/s", "k");
     }
     if (mode == SpeedUnitMode::FixedMB || mode == SpeedUnitMode::FixedMb) {
-        return QString::number(val / kMiB, 'f', 2) + unit(" MB/s", "M", " Mb/s", "m");
+        return QString::number(val / kMiB, 'f', dec_mb) + unit("MB/s", "M", "Mb/s", "m");
     }
 
     if (val >= kGiB) {
-        return QString::number(val / kGiB, 'f', 2) + unit(" GB/s", "G", " Gb/s", "g");
+        return QString::number(val / kGiB, 'f', dec_mb) + unit("GB/s", "G", "Gb/s", "g");
     }
     if (val >= kMiB) {
-        return QString::number(val / kMiB, 'f', 2) + unit(" MB/s", "M", " Mb/s", "m");
+        return QString::number(val / kMiB, 'f', dec_mb) + unit("MB/s", "M", "Mb/s", "m");
     }
     if (val >= kKiB) {
-        return QString::number(val / kKiB, 'f', 1) + unit(" KB/s", "K", " Kb/s", "k");
+        return QString::number(val / kKiB, 'f', dec_kb) + unit("KB/s", "K", "Kb/s", "k");
     }
-    return QString::number(std::round(val), 'f', 0) + unit(" B/s", "B", " b/s", "b");
+    return QString::number(std::round(val), 'f', 0) + unit("B/s", "B", "b/s", "b");
+}
+
+QString FloatingWindow::FormatMemory(const MemorySnapshot& mem,
+                                     MemoryDisplayMode mode,
+                                     bool hide_percent) {
+    if (mode == MemoryDisplayMode::Used) {
+        return FormatTrafficKib(mem.used_kib);
+    }
+    if (mode == MemoryDisplayMode::Available) {
+        return FormatTrafficKib(mem.available_kib);
+    }
+    return QString::number(mem.usage_percent, 'f', 0) +
+           (hide_percent ? QString() : QStringLiteral("%"));
+}
+
+QString FloatingWindow::BuildMonitorTooltip(const MonitorSnapshot& snapshot,
+                                            const AppConfig& config,
+                                            const LanguagePack& lang) {
+    QStringList lines;
+    const QString iface = snapshot.net.interface_name.empty()
+                              ? QStringLiteral("Auto")
+                              : QString::fromStdString(snapshot.net.interface_name);
+    lines << QString("TrafficMonitor (%1)").arg(iface);
+    lines << QString("%1: %2   %3: %4")
+                 .arg(QString::fromStdString(lang.GetClean("IDS_UPLOAD", "Upload")))
+                 .arg(FormatSpeed(snapshot.net.tx_bytes_per_sec, config.unit_mode,
+                                  config.short_unit, false, config.separate_value_unit_with_space))
+                 .arg(QString::fromStdString(lang.GetClean("IDS_DOWNLOAD", "Download")))
+                 .arg(FormatSpeed(snapshot.net.rx_bytes_per_sec, config.unit_mode,
+                                  config.short_unit, false, config.separate_value_unit_with_space));
+    lines << QString("%1: %2")
+                 .arg(QString::fromStdString(lang.GetClean("IDS_TRAFFIC_USED_TODAY",
+                                                           "Traffic used today")))
+                 .arg(FormatTrafficKib(snapshot.today_total_kib));
+    lines << QString("%1: %2% (%3 GHz)")
+                 .arg(QString::fromStdString(lang.GetClean("IDS_CPU_USAGE", "CPU usage")))
+                 .arg(QString::number(snapshot.sys.cpu_usage_percent, 'f', 1))
+                 .arg(QString::number(snapshot.sys.cpu_freq_mhz / 1000.0, 'f', 2));
+    lines << QString("%1: %2% (%3 / %4)")
+                 .arg(QString::fromStdString(lang.GetClean("IDS_MEMORY_USAGE", "Memory usage")))
+                 .arg(QString::number(snapshot.sys.memory.usage_percent, 'f', 1))
+                 .arg(FormatTrafficKib(snapshot.sys.memory.used_kib))
+                 .arg(FormatTrafficKib(snapshot.sys.memory.total_kib));
+    if (snapshot.hw.cpu_temp_c.has_value()) {
+        lines << QString("%1: %2°C")
+                     .arg(QString::fromStdString(lang.GetClean("IDS_CPU_TEMPERATURE",
+                                                               "CPU Temperature")))
+                     .arg(QString::number(*snapshot.hw.cpu_temp_c, 'f', 1));
+    }
+    if (snapshot.hw.gpu_temp_c.has_value()) {
+        lines << QString("%1: %2°C")
+                     .arg(QString::fromStdString(lang.GetClean("IDS_GPU_TEMPERATURE",
+                                                               "GPU Temperature")))
+                     .arg(QString::number(*snapshot.hw.gpu_temp_c, 'f', 1));
+    }
+    if (snapshot.hw.hdd_temp_c.has_value()) {
+        lines << QString("%1: %2°C")
+                     .arg(QString::fromStdString(lang.GetClean("IDS_HDD_TEMPERATURE",
+                                                               "Hard Disk Temperature")))
+                     .arg(QString::number(*snapshot.hw.hdd_temp_c, 'f', 1));
+    }
+    return lines.join(QLatin1Char('\n'));
 }
 
 QString FloatingWindow::FormatTrafficKib(uint64_t kib) {
@@ -185,6 +267,10 @@ QString FloatingWindow::FormatTrafficKib(uint64_t kib) {
 QString FloatingWindow::LabelForItem(DisplayItem item) const {
     if (skin_.no_label) {
         return {};
+    }
+    auto cfg_it = config_.display_text.find(item);
+    if (cfg_it != config_.display_text.end() && !cfg_it->second.empty()) {
+        return QString::fromStdString(cfg_it->second);
     }
     auto it = skin_.display_text.find(item);
     if (it != skin_.display_text.end()) {
@@ -223,25 +309,30 @@ QString FloatingWindow::LabelForItem(DisplayItem item) const {
 }
 
 QString FloatingWindow::ValueForItem(DisplayItem item) const {
+    const QString pct = config_.hide_percent ? QString() : QStringLiteral("%");
     switch (item) {
         case DisplayItem::Up:
             return FormatSpeed(snapshot_.net.tx_bytes_per_sec, config_.unit_mode,
-                               config_.short_unit);
+                               config_.short_unit, config_.hide_unit,
+                               config_.separate_value_unit_with_space);
         case DisplayItem::Down:
             return FormatSpeed(snapshot_.net.rx_bytes_per_sec, config_.unit_mode,
-                               config_.short_unit);
+                               config_.short_unit, config_.hide_unit,
+                               config_.separate_value_unit_with_space);
         case DisplayItem::TotalSpeed:
             return FormatSpeed(snapshot_.net.rx_bytes_per_sec + snapshot_.net.tx_bytes_per_sec,
-                               config_.unit_mode, config_.short_unit);
+                               config_.unit_mode, config_.short_unit, config_.hide_unit,
+                               config_.separate_value_unit_with_space);
         case DisplayItem::TodayTraffic:
             return FormatTrafficKib(snapshot_.today_total_kib);
         case DisplayItem::Cpu:
-            return QString::number(snapshot_.sys.cpu_usage_percent, 'f', 0) + "%";
+            return QString::number(snapshot_.sys.cpu_usage_percent, 'f', 0) + pct;
         case DisplayItem::Memory:
-            return QString::number(snapshot_.sys.memory.usage_percent, 'f', 0) + "%";
+            return FormatMemory(snapshot_.sys.memory, config_.memory_display_mode,
+                                config_.hide_percent);
         case DisplayItem::GpuUsage:
             return snapshot_.hw.gpu_usage_percent.has_value()
-                       ? (QString::number(*snapshot_.hw.gpu_usage_percent, 'f', 0) + "%")
+                       ? (QString::number(*snapshot_.hw.gpu_usage_percent, 'f', 0) + pct)
                        : QStringLiteral("--");
         case DisplayItem::CpuTemp:
             return snapshot_.hw.cpu_temp_c.has_value()
@@ -260,7 +351,7 @@ QString FloatingWindow::ValueForItem(DisplayItem item) const {
                        ? (QString::number(*snapshot_.hw.mainboard_temp_c, 'f', 0) + "°C")
                        : QStringLiteral("--");
         case DisplayItem::HddUsage:
-            return QString::number(snapshot_.sys.disk_usage_percent, 'f', 0) + "%";
+            return QString::number(snapshot_.sys.disk_usage_percent, 'f', 0) + pct;
         case DisplayItem::CpuFreq:
             return QString::number(snapshot_.sys.cpu_freq_mhz / 1000.0, 'f', 2) + " GHz";
     }
@@ -430,8 +521,7 @@ void FloatingWindow::mouseReleaseEvent(QMouseEvent* event) {
 
 void FloatingWindow::mouseDoubleClickEvent(QMouseEvent* event) {
     if (event->button() == Qt::LeftButton) {
-        SetShowMoreInfo(!show_more_info_);
-        emit showMoreInfoToggled(show_more_info_);
+        emit doubleClicked();
         event->accept();
         return;
     }

@@ -187,6 +187,38 @@ Track phase status, created files, verified command outputs, and open prerequisi
   - `lintian --fail-on error ../trafficmonitor_1.86.0_amd64.deb`: Exit code `0` (0 errors, 0 warnings).
   - CI YAML (`yaml.safe_load`): `YAML_VALID: ['build-deb', 'release']`.
 
+## Parity Phase P7 — Full Windows UI/UX, Taskbar Graphs, Calendar & Localization Parity
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/core/lang_loader.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h)
+  - [linux/src/core/lang_loader.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.cpp)
+  - [linux/src/core/app_config.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h)
+  - [linux/src/core/app_config.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp)
+  - [linux/src/ui/skin_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.h)
+  - [linux/src/ui/skin_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp)
+  - [linux/src/ui/icon_select_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.h)
+  - [linux/src/ui/icon_select_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp)
+  - [linux/src/ui/floating_window.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h)
+  - [linux/src/ui/floating_window.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.cpp)
+  - [linux/src/ui/taskbar_window.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h)
+  - [linux/src/ui/taskbar_window.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp)
+  - [linux/src/ui/history_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h)
+  - [linux/src/ui/history_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp)
+  - [linux/src/ui/connection_details_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h)
+  - [linux/src/ui/connection_details_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp)
+  - [linux/src/ui/options_dialog.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h)
+  - [linux/src/ui/options_dialog.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp)
+  - [linux/src/ui/tray_controller.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.h)
+  - [linux/src/ui/tray_controller.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp)
+  - [linux/CMakeLists.txt](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt)
+  - [linux/tests/test_core.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `4/4` passed (`telemetry_unit_tests`, `core_unit_tests`, `platform_unit_tests`, `plugin_unit_tests`), zero warnings, zero leaks.
+  - `checksec --file=linux/build/trafficmonitor`: `Full RELRO`, `Canary found`, `NX enabled`, `PIE enabled`, `No RPATH`, `No RUNPATH`, `FORTIFY: Yes`.
+  - Headless smoke (`xvfb-run`): `SMOKE_EXIT=124` (clean run until timeout).
+  - `dpkg-buildpackage -us -uc -b`: Exit code `0`, produced `../trafficmonitor_1.86.0_amd64.deb` (`691K`, SHA256 `72748d058cc7b1868e5536dced6eb1900cfc0c5a325a5a24076c7ecd34d885ac`).
+  - `lintian --fail-on error ../trafficmonitor_*.deb`: Exit code `0` (0 errors, 0 warnings).
+
 ---
 
 ## Security & Anti-Regression Checklist

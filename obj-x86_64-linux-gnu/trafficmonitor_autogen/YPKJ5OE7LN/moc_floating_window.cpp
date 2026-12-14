@@ -45,6 +45,7 @@ template <> constexpr inline auto tm_linux::FloatingWindow::qt_create_metaobject
         "global_pos",
         "showMoreInfoToggled",
         "show_more",
+        "doubleClicked",
         "positionChanged",
         "pos"
     };
@@ -58,9 +59,11 @@ template <> constexpr inline auto tm_linux::FloatingWindow::qt_create_metaobject
         QtMocHelpers::SignalData<void(bool)>(5, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Bool, 6 },
         }}),
+        // Signal 'doubleClicked'
+        QtMocHelpers::SignalData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'positionChanged'
-        QtMocHelpers::SignalData<void(const QPoint &)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 3, 8 },
+        QtMocHelpers::SignalData<void(const QPoint &)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 3, 9 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -87,7 +90,8 @@ void tm_linux::FloatingWindow::qt_static_metacall(QObject *_o, QMetaObject::Call
         switch (_id) {
         case 0: _t->contextMenuRequested((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
         case 1: _t->showMoreInfoToggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 2: _t->positionChanged((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
+        case 2: _t->doubleClicked(); break;
+        case 3: _t->positionChanged((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
         default: ;
         }
     }
@@ -96,7 +100,9 @@ void tm_linux::FloatingWindow::qt_static_metacall(QObject *_o, QMetaObject::Call
             return;
         if (QtMocHelpers::indexOfMethod<void (FloatingWindow::*)(bool )>(_a, &FloatingWindow::showMoreInfoToggled, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (FloatingWindow::*)(const QPoint & )>(_a, &FloatingWindow::positionChanged, 2))
+        if (QtMocHelpers::indexOfMethod<void (FloatingWindow::*)()>(_a, &FloatingWindow::doubleClicked, 2))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (FloatingWindow::*)(const QPoint & )>(_a, &FloatingWindow::positionChanged, 3))
             return;
     }
 }
@@ -120,14 +126,14 @@ int tm_linux::FloatingWindow::qt_metacall(QMetaObject::Call _c, int _id, void **
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 4;
     }
     return _id;
 }
@@ -145,8 +151,14 @@ void tm_linux::FloatingWindow::showMoreInfoToggled(bool _t1)
 }
 
 // SIGNAL 2
+void tm_linux::FloatingWindow::doubleClicked()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+}
+
+// SIGNAL 3
 void tm_linux::FloatingWindow::positionChanged(const QPoint & _t1)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1);
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
 }
 QT_WARNING_POP

@@ -211,6 +211,28 @@ void TestAppConfig() {
     cfg.hotkey_toggle_floating = "Ctrl+Alt+F";
     cfg.hotkey_open_options = "Ctrl+Alt+O";
     cfg.SetPluginDisabled("battery", true);
+    cfg.monitoring_interval_ms = 50;  // should clamp to 200
+    cfg.show_notify_icon = false;
+    cfg.notify_icon_style = 3;
+    cfg.hide_unit = true;
+    cfg.hide_percent = true;
+    cfg.separate_value_unit_with_space = false;
+    cfg.memory_display_mode = tm_linux::MemoryDisplayMode::Available;
+    cfg.allow_out_of_border = true;
+    cfg.show_tool_tip = false;
+    cfg.double_click_action = tm_linux::DoubleClickAction::OpenTaskManager;
+    cfg.display_text[tm_linux::DisplayItem::Up] = "TX: ";
+    cfg.taskbar_horizontal_arrange = true;
+    cfg.taskbar_transparent = true;
+    cfg.taskbar_show_resource_graph = false;
+    cfg.taskbar_show_net_speed_graph = true;
+    cfg.taskbar_net_speed_graph_max_kib = 20480;
+    cfg.taskbar_graph_mode = tm_linux::GraphDisplayMode::Plot;
+    cfg.taskbar_graph_color = {12, 34, 56};
+    cfg.taskbar_item_spacing = 12;
+    cfg.taskbar_value_right_align = false;
+    cfg.taskbar_display_index = 1;
+    cfg.taskbar_double_click_action = tm_linux::DoubleClickAction::ChangeSkin;
 
     const std::filesystem::path tmp_cfg =
         std::filesystem::temp_directory_path() / "tm_test_settings.ini";
@@ -254,6 +276,33 @@ void TestAppConfig() {
                loaded.hotkey_open_options == "Ctrl+Alt+O",
            "AppConfig hotkeys mismatch");
     Expect(loaded.IsPluginDisabled("battery"), "AppConfig disabled_plugins mismatch");
+    Expect(loaded.monitoring_interval_ms == 200, "AppConfig monitoring_interval_ms clamp mismatch");
+    Expect(!loaded.show_notify_icon && loaded.notify_icon_style == 3,
+           "AppConfig notify icon mismatch");
+    Expect(loaded.hide_unit && loaded.hide_percent && !loaded.separate_value_unit_with_space &&
+               loaded.memory_display_mode == tm_linux::MemoryDisplayMode::Available &&
+               loaded.allow_out_of_border && !loaded.show_tool_tip &&
+               loaded.double_click_action == tm_linux::DoubleClickAction::OpenTaskManager,
+           "AppConfig main window parity fields mismatch");
+    Expect(loaded.display_text.count(tm_linux::DisplayItem::Up) == 1 &&
+               loaded.display_text.at(tm_linux::DisplayItem::Up) == "TX: ",
+           "AppConfig display_text mismatch");
+    Expect(loaded.taskbar_horizontal_arrange && loaded.taskbar_transparent &&
+               !loaded.taskbar_show_resource_graph && loaded.taskbar_show_net_speed_graph &&
+               loaded.taskbar_net_speed_graph_max_kib == 20480 &&
+               loaded.taskbar_graph_mode == tm_linux::GraphDisplayMode::Plot &&
+               loaded.taskbar_graph_color.r == 12 && loaded.taskbar_item_spacing == 12 &&
+               !loaded.taskbar_value_right_align && loaded.taskbar_display_index == 1 &&
+               loaded.taskbar_double_click_action == tm_linux::DoubleClickAction::ChangeSkin,
+           "AppConfig taskbar parity fields mismatch");
+
+    // Verify LanguagePack parses [menu] and strips '&' via GetClean()
+    tm_linux::LanguagePack menu_lang;
+    Expect(menu_lang.ParseContent("[menu]\nTXT_OPTIONS = \"&Options...\"\nTXT_AMP = \"A && B\"\n"),
+           "LanguagePack [menu] parse failed");
+    Expect(menu_lang.Get("TXT_OPTIONS") == "&Options...", "LanguagePack raw [menu] mismatch");
+    Expect(menu_lang.GetClean("TXT_OPTIONS") == "Options...", "LanguagePack GetClean mismatch");
+    Expect(menu_lang.GetClean("TXT_AMP") == "A & B", "LanguagePack GetClean && mismatch");
 
     std::error_code ec;
     std::filesystem::remove(tmp_cfg, ec);

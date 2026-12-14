@@ -2,8 +2,9 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp \
  /usr/include/stdc-predef.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
- /usr/include/c++/16/cstdint \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
+ /usr/include/c++/16/filesystem \
+ /usr/include/c++/16/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \
@@ -15,17 +16,6 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
  /usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h \
  /usr/include/c++/16/pstl/pstl_config.h \
- /usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h /usr/include/stdint.h \
- /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
- /usr/include/x86_64-linux-gnu/bits/types.h \
- /usr/include/x86_64-linux-gnu/bits/typesizes.h \
- /usr/include/x86_64-linux-gnu/bits/time64.h \
- /usr/include/x86_64-linux-gnu/bits/wchar.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
- /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
- /usr/include/c++/16/filesystem \
- /usr/include/c++/16/bits/requires_hosted.h \
  /usr/include/c++/16/bits/version.h /usr/include/c++/16/bits/fs_fwd.h \
  /usr/include/c++/16/system_error \
  /usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h \
@@ -37,10 +27,12 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/c++/16/iosfwd /usr/include/c++/16/bits/stringfwd.h \
  /usr/include/c++/16/bits/memoryfwd.h /usr/include/c++/16/bits/postypes.h \
  /usr/include/c++/16/cwchar /usr/include/wchar.h \
+ /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
  /usr/include/x86_64-linux-gnu/bits/floatn.h \
  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
  /usr/lib/gcc/x86_64-linux-gnu/16/include/stddef.h \
  /usr/lib/gcc/x86_64-linux-gnu/16/include/stdarg.h \
+ /usr/include/x86_64-linux-gnu/bits/wchar.h \
  /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
@@ -67,7 +59,10 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h \
  /usr/include/c++/16/clocale /usr/include/locale.h \
  /usr/include/x86_64-linux-gnu/bits/locale.h /usr/include/c++/16/cctype \
- /usr/include/ctype.h /usr/include/x86_64-linux-gnu/bits/endian.h \
+ /usr/include/ctype.h /usr/include/x86_64-linux-gnu/bits/types.h \
+ /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+ /usr/include/x86_64-linux-gnu/bits/time64.h \
+ /usr/include/x86_64-linux-gnu/bits/endian.h \
  /usr/include/x86_64-linux-gnu/bits/endianness.h \
  /usr/include/c++/16/bits/ostream_insert.h \
  /usr/include/c++/16/bits/cxxabi_forced.h \
@@ -102,7 +97,8 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
- /usr/include/x86_64-linux-gnu/bits/types/timer_t.h /usr/include/endian.h \
+ /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
+ /usr/include/x86_64-linux-gnu/bits/stdint-intn.h /usr/include/endian.h \
  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
  /usr/include/x86_64-linux-gnu/sys/select.h \
@@ -130,7 +126,10 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/c++/16/bits/uses_allocator.h \
  /usr/include/c++/16/bits/uses_allocator_args.h /usr/include/c++/16/tuple \
  /usr/include/c++/16/bits/invoke.h \
- /usr/include/c++/16/bits/stdexcept_except.h \
+ /usr/include/c++/16/bits/stdexcept_except.h /usr/include/c++/16/cstdint \
+ /usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h /usr/include/stdint.h \
+ /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+ /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
  /usr/include/c++/16/bits/chrono.h /usr/include/c++/16/ratio \
  /usr/include/c++/16/limits /usr/include/c++/16/ctime /usr/include/time.h \
  /usr/include/x86_64-linux-gnu/bits/time.h \
@@ -192,6 +191,11 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/c++/16/bits/refwrap.h /usr/include/c++/16/bits/unique_ptr.h \
  /usr/include/c++/16/ext/aligned_buffer.h \
  /usr/include/c++/16/bits/fs_dir.h /usr/include/c++/16/bits/fs_ops.h \
+ /usr/include/c++/16/map /usr/include/c++/16/bits/stl_tree.h \
+ /usr/include/c++/16/bits/node_handle.h \
+ /usr/include/c++/16/bits/stl_map.h \
+ /usr/include/c++/16/bits/stl_multimap.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
  /usr/include/c++/16/vector /usr/include/c++/16/bits/stl_uninitialized.h \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
@@ -300,8 +304,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/c++/16/unordered_map \
  /usr/include/c++/16/bits/unordered_map.h \
  /usr/include/c++/16/bits/hashtable.h \
- /usr/include/c++/16/bits/hashtable_policy.h \
- /usr/include/c++/16/bits/node_handle.h /usr/include/c++/16/array \
+ /usr/include/c++/16/bits/hashtable_policy.h /usr/include/c++/16/array \
  /usr/include/c++/16/compare \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtmetamacros.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs_impl.h \
@@ -366,9 +369,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopeguard.h \
  /usr/include/c++/16/list /usr/include/c++/16/bits/stl_list.h \
- /usr/include/c++/16/bits/list.tcc /usr/include/c++/16/map \
- /usr/include/c++/16/bits/stl_tree.h /usr/include/c++/16/bits/stl_map.h \
- /usr/include/c++/16/bits/stl_multimap.h \
+ /usr/include/c++/16/bits/list.tcc \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject_impl.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbindingstorage.h \
  /usr/include/c++/16/chrono \
@@ -463,7 +464,6 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
@@ -471,6 +471,20 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication_platform.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputmethod.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication_platform.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QClipboard \
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qclipboard.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDialogButtonBox \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qdialogbuttonbox.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QHBoxLayout \
@@ -486,4 +500,6 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocument.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMenu \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmenu.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QVBoxLayout

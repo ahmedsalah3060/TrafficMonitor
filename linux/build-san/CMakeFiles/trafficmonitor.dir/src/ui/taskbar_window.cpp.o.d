@@ -201,8 +201,8 @@ CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o: \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc \
- /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/floating_window.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
  /usr/include/c++/16/optional \
  /usr/include/c++/16/bits/enable_special_members.h \
@@ -441,6 +441,8 @@ CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsizepolicy.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h \

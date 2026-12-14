@@ -1425,6 +1425,30 @@ src/ui/history_dialog.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.s
 .PHONY : src/ui/history_dialog.cpp.s
 
+src/ui/icon_select_dialog.o: src/ui/icon_select_dialog.cpp.o
+.PHONY : src/ui/icon_select_dialog.o
+
+# target to build an object file
+src/ui/icon_select_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o
+.PHONY : src/ui/icon_select_dialog.cpp.o
+
+src/ui/icon_select_dialog.i: src/ui/icon_select_dialog.cpp.i
+.PHONY : src/ui/icon_select_dialog.i
+
+# target to preprocess a source file
+src/ui/icon_select_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.i
+.PHONY : src/ui/icon_select_dialog.cpp.i
+
+src/ui/icon_select_dialog.s: src/ui/icon_select_dialog.cpp.s
+.PHONY : src/ui/icon_select_dialog.s
+
+# target to generate assembly for a file
+src/ui/icon_select_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.s
+.PHONY : src/ui/icon_select_dialog.cpp.s
+
 src/ui/main.o: src/ui/main.cpp.o
 .PHONY : src/ui/main.o
 
@@ -1472,6 +1496,30 @@ src/ui/options_dialog.s: src/ui/options_dialog.cpp.s
 src/ui/options_dialog.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.s
 .PHONY : src/ui/options_dialog.cpp.s
+
+src/ui/skin_dialog.o: src/ui/skin_dialog.cpp.o
+.PHONY : src/ui/skin_dialog.o
+
+# target to build an object file
+src/ui/skin_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o
+.PHONY : src/ui/skin_dialog.cpp.o
+
+src/ui/skin_dialog.i: src/ui/skin_dialog.cpp.i
+.PHONY : src/ui/skin_dialog.i
+
+# target to preprocess a source file
+src/ui/skin_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.i
+.PHONY : src/ui/skin_dialog.cpp.i
+
+src/ui/skin_dialog.s: src/ui/skin_dialog.cpp.s
+.PHONY : src/ui/skin_dialog.s
+
+# target to generate assembly for a file
+src/ui/skin_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.s
+.PHONY : src/ui/skin_dialog.cpp.s
 
 src/ui/taskbar_window.o: src/ui/taskbar_window.cpp.o
 .PHONY : src/ui/taskbar_window.o
@@ -1945,12 +1993,18 @@ help:
 	@echo "... src/ui/history_dialog.o"
 	@echo "... src/ui/history_dialog.i"
 	@echo "... src/ui/history_dialog.s"
+	@echo "... src/ui/icon_select_dialog.o"
+	@echo "... src/ui/icon_select_dialog.i"
+	@echo "... src/ui/icon_select_dialog.s"
 	@echo "... src/ui/main.o"
 	@echo "... src/ui/main.i"
 	@echo "... src/ui/main.s"
 	@echo "... src/ui/options_dialog.o"
 	@echo "... src/ui/options_dialog.i"
 	@echo "... src/ui/options_dialog.s"
+	@echo "... src/ui/skin_dialog.o"
+	@echo "... src/ui/skin_dialog.i"
+	@echo "... src/ui/skin_dialog.s"
 	@echo "... src/ui/taskbar_window.o"
 	@echo "... src/ui/taskbar_window.i"
 	@echo "... src/ui/taskbar_window.s"

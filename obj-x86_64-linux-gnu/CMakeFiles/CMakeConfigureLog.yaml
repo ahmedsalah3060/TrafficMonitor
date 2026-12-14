@@ -977,8 +977,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -989,14 +989,14 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b11a0/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_b11a0.dir/build.make CMakeFiles/cmTC_b11a0.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt'
-        Building CXX object CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2    -v -o CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7dc7d/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7dc7d.dir/build.make CMakeFiles/cmTC_7dc7d.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF'
+        Building CXX object CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2    -v -o CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++
         OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa
@@ -1006,8 +1006,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 16.2.0 (Debian 16.2.0-3) 
-        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/'
-         /usr/libexec/gcc/x86_64-linux-gnu/16/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_b11a0.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -g -O2 -Wformat=1 -Wdate-time -version -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -fasynchronous-unwind-tables -o /tmp/cc089JQ8.s
+        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/'
+         /usr/libexec/gcc/x86_64-linux-gnu/16/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_7dc7d.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -g -O2 -Wformat=1 -Wdate-time -version -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -fasynchronous-unwind-tables -o /tmp/ccnGfH0F.s
         GNU C++20 (Debian 16.2.0-3) version 16.2.0 (x86_64-linux-gnu)
         	compiled by GNU C version 16.2.0, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.28-GMP
         
@@ -1028,14 +1028,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 6d9c773dc78814fe154a3a23a87e6498
-        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/'
-         /usr/bin/x86_64-linux-gnu-as -v --gdwarf-5 --64 -o CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc089JQ8.s
+        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/'
+         /usr/bin/x86_64-linux-gnu-as -v --gdwarf-5 --64 -o CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccnGfH0F.s
         GNU assembler version 2.47 (x86_64-linux-gnu) using BFD version (GNU Binutils for Debian) 2.47
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_b11a0
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b11a0.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_7dc7d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7dc7d.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++
         COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper
@@ -1048,15 +1048,15 @@ events:
         gcc version 16.2.0 (Debian 16.2.0-3) 
         COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_b11a0' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b11a0.'
-         /usr/libexec/gcc/x86_64-linux-gnu/16/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOjWkY3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b11a0 /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_7dc7d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_7dc7d.'
+         /usr/libexec/gcc/x86_64-linux-gnu/16/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccdPEruH.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_7dc7d /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o
         collect2 version 16.2.0
-        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOjWkY3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b11a0 /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o
+        /usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccdPEruH.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_7dc7d /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o
         GNU ld (GNU Binutils for Debian) 2.47
-        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_b11a0' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b11a0.'
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now -v -Wl,-v CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_b11a0
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt'
+        COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_7dc7d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_7dc7d.'
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now -v -Wl,-v CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_7dc7d
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF'
         
       exitCode: 0
   -
@@ -1097,14 +1097,14 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt']
+        ignore line: [Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b11a0/fast]
-        ignore line: [gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt']
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_b11a0.dir/build.make CMakeFiles/cmTC_b11a0.dir/build]
-        ignore line: [gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-80dPrt']
-        ignore line: [Building CXX object CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2    -v -o CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7dc7d/fast]
+        ignore line: [gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF']
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_7dc7d.dir/build.make CMakeFiles/cmTC_7dc7d.dir/build]
+        ignore line: [gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-aRj9kF']
+        ignore line: [Building CXX object CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2    -v -o CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++]
         ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none:amdgcn-amdhsa]
@@ -1114,8 +1114,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 16.2.0 (Debian 16.2.0-3) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/']
-        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/16/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_b11a0.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -g -O2 -Wformat=1 -Wdate-time -version -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -fasynchronous-unwind-tables -o /tmp/cc089JQ8.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/']
+        ignore line: [ /usr/libexec/gcc/x86_64-linux-gnu/16/cc1plus -quiet -v -imultiarch x86_64-linux-gnu -D_GNU_SOURCE -D _FORTIFY_SOURCE=2 /usr/share/cmake-4.3/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_7dc7d.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -g -O2 -Wformat=1 -Wdate-time -version -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -fcf-protection=full -fasynchronous-unwind-tables -o /tmp/ccnGfH0F.s]
         ignore line: [GNU C++20 (Debian 16.2.0-3) version 16.2.0 (x86_64-linux-gnu)]
         ignore line: [	compiled by GNU C version 16.2.0  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.28-GMP]
         ignore line: []
@@ -1136,14 +1136,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 6d9c773dc78814fe154a3a23a87e6498]
-        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/']
-        ignore line: [ /usr/bin/x86_64-linux-gnu-as -v --gdwarf-5 --64 -o CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o /tmp/cc089JQ8.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/']
+        ignore line: [ /usr/bin/x86_64-linux-gnu-as -v --gdwarf-5 --64 -o CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccnGfH0F.s]
         ignore line: [GNU assembler version 2.47 (x86_64-linux-gnu) using BFD version (GNU Binutils for Debian) 2.47]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_b11a0]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b11a0.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_7dc7d]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7dc7d.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/x86_64-linux-gnu-g++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper]
@@ -1156,13 +1156,13 @@ events:
         ignore line: [gcc version 16.2.0 (Debian 16.2.0-3) ]
         ignore line: [COMPILER_PATH=/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/16/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-linux-gnu/16/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/16/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_b11a0' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_b11a0.']
-        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/16/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOjWkY3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b11a0 /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-g' '-O2' '-ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=.' '-fstack-protector-strong' '-fstack-clash-protection' '-Wformat=1' '-fcf-protection=full' '-Wdate-time' '-D' '_FORTIFY_SOURCE=2' '-v' '-o' 'cmTC_7dc7d' '-foffload-options=-l_GCC_stdc++' '-foffload-options=-l_GCC_m' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_7dc7d.']
+        link line: [ /usr/libexec/gcc/x86_64-linux-gnu/16/collect2 -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccdPEruH.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_7dc7d /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o]
           arg [/usr/libexec/gcc/x86_64-linux-gnu/16/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccOjWkY3.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccdPEruH.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
@@ -1179,7 +1179,7 @@ events:
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-pie] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_b11a0] ==> ignore
+          arg [cmTC_7dc7d] ==> ignore
           arg [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o]
@@ -1196,7 +1196,7 @@ events:
           arg [-zrelro] ==> ignore
           arg [-znow] ==> ignore
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1208,7 +1208,7 @@ events:
           arg [/usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o]
           arg [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o]
         ignore line: [collect2 version 16.2.0]
-        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccOjWkY3.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_b11a0 /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_b11a0.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/16/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/16/lto-wrapper -plugin-opt=-fresolution=/tmp/ccdPEruH.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_7dc7d /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/16 -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/16/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/16/../../.. -L/lib -L/usr/lib -z relro -z now -v CMakeFiles/cmTC_7dc7d.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/Scrt1.o] ==> [/usr/lib/x86_64-linux-gnu/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-linux-gnu/16/../../../x86_64-linux-gnu/crti.o] ==> [/usr/lib/x86_64-linux-gnu/crti.o]
@@ -1448,8 +1448,8 @@ events:
     checks:
       - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1460,19 +1460,19 @@ events:
       variable: "CMAKE_HAVE_LIBC_PTHREAD"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_68465/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_68465.dir/build.make CMakeFiles/cmTC_68465.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx'
-        Building CXX object CMakeFiles/cmTC_68465.dir/src.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++ -DCMAKE_HAVE_LIBC_PTHREAD  -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -std=c++17 -o CMakeFiles/cmTC_68465.dir/src.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx/src.cxx
-        Linking CXX executable cmTC_68465
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_68465.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_68465.dir/src.cxx.o -o cmTC_68465
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-IcCepx'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6750d/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_6750d.dir/build.make CMakeFiles/cmTC_6750d.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM'
+        Building CXX object CMakeFiles/cmTC_6750d.dir/src.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++ -DCMAKE_HAVE_LIBC_PTHREAD  -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -std=c++17 -o CMakeFiles/cmTC_6750d.dir/src.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM/src.cxx
+        Linking CXX executable cmTC_6750d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6750d.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_6750d.dir/src.cxx.o -o cmTC_6750d
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-gu9zaM'
         
       exitCode: 0
   -
@@ -2321,8 +2321,8 @@ events:
     checks:
       - "Performing Test HAVE_STDATOMIC"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -2333,19 +2333,19 @@ events:
       variable: "HAVE_STDATOMIC"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7dfe1/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_7dfe1.dir/build.make CMakeFiles/cmTC_7dfe1.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C'
-        Building CXX object CMakeFiles/cmTC_7dfe1.dir/src.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++ -DHAVE_STDATOMIC  -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -std=c++17 -o CMakeFiles/cmTC_7dfe1.dir/src.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C/src.cxx
-        Linking CXX executable cmTC_7dfe1
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7dfe1.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_7dfe1.dir/src.cxx.o -o cmTC_7dfe1
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-ae4n0C'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1f33c/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1f33c.dir/build.make CMakeFiles/cmTC_1f33c.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt'
+        Building CXX object CMakeFiles/cmTC_1f33c.dir/src.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++ -DHAVE_STDATOMIC  -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -std=c++17 -o CMakeFiles/cmTC_1f33c.dir/src.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt/src.cxx
+        Linking CXX executable cmTC_1f33c
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1f33c.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2  -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_1f33c.dir/src.cxx.o -o cmTC_1f33c
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-1G7oPt'
         
       exitCode: 0
   -
@@ -23095,8 +23095,8 @@ events:
     checks:
       - "Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23107,19 +23107,19 @@ events:
       variable: "X11_LIB_X11_SOLO"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ec936/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_ec936.dir/build.make CMakeFiles/cmTC_ec936.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9'
-        Building CXX object CMakeFiles/cmTC_ec936.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=XOpenDisplay -std=c++17 -o CMakeFiles/cmTC_ec936.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_ec936
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ec936.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=XOpenDisplay -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_ec936.dir/CheckFunctionExists.cxx.o -o cmTC_ec936  /usr/lib/x86_64-linux-gnu/libX11.so /usr/lib/x86_64-linux-gnu/libXext.so
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-0bT7J9'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_40bac/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_40bac.dir/build.make CMakeFiles/cmTC_40bac.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu'
+        Building CXX object CMakeFiles/cmTC_40bac.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=XOpenDisplay -std=c++17 -o CMakeFiles/cmTC_40bac.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_40bac
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_40bac.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=XOpenDisplay -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_40bac.dir/CheckFunctionExists.cxx.o -o cmTC_40bac  /usr/lib/x86_64-linux-gnu/libX11.so /usr/lib/x86_64-linux-gnu/libXext.so
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-wzLLzu'
         
       exitCode: 0
   -
@@ -23131,8 +23131,8 @@ events:
     checks:
       - "Looking for gethostbyname"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23143,19 +23143,19 @@ events:
       variable: "CMAKE_HAVE_GETHOSTBYNAME"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_4bfae/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_4bfae.dir/build.make CMakeFiles/cmTC_4bfae.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q'
-        Building CXX object CMakeFiles/cmTC_4bfae.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=gethostbyname -std=c++17 -o CMakeFiles/cmTC_4bfae.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_4bfae
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4bfae.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=gethostbyname -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_4bfae.dir/CheckFunctionExists.cxx.o -o cmTC_4bfae
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-i73J9q'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0409b/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0409b.dir/build.make CMakeFiles/cmTC_0409b.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf'
+        Building CXX object CMakeFiles/cmTC_0409b.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=gethostbyname -std=c++17 -o CMakeFiles/cmTC_0409b.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_0409b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0409b.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=gethostbyname -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_0409b.dir/CheckFunctionExists.cxx.o -o cmTC_0409b
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-2R7lwf'
         
       exitCode: 0
   -
@@ -23167,8 +23167,8 @@ events:
     checks:
       - "Looking for connect"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23179,19 +23179,19 @@ events:
       variable: "CMAKE_HAVE_CONNECT"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_a454c/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_a454c.dir/build.make CMakeFiles/cmTC_a454c.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH'
-        Building CXX object CMakeFiles/cmTC_a454c.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=connect -std=c++17 -o CMakeFiles/cmTC_a454c.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_a454c
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_a454c.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=connect -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_a454c.dir/CheckFunctionExists.cxx.o -o cmTC_a454c
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Pne7KH'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ec9ea/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ec9ea.dir/build.make CMakeFiles/cmTC_ec9ea.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn'
+        Building CXX object CMakeFiles/cmTC_ec9ea.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=connect -std=c++17 -o CMakeFiles/cmTC_ec9ea.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_ec9ea
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ec9ea.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=connect -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_ec9ea.dir/CheckFunctionExists.cxx.o -o cmTC_ec9ea
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-KQu4kn'
         
       exitCode: 0
   -
@@ -23203,8 +23203,8 @@ events:
     checks:
       - "Looking for remove"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23215,19 +23215,19 @@ events:
       variable: "CMAKE_HAVE_REMOVE"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b0c77/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_b0c77.dir/build.make CMakeFiles/cmTC_b0c77.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a'
-        Building CXX object CMakeFiles/cmTC_b0c77.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=remove -std=c++17 -o CMakeFiles/cmTC_b0c77.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_b0c77
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b0c77.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=remove -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_b0c77.dir/CheckFunctionExists.cxx.o -o cmTC_b0c77
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-lUyv8a'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_356e0/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_356e0.dir/build.make CMakeFiles/cmTC_356e0.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT'
+        Building CXX object CMakeFiles/cmTC_356e0.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=remove -std=c++17 -o CMakeFiles/cmTC_356e0.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_356e0
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_356e0.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=remove -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_356e0.dir/CheckFunctionExists.cxx.o -o cmTC_356e0
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-Tvy5BT'
         
       exitCode: 0
   -
@@ -23239,8 +23239,8 @@ events:
     checks:
       - "Looking for shmat"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23251,19 +23251,19 @@ events:
       variable: "CMAKE_HAVE_SHMAT"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_6a54d/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_6a54d.dir/build.make CMakeFiles/cmTC_6a54d.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym'
-        Building CXX object CMakeFiles/cmTC_6a54d.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=shmat -std=c++17 -o CMakeFiles/cmTC_6a54d.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_6a54d
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_6a54d.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=shmat -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_6a54d.dir/CheckFunctionExists.cxx.o -o cmTC_6a54d
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-J8NSym'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_84f9a/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_84f9a.dir/build.make CMakeFiles/cmTC_84f9a.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ'
+        Building CXX object CMakeFiles/cmTC_84f9a.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=shmat -std=c++17 -o CMakeFiles/cmTC_84f9a.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_84f9a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_84f9a.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=shmat -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_84f9a.dir/CheckFunctionExists.cxx.o -o cmTC_84f9a
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-5sSVTZ'
         
       exitCode: 0
   -
@@ -23275,8 +23275,8 @@ events:
     checks:
       - "Looking for IceConnectionNumber in ICE"
     directories:
-      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo"
-      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo"
+      source: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq"
+      binary: "/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq"
     cmakeVariables:
       CMAKE_CXX_FLAGS: "-g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -23287,26 +23287,26 @@ events:
       variable: "CMAKE_LIB_ICE_HAS_ICECONNECTIONNUMBER"
       cached: true
       stdout: |
-        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo'
+        Change Dir: '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d8b0d/fast
-        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_d8b0d.dir/build.make CMakeFiles/cmTC_d8b0d.dir/build
-        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo'
-        Building CXX object CMakeFiles/cmTC_d8b0d.dir/CheckFunctionExists.cxx.o
-        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -std=c++17 -o CMakeFiles/cmTC_d8b0d.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo/CheckFunctionExists.cxx
-        Linking CXX executable cmTC_d8b0d
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d8b0d.dir/link.txt --verbose=1
-        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_d8b0d.dir/CheckFunctionExists.cxx.o -o cmTC_d8b0d  -lICE
-        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo'
-        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-o1rLbo'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_23cf9/fast
+        gmake[2]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_23cf9.dir/build.make CMakeFiles/cmTC_23cf9.dir/build
+        gmake[3]: Entering directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq'
+        Building CXX object CMakeFiles/cmTC_23cf9.dir/CheckFunctionExists.cxx.o
+        /usr/bin/x86_64-linux-gnu-g++   -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -std=c++17 -o CMakeFiles/cmTC_23cf9.dir/CheckFunctionExists.cxx.o -c /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq/CheckFunctionExists.cxx
+        Linking CXX executable cmTC_23cf9
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_23cf9.dir/link.txt --verbose=1
+        /usr/bin/x86_64-linux-gnu-g++ -g -O2 -ffile-prefix-map=/home/mr_hacker/Downloads/TrafficMonitor=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wdate-time -D_FORTIFY_SOURCE=2 -DCHECK_FUNCTION_EXISTS=IceConnectionNumber -Wl,-z,relro -Wl,-z,now  CMakeFiles/cmTC_23cf9.dir/CheckFunctionExists.cxx.o -o cmTC_23cf9  -lICE
+        gmake[3]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq'
+        gmake[2]: Leaving directory '/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/CMakeScratch/TryCompile-HN52Tq'
         
       exitCode: 0
   -
     kind: "find-v1"
     backtrace:
       - "/usr/share/cmake-4.3/Modules/CTest.cmake:188 (find_program)"
-      - "CMakeLists.txt:170 (include)"
+      - "CMakeLists.txt:172 (include)"
     mode: "program"
     variable: "MEMORYCHECK_COMMAND"
     description: "Path to the memory checking command, used for memory error detection."
@@ -23569,7 +23569,7 @@ events:
     kind: "find-v1"
     backtrace:
       - "/usr/share/cmake-4.3/Modules/CTest.cmake:196 (find_program)"
-      - "CMakeLists.txt:170 (include)"
+      - "CMakeLists.txt:172 (include)"
     mode: "program"
     variable: "COVERAGE_COMMAND"
     description: "Path to the coverage program that CTest uses for performing coverage inspection"

@@ -24,6 +24,7 @@
 #include <QSystemTrayIcon>
 #include <QTimer>
 
+#include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -43,9 +44,12 @@ public:
     void SaveState();
 
 public slots:
-    void ShowOptionsDialog();
+    void ShowOptionsDialog(int initial_tab = 0);
+    void ShowSkinDialog();
+    void ShowIconSelectDialog();
     void ShowConnectionDetailsDialog();
     void ShowHistoryDialog();
+    void OpenTaskManager();
     void CheckForUpdates(bool user_initiated = true);
     void ShowAboutDialog();
 
@@ -55,14 +59,15 @@ private slots:
     void ShowContextMenu(const QPoint& global_pos);
 
 private:
+    void ExecuteDoubleClickAction(DoubleClickAction action);
     void ApplyConfig(const AppConfig& new_config);
+    void RefreshTrayIcon();
     void RegisterHotkeys();
     void SendDesktopNotification(const QString& title, const QString& body);
     void RebuildMenu();
     void ApplySkinByName(const std::string& skin_name);
     void ApplyLanguageByFile(const std::string& lang_filename);
     void SelectInterface(const std::string& iface);
-    QIcon BuildAppIcon() const;
 
     AppPaths paths_;
     std::filesystem::path fallback_assets_root_;
@@ -97,6 +102,9 @@ private:
     QTimer poll_timer_;
     QElapsedTimer elapsed_;
 
+    int64_t start_epoch_sec_ = 0;
+    uint64_t session_rx_bytes_ = 0;
+    uint64_t session_tx_bytes_ = 0;
     uint64_t pending_rx_bytes_ = 0;
     uint64_t pending_tx_bytes_ = 0;
     int ticks_since_save_ = 0;

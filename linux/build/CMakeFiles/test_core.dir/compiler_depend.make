@@ -477,6 +477,7 @@ test_core: /lib64/ld-linux-x86-64.so.2 \
   /usr/lib/x86_64-linux-gnu/crti.o \
   /usr/lib/x86_64-linux-gnu/crtn.o \
   /usr/lib/x86_64-linux-gnu/libc.so \
+  /usr/lib/x86_64-linux-gnu/libdl.a \
   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
   /usr/lib/x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o \
@@ -513,6 +514,8 @@ CMakeFiles/test_core.dir/test_core_autogen/mocs_compilation.cpp.o:
 /usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so:
 
 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
+
+/usr/lib/x86_64-linux-gnu/libdl.a:
 
 /usr/lib/x86_64-linux-gnu/libc.so:
 

@@ -199,3 +199,55 @@
  /usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake
  /usr/share/cmake-4.3/Templates/CTestScript.cmake.in
 
+CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/bad_abi_plugin.cpp
+ /usr/include/c++/16/cstdint
+ /usr/include/c++/16/pstl/pstl_config.h
+ /usr/include/features-time64.h
+ /usr/include/features.h
+ /usr/include/stdc-predef.h
+ /usr/include/stdint.h
+ /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+ /usr/include/x86_64-linux-gnu/bits/long-double.h
+ /usr/include/x86_64-linux-gnu/bits/stdint-intn.h
+ /usr/include/x86_64-linux-gnu/bits/stdint-least.h
+ /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h
+ /usr/include/x86_64-linux-gnu/bits/time64.h
+ /usr/include/x86_64-linux-gnu/bits/timesize.h
+ /usr/include/x86_64-linux-gnu/bits/types.h
+ /usr/include/x86_64-linux-gnu/bits/typesizes.h
+ /usr/include/x86_64-linux-gnu/bits/wchar.h
+ /usr/include/x86_64-linux-gnu/bits/wordsize.h
+ /usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
+ /usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
+ /usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
+ /usr/include/x86_64-linux-gnu/gnu/stubs-64.h
+ /usr/include/x86_64-linux-gnu/gnu/stubs.h
+ /usr/include/x86_64-linux-gnu/sys/cdefs.h
+ /usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h
+
+CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/build/tm_plugin_bad_abi_autogen/mocs_compilation.cpp
+ /usr/include/stdc-predef.h
+
+bad_plugins/libtm_plugin_bad_abi.so
+ /lib64/ld-linux-x86-64.so.2
+ /usr/lib/x86_64-linux-gnu/crti.o
+ /usr/lib/x86_64-linux-gnu/crtn.o
+ /usr/lib/x86_64-linux-gnu/libc.so
+ /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+ /usr/lib/x86_64-linux-gnu/libm.so
+ /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o
+ /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o
+ /usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so
+ /usr/lib/gcc/x86_64-linux-gnu/16/libatomic_asneeded.so
+ /usr/lib/gcc/x86_64-linux-gnu/16/libgcc.a
+ /usr/lib/gcc/x86_64-linux-gnu/16/libgcc_s.so
+ /usr/lib/gcc/x86_64-linux-gnu/16/libstdc++.so
+ /usr/lib/x86_64-linux-gnu/libc.so.6
+ /usr/lib/x86_64-linux-gnu/libc_nonshared.a
+ /usr/lib/x86_64-linux-gnu/libm.so.6
+ /usr/lib/x86_64-linux-gnu/libmvec.so.1
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+

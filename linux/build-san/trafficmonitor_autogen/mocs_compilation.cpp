@@ -2,6 +2,8 @@
 #include "YPKJ5OE7LN/moc_connection_details_dialog.cpp"
 #include "YPKJ5OE7LN/moc_floating_window.cpp"
 #include "YPKJ5OE7LN/moc_history_dialog.cpp"
+#include "YPKJ5OE7LN/moc_icon_select_dialog.cpp"
 #include "YPKJ5OE7LN/moc_options_dialog.cpp"
+#include "YPKJ5OE7LN/moc_skin_dialog.cpp"
 #include "YPKJ5OE7LN/moc_taskbar_window.cpp"
 #include "YPKJ5OE7LN/moc_tray_controller.cpp"

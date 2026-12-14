@@ -31,12 +31,36 @@ enum class TaskbarTheme : int {
     Custom = 3,
 };
 
+enum class DoubleClickAction : int {
+    OpenConnectionDetails = 0,
+    OpenHistory = 1,
+    ShowMoreInfo = 2,
+    OpenOptions = 3,
+    OpenTaskManager = 4,
+    ChangeSkin = 5,
+    None = 6,
+};
+
+enum class MemoryDisplayMode : int {
+    UsagePercent = 0,
+    Used = 1,
+    Available = 2,
+};
+
+enum class GraphDisplayMode : int {
+    Bar = 0,
+    Plot = 1,
+};
+
 struct AppConfig {
     // General
     std::string interface_name;
     std::string skin_name = "0默认皮肤";
-    std::string language_file = "English.ini";
+    std::string language_file = "auto";
     bool check_updates_on_startup = false;
+    int monitoring_interval_ms = 1000;
+    bool show_notify_icon = true;
+    int notify_icon_style = 0;
 
     // Floating window appearance & behavior
     bool show_floating_window = true;
@@ -47,15 +71,23 @@ struct AppConfig {
     bool use_custom_colors = false;
     RgbColor bg_color{24, 28, 36};
     std::map<DisplayItem, RgbColor> text_colors;
+    std::map<DisplayItem, std::string> display_text;
     double opacity = 1.0;
     SpeedUnitMode unit_mode = SpeedUnitMode::AutoBytes;
     bool swap_up_down = false;
     bool short_unit = false;
+    bool hide_unit = false;
+    bool hide_percent = false;
+    bool separate_value_unit_with_space = true;
+    MemoryDisplayMode memory_display_mode = MemoryDisplayMode::UsagePercent;
     bool always_on_top = true;
     bool lock_position = false;
     bool mouse_through = false;
     bool snap_to_edges = true;
+    bool allow_out_of_border = false;
     bool hide_when_fullscreen = true;
+    bool show_tool_tip = true;
+    DoubleClickAction double_click_action = DoubleClickAction::ShowMoreInfo;
     bool has_window_pos = false;
     int window_x = 0;
     int window_y = 0;
@@ -67,6 +99,17 @@ struct AppConfig {
     RgbColor taskbar_bg_color{24, 28, 36};
     RgbColor taskbar_text_color{235, 240, 248};
     int taskbar_x_offset = 100;
+    bool taskbar_horizontal_arrange = false;
+    bool taskbar_transparent = false;
+    bool taskbar_show_resource_graph = true;
+    bool taskbar_show_net_speed_graph = false;
+    uint64_t taskbar_net_speed_graph_max_kib = 10240;
+    GraphDisplayMode taskbar_graph_mode = GraphDisplayMode::Bar;
+    RgbColor taskbar_graph_color{64, 158, 255};
+    int taskbar_item_spacing = 6;
+    bool taskbar_value_right_align = true;
+    int taskbar_display_index = 0;
+    DoubleClickAction taskbar_double_click_action = DoubleClickAction::OpenConnectionDetails;
     std::vector<std::string> visible_items = {"up", "down", "cpu", "memory"};
 
     // Alerts
@@ -118,5 +161,14 @@ TaskbarPosition ParseTaskbarPosition(const std::string& s);
 
 const char* TaskbarThemeToString(TaskbarTheme theme);
 TaskbarTheme ParseTaskbarTheme(const std::string& s);
+
+const char* DoubleClickActionToString(DoubleClickAction action);
+DoubleClickAction ParseDoubleClickAction(const std::string& s);
+
+const char* MemoryDisplayModeToString(MemoryDisplayMode mode);
+MemoryDisplayMode ParseMemoryDisplayMode(const std::string& s);
+
+const char* GraphDisplayModeToString(GraphDisplayMode mode);
+GraphDisplayMode ParseGraphDisplayMode(const std::string& s);
 
 }  // namespace tm_linux

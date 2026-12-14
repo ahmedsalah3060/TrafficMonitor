@@ -1,8 +1,8 @@
-e83ad7d27004aebfb723ac27143d47d8  usr/bin/trafficmonitor
+db0df7fdc04247b6a896c155884580e3  usr/bin/trafficmonitor
 6b7f92629666c03f516d5d7df7eab175  usr/include/trafficmonitor/tm_plugin_api.h
-ca4fdf6f35b456cc9737ea8d53362c0b  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
-6e0c107fd5109e9a10b28b72e714273d  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so
-fc3c3411466e82ea0dd83c4671081ca2  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_local_ip.so
+96e7faa85ec903364f65719069313813  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
+2752b10bf82e0ca794e4c66f9a1bf032  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so
+4aa858089686e246777af220736750cc  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_local_ip.so
 97ca21ffc0ad3348455c37adf4e255c0  usr/share/applications/trafficmonitor.desktop
 2c818fdb568af619808ca1ad0f3ecc91  usr/share/doc/trafficmonitor/changelog.gz
 f0fbed817ff53bb393fbf9bc1926ea97  usr/share/doc/trafficmonitor/copyright

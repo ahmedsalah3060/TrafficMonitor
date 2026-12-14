@@ -5,11 +5,13 @@ trafficmonitor_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
   CMakeFiles/4.3.4/CMakeCXXCompiler.cmake \
   CMakeFiles/4.3.4/CMakeSystem.cmake \
   trafficmonitor_autogen/moc_predefs.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h \
@@ -1101,9 +1103,7 @@ trafficmonitor_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
 
 /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h:
 
-/usr/include/stdlib.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QPixmap:
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h:
 
 /usr/include/c++/16/compare:
 
@@ -1144,8 +1144,6 @@ trafficmonitor_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
 /usr/include/ctype.h:
 
 /usr/include/c++/16/bits/stl_tempbuf.h:
-
-/usr/include/c++/16/tr1/special_function_util.h:
 
 /usr/include/c++/16/tr1/poly_laguerre.tcc:
 
@@ -1204,8 +1202,6 @@ trafficmonitor_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux
 /usr/include/c++/16/optional:
 
 /usr/include/c++/16/bits/stl_algo.h:
-
-/usr/include/c++/16/numeric:
 
 /usr/include/c++/16/new:
 
@@ -1339,37 +1335,7 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/c++/16/bits/stl_function.h:
 
-/usr/include/c++/16/unordered_map:
-
-/usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake:
-
-/usr/include/pthread.h:
-
-/usr/include/c++/16/bits/localefwd.h:
-
-/usr/include/c++/16/locale:
-
-/usr/include/c++/16/bits/postypes.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusConfig.cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/q20bit.h:
-
-/usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersionImpl.cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h:
-
-/usr/include/c++/16/bits/string_view.tcc:
-
-/usr/include/c++/16/ext/atomicity.h:
-
-/usr/include/c++/16/bits/new_throw.h:
-
-/usr/include/c++/16/bits/stdexcept_except.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/error_t.h:
+/usr/include/asm-generic/posix_types.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qkeysequenceedit.h:
 
@@ -1427,7 +1393,7 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/stdc-predef.h:
 
-/usr/include/asm-generic/posix_types.h:
+/usr/include/c++/16/locale:
 
 /usr/include/c++/16/bits/stl_bvector.h:
 
@@ -1451,19 +1417,7 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/c++/16/bits/stl_multiset.h:
 
-/usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake:
-
-/usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake:
-
-/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h:
-
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfigVersionImpl.cmake:
-
-/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h:
-
-/usr/include/c++/16/bits/new_except.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfigExtras.cmake:
 
@@ -1477,7 +1431,45 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h:
 
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h:
+
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+
+/usr/include/c++/16/unordered_map:
+
+/usr/share/cmake-4.3/Modules/Platform/Linker/Linux-GNU.cmake:
+
+/usr/include/pthread.h:
+
+/usr/include/c++/16/bits/localefwd.h:
+
+/usr/include/c++/16/bits/postypes.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusConfig.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/q20bit.h:
+
+/usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersionImpl.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h:
+
+/usr/include/c++/16/bits/string_view.tcc:
+
+/usr/include/c++/16/ext/atomicity.h:
+
+/usr/include/c++/16/bits/new_throw.h:
+
+/usr/include/c++/16/bits/stdexcept_except.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/error_t.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfigVersionImpl.cmake:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h:
+
+/usr/include/c++/16/bits/new_except.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsDependencies.cmake:
 
@@ -1486,6 +1478,12 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/include/c++/16/bits/atomic_lockfree_defines.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint:
+
+/usr/include/c++/16/bits/stl_construct.h:
+
+/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
+
+/usr/include/c++/16/bits/memoryfwd.h:
 
 /usr/include/c++/16/exception:
 
@@ -1500,10 +1498,6 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qbindingstorage.h:
-
-/usr/include/c++/16/bits/fs_fwd.h:
-
-/usr/include/c++/16/set:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h:
 
@@ -1521,12 +1515,6 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qstdlibdetection.h:
 
-/usr/include/c++/16/bits/basic_string.tcc:
-
-/usr/include/c++/16/bits/version.h:
-
-/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.h:
-
 /usr/share/cmake-4.3/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake:
 
 /usr/include/c++/16/backward/auto_ptr.h:
@@ -1536,6 +1524,30 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h:
 
 /usr/include/strings.h:
+
+/usr/include/c++/16/set:
+
+/usr/include/c++/16/bits/fs_fwd.h:
+
+/usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake:
+
+/usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake:
+
+/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h:
+
+/usr/include/c++/16/tr1/special_function_util.h:
+
+/usr/include/c++/16/bits/stl_map.h:
+
+/usr/include/c++/16/bits/quoted_string.h:
+
+/usr/include/c++/16/numeric:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h:
 
@@ -1579,6 +1591,12 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h:
 
+/usr/include/c++/16/bits/version.h:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.h:
+
+/usr/include/c++/16/bits/basic_string.tcc:
+
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompilerdetection.h:
@@ -1592,8 +1610,6 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 trafficmonitor_autogen/moc_predefs.h:
 
 /usr/include/c++/16/bits/alloc_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
 
 /usr/include/c++/16/backward/binders.h:
 
@@ -1686,10 +1702,6 @@ trafficmonitor_autogen/moc_predefs.h:
 /usr/include/c++/16/cwctype:
 
 /usr/include/c++/16/bits/std_abs.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake:
 
@@ -1815,13 +1827,7 @@ trafficmonitor_autogen/moc_predefs.h:
 
 /usr/include/c++/16/bits/hashtable_policy.h:
 
-/usr/include/string.h:
-
 /usr/include/c++/16/bits/ptr_traits.h:
-
-/usr/include/c++/16/bits/stl_map.h:
-
-/usr/include/c++/16/bits/quoted_string.h:
 
 /usr/include/c++/16/vector:
 
@@ -1871,11 +1877,11 @@ trafficmonitor_autogen/moc_predefs.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant:
 
-/usr/include/c++/16/bits/memoryfwd.h:
+/usr/include/stdlib.h:
 
-/usr/include/c++/16/bits/stl_construct.h:
+/usr/include/x86_64-linux-gnu/qt6/QtGui/QPixmap:
 
-/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
+/usr/include/string.h:
 
 /usr/include/c++/16/bits/fs_ops.h:
 
@@ -2134,6 +2140,8 @@ trafficmonitor_autogen/moc_predefs.h:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydataops.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydatapointer.h:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h:
 
@@ -2394,5 +2402,3 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qvalidator.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h:

@@ -451,6 +451,63 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
   /usr/lib/linux/uapi/x86/asm/posix_types_64.h \
   /usr/lib/linux/uapi/x86/asm/types.h
 
+test_plugins: /lib64/ld-linux-x86-64.so.2 \
+  /usr/lib/x86_64-linux-gnu/Scrt1.o \
+  /usr/lib/x86_64-linux-gnu/crti.o \
+  /usr/lib/x86_64-linux-gnu/crtn.o \
+  /usr/lib/x86_64-linux-gnu/libc.so \
+  /usr/lib/x86_64-linux-gnu/libdl.a \
+  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
+  /usr/lib/x86_64-linux-gnu/libm.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libasan.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libasan_preinit.o \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libatomic_asneeded.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libstdc++.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libubsan.so \
+  /usr/lib/x86_64-linux-gnu/libc.so.6 \
+  /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
+  /usr/lib/x86_64-linux-gnu/libm.so.6 \
+  /usr/lib/x86_64-linux-gnu/libmvec.so.1 \
+  /usr/lib/x86_64-linux-gnu/libtinyxml2.so.11.0.0 \
+  CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.o \
+  CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o \
+  libtm_core.a
+
+
+CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o:
+
+/usr/lib/x86_64-linux-gnu/libtinyxml2.so.11.0.0:
+
+/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libubsan.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libstdc++.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libgcc.a:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libatomic_asneeded.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libasan_preinit.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libgcc_s.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libasan.so:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
+
+/usr/lib/x86_64-linux-gnu/libdl.a:
+
+/usr/lib/x86_64-linux-gnu/libc.so:
+
+/usr/lib/x86_64-linux-gnu/Scrt1.o:
 
 /usr/lib/linux/uapi/x86/asm/posix_types.h:
 
@@ -485,6 +542,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 /usr/lib/gcc/x86_64-linux-gnu/16/include/stdarg.h:
 
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o:
 
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
 
@@ -537,6 +596,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
+
+/usr/lib/x86_64-linux-gnu/libm.so.6:
 
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
@@ -676,6 +737,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 
 /usr/include/c++/16/bits/shared_ptr.h:
 
+CMakeFiles/test_plugins.dir/test_plugins_autogen/mocs_compilation.cpp.o:
+
 /usr/include/c++/16/bits/requires_hosted.h:
 
 /usr/include/c++/16/bits/range_access.h:
@@ -768,6 +831,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargets-none.cmake:
 
+/usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o:
+
 /usr/include/c++/16/filesystem:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake:
@@ -779,6 +844,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 /usr/include/c++/16/bits/allocator.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusConfigVersionImpl.cmake:
+
+libtm_core.a:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusConfig.cmake:
 
@@ -819,6 +886,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 /usr/include/c++/16/bits/ostream_print.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreMacros.cmake:
+
+/usr/lib/x86_64-linux-gnu/crtn.o:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
 
@@ -884,6 +953,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomLicenseHelpers.cmake:
 
+/usr/lib/x86_64-linux-gnu/libc.so.6:
+
 /usr/share/cmake-4.3/Modules/CMakeInitializeConfigs.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicFinalizerHelpers.cmake:
@@ -936,6 +1007,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 
 /usr/include/c++/16/bits/alloc_traits.h:
 
+/usr/lib/x86_64-linux-gnu/crti.o:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomCycloneDXHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomExternalReferenceHelpers.cmake:
@@ -967,6 +1040,8 @@ CMakeFiles/test_plugins.dir/tests/test_plugins.cpp.o: /home/mr_hacker/Downloads/
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsDependencies.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiTargets.cmake:
+
+/usr/lib/x86_64-linux-gnu/libc_nonshared.a:
 
 /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInitialize.cmake:
 
@@ -1089,6 +1164,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Widgets/Qt6WidgetsTargets-none.cmake:
 
 /usr/share/cmake-4.3/Modules/Linker/GNU-CXX.cmake:
+
+/lib64/ld-linux-x86-64.so.2:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreConfig.cmake:
 
@@ -1261,6 +1338,8 @@ test_plugins_autogen/mocs_compilation.cpp:
 /usr/include/c++/16/bits/stl_vector.h:
 
 /usr/include/asm-generic/errno.h:
+
+/usr/lib/x86_64-linux-gnu/libm.so:
 
 /usr/include/asm-generic/int-ll64.h:
 

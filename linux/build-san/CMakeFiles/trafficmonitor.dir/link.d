@@ -8,6 +8,8 @@ trafficmonitor: \
   CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o \
+  CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o \
+  CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o \
@@ -148,6 +150,10 @@ CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o:
 CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o:
 
 CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o:
+
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o:
+
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o:
 
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o:
 

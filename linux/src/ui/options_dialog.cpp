@@ -1,13 +1,17 @@
 #include "ui/options_dialog.h"
 
 #include <QColorDialog>
+#include <QDesktopServices>
 #include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGridLayout>
 #include <QGroupBox>
+#include <QGuiApplication>
 #include <QHBoxLayout>
+#include <QLineEdit>
+#include <QScreen>
 #include <QScrollArea>
-#include <QTabWidget>
+#include <QUrl>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -15,108 +19,125 @@
 
 namespace tm_linux {
 
+namespace {
+
+struct TaskbarItemMeta {
+    const char* key;
+    const char* lang_key;
+    const char* fallback;
+};
+
+constexpr TaskbarItemMeta kAllTaskbarItems[] = {
+    {"up", "IDS_UPLOAD", "Upload"},
+    {"down", "IDS_DOWNLOAD", "Download"},
+    {"total_speed", "IDS_TOTAL_NET_SPEED", "Total speed"},
+    {"cpu", "IDS_CPU_USAGE", "CPU usage"},
+    {"memory", "IDS_MEMORY_USAGE", "Memory usage"},
+    {"gpu_usage", "IDS_GPU_USAGE", "GPU usage"},
+    {"hdd_usage", "IDS_HDD_USAGE", "Hard Disk usage"},
+    {"cpu_temperature", "IDS_CPU_TEMPERATURE", "CPU Temperature"},
+    {"gpu_temperature", "IDS_GPU_TEMPERATURE", "GPU Temperature"},
+    {"hdd_temperature", "IDS_HDD_TEMPERATURE", "Hard Disk Temperature"},
+    {"main_board_temperature", "IDS_MAINBOARD_TEMPERATURE", "Main Board Temperature"},
+    {"cpu_freq", "IDS_CPU_FREQ", "CPU Freq"},
+    {"today_traffic", "IDS_TRAFFIC_USED_TODAY", "Traffic used today"},
+};
+
+}  // namespace
+
 OptionsDialog::OptionsDialog(const AppConfig& initial_config,
                              bool autostart_enabled,
                              const std::vector<std::string>& interfaces,
                              const std::vector<std::string>& language_files,
                              const std::vector<PluginOptionEntry>& plugins,
+                             const LanguagePack& lang,
+                             const std::filesystem::path& config_dir,
+                             const std::filesystem::path& user_plugins_dir,
+                             int initial_tab,
                              QWidget* parent)
-    : QDialog(parent), working_config_(initial_config), plugins_(plugins) {
+    : QDialog(parent),
+      working_config_(initial_config),
+      lang_(lang),
+      config_dir_(config_dir),
+      user_plugins_dir_(user_plugins_dir),
+      plugins_(plugins) {
     working_config_.Clamp();
-    setWindowTitle(QStringLiteral("TrafficMonitor Options"));
-    resize(560, 520);
+    setWindowTitle(
+        QString::fromStdString(lang_.GetClean("TXT_TITLE_OPTION", "Option Settings")));
+    resize(620, 580);
 
     auto* main_layout = new QVBoxLayout(this);
-    auto* tabs = new QTabWidget(this);
-    tabs->addTab(BuildGeneralTab(autostart_enabled, interfaces, language_files),
-                 QStringLiteral("General"));
-    tabs->addTab(BuildFloatingTab(), QStringLiteral("Floating Window"));
-    tabs->addTab(BuildTaskbarTab(), QStringLiteral("Taskbar / Panel"));
-    tabs->addTab(BuildAlertsHotkeysTab(), QStringLiteral("Alerts && Hotkeys"));
-    tabs->addTab(BuildPluginsTab(plugins), QStringLiteral("Plugins"));
-    main_layout->addWidget(tabs);
+    tabs_ = new QTabWidget(this);
+    tabs_->addTab(
+        BuildMainWindowTab(),
+        QString::fromStdString(lang_.GetClean("IDS_MAIN_WINDOW_SETTINGS", "Main Window Settings")));
+    tabs_->addTab(
+        BuildTaskbarTab(),
+        QString::fromStdString(
+            lang_.GetClean("IDS_TASKBAR_WINDOW_SETTINGS", "Taskbar Window Settings")));
+    tabs_->addTab(
+        BuildGeneralTab(autostart_enabled, interfaces, language_files),
+        QString::fromStdString(lang_.GetClean("IDS_GENERAL_SETTINGS", "General Settings")));
+    tabs_->addTab(BuildAlertsHotkeysTab(), QStringLiteral("Alerts && Hotkeys"));
+    tabs_->addTab(
+        BuildPluginsTab(plugins),
+        QString::fromStdString(lang_.GetClean("TXT_TITLE_PLUGIN_MANAGE", "Plug-in Manage")));
 
-    auto* buttons =
-        new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
+    if (initial_tab >= 0 && initial_tab < tabs_->count()) {
+        tabs_->setCurrentIndex(initial_tab);
+    }
+    main_layout->addWidget(tabs_);
+
+    auto* buttons = new QDialogButtonBox(
+        QDialogButtonBox::Ok | QDialogButtonBox::Cancel | QDialogButtonBox::Apply, this);
     connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    if (auto* apply_btn = buttons->button(QDialogButtonBox::Apply)) {
+        connect(apply_btn, &QPushButton::clicked, this, [this]() {
+            emit applyRequested(ResultConfig(), AutostartEnabled());
+        });
+    }
     main_layout->addWidget(buttons);
 }
 
-QWidget* OptionsDialog::BuildGeneralTab(bool autostart_enabled,
-                                        const std::vector<std::string>& interfaces,
-                                        const std::vector<std::string>& language_files) {
-    auto* tab = new QWidget(this);
-    auto* form = new QFormLayout(tab);
+void OptionsDialog::PopulateDoubleClickCombo(QComboBox* combo, DoubleClickAction current) const {
+    combo->addItem(
+        QString::fromStdString(
+            lang_.GetClean("IDS_OPEN_CONNECTION_DETIAL", "Open connection details")),
+        static_cast<int>(DoubleClickAction::OpenConnectionDetails));
+    combo->addItem(
+        QString::fromStdString(
+            lang_.GetClean("IDS_OPEN_HISTORICAL_TRAFFIC", "Open historical traffic statistics")),
+        static_cast<int>(DoubleClickAction::OpenHistory));
+    combo->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_SHOW_HIDE_MORE_INFO", "Show/hide more info")),
+        static_cast<int>(DoubleClickAction::ShowMoreInfo));
+    combo->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_OPEN_OPTION_SETTINGS", "Open option settings")),
+        static_cast<int>(DoubleClickAction::OpenOptions));
+    combo->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_OPEN_TASK_MANAGER", "Open task manager")),
+        static_cast<int>(DoubleClickAction::OpenTaskManager));
+    combo->addItem(QString::fromStdString(lang_.GetClean("IDS_CHANGE_SKIN", "Change skin")),
+                   static_cast<int>(DoubleClickAction::ChangeSkin));
+    combo->addItem(QString::fromStdString(lang_.GetClean("IDS_NONE", "None")),
+                   static_cast<int>(DoubleClickAction::None));
 
-    autostart_cb_ = new QCheckBox(QStringLiteral("Start automatically on login"), tab);
-    autostart_cb_->setChecked(autostart_enabled);
-    form->addRow(QStringLiteral("Startup:"), autostart_cb_);
-
-    check_updates_cb_ =
-        new QCheckBox(QStringLiteral("Check for updates on startup (HTTPS)"), tab);
-    check_updates_cb_->setChecked(working_config_.check_updates_on_startup);
-    form->addRow(QStringLiteral("Updates:"), check_updates_cb_);
-
-    lang_combo_ = new QComboBox(tab);
-    for (const auto& f : language_files) {
-        lang_combo_->addItem(QString::fromStdString(f), QString::fromStdString(f));
-    }
-    const int lang_idx = lang_combo_->findData(QString::fromStdString(working_config_.language_file));
-    if (lang_idx >= 0) {
-        lang_combo_->setCurrentIndex(lang_idx);
-    }
-    form->addRow(QStringLiteral("Language:"), lang_combo_);
-
-    iface_combo_ = new QComboBox(tab);
-    iface_combo_->addItem(QStringLiteral("Auto (All)"), QStringLiteral(""));
-    for (const auto& iface : interfaces) {
-        iface_combo_->addItem(QString::fromStdString(iface), QString::fromStdString(iface));
-    }
-    const int iface_idx =
-        iface_combo_->findData(QString::fromStdString(working_config_.interface_name));
-    if (iface_idx >= 0) {
-        iface_combo_->setCurrentIndex(iface_idx);
-    }
-    form->addRow(QStringLiteral("Network Interface:"), iface_combo_);
-
-    unit_mode_combo_ = new QComboBox(tab);
-    unit_mode_combo_->addItem(QStringLiteral("Auto (B/s, KB/s, MB/s)"),
-                              static_cast<int>(SpeedUnitMode::AutoBytes));
-    unit_mode_combo_->addItem(QStringLiteral("Auto (b/s, Kb/s, Mb/s)"),
-                              static_cast<int>(SpeedUnitMode::AutoBits));
-    unit_mode_combo_->addItem(QStringLiteral("Fixed KB/s"),
-                              static_cast<int>(SpeedUnitMode::FixedKB));
-    unit_mode_combo_->addItem(QStringLiteral("Fixed MB/s"),
-                              static_cast<int>(SpeedUnitMode::FixedMB));
-    unit_mode_combo_->addItem(QStringLiteral("Fixed Kb/s"),
-                              static_cast<int>(SpeedUnitMode::FixedKb));
-    unit_mode_combo_->addItem(QStringLiteral("Fixed Mb/s"),
-                              static_cast<int>(SpeedUnitMode::FixedMb));
-    const int unit_idx = unit_mode_combo_->findData(static_cast<int>(working_config_.unit_mode));
-    if (unit_idx >= 0) {
-        unit_mode_combo_->setCurrentIndex(unit_idx);
-    }
-    form->addRow(QStringLiteral("Speed Unit:"), unit_mode_combo_);
-
-    short_unit_cb_ = new QCheckBox(QStringLiteral("Use compact unit suffix (K/M/G)"), tab);
-    short_unit_cb_->setChecked(working_config_.short_unit);
-    form->addRow(QString(), short_unit_cb_);
-
-    swap_up_down_cb_ = new QCheckBox(QStringLiteral("Swap Upload / Download positions"), tab);
-    swap_up_down_cb_->setChecked(working_config_.swap_up_down);
-    form->addRow(QString(), swap_up_down_cb_);
-
-    return tab;
+    const int idx = combo->findData(static_cast<int>(current));
+    combo->setCurrentIndex(idx >= 0 ? idx : 0);
 }
 
-QWidget* OptionsDialog::BuildFloatingTab() {
-    auto* tab = new QWidget(this);
+QWidget* OptionsDialog::BuildMainWindowTab() {
+    auto* scroll = new QScrollArea(this);
+    scroll->setWidgetResizable(true);
+    auto* tab = new QWidget(scroll);
     auto* vbox = new QVBoxLayout(tab);
 
     // Opacity
     auto* op_row = new QHBoxLayout();
-    op_row->addWidget(new QLabel(QStringLiteral("Opacity:"), tab));
+    op_row->addWidget(
+        new QLabel(QString::fromStdString(lang_.GetClean("TXT_WINDOW_OPACITY", "Opacity")) + ":",
+                   tab));
     opacity_slider_ = new QSlider(Qt::Horizontal, tab);
     opacity_slider_->setRange(20, 100);
     const int init_pct = static_cast<int>(std::round(working_config_.opacity * 100.0));
@@ -134,28 +155,142 @@ QWidget* OptionsDialog::BuildFloatingTab() {
     // Behavior flags
     auto* behavior_box = new QGroupBox(QStringLiteral("Window Behavior"), tab);
     auto* bgrid = new QGridLayout(behavior_box);
-    always_on_top_cb_ = new QCheckBox(QStringLiteral("Always on top"), behavior_box);
+    always_on_top_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_ALWAYS_ON_TOP_CHECK", "Always on top")),
+        behavior_box);
     always_on_top_cb_->setChecked(working_config_.always_on_top);
-    lock_position_cb_ = new QCheckBox(QStringLiteral("Lock window position"), behavior_box);
+    lock_position_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_LOCK_WINDOW_POS_CHECK", "Lock window position")),
+        behavior_box);
     lock_position_cb_->setChecked(working_config_.lock_position);
-    mouse_through_cb_ = new QCheckBox(QStringLiteral("Mouse-through (click-through)"), behavior_box);
+    mouse_through_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_MOUSE_PENETRATE_CHECK", "Mouse penetrate")),
+        behavior_box);
     mouse_through_cb_->setChecked(working_config_.mouse_through);
     snap_to_edges_cb_ = new QCheckBox(QStringLiteral("Snap to screen edges"), behavior_box);
     snap_to_edges_cb_->setChecked(working_config_.snap_to_edges);
-    hide_fullscreen_cb_ =
-        new QCheckBox(QStringLiteral("Hide when fullscreen app is active"), behavior_box);
+    allow_out_of_border_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_ALOW_OUT_OF_BORDER_CHECK", "Allow out of screen boundaries")),
+        behavior_box);
+    allow_out_of_border_cb_->setChecked(working_config_.allow_out_of_border);
+    hide_fullscreen_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_FULLSCREEN_HIDE_CHECK",
+                                              "Hide main window when full screen")),
+        behavior_box);
     hide_fullscreen_cb_->setChecked(working_config_.hide_when_fullscreen);
+    show_tooltip_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_SHOW_TOOL_TIP_CHK", "Show mouse tooltip")),
+        behavior_box);
+    show_tooltip_cb_->setChecked(working_config_.show_tool_tip);
 
     bgrid->addWidget(always_on_top_cb_, 0, 0);
     bgrid->addWidget(lock_position_cb_, 0, 1);
     bgrid->addWidget(mouse_through_cb_, 1, 0);
     bgrid->addWidget(snap_to_edges_cb_, 1, 1);
-    bgrid->addWidget(hide_fullscreen_cb_, 2, 0, 1, 2);
+    bgrid->addWidget(allow_out_of_border_cb_, 2, 0);
+    bgrid->addWidget(show_tooltip_cb_, 2, 1);
+    bgrid->addWidget(hide_fullscreen_cb_, 3, 0, 1, 2);
+
+    auto* dbl_row = new QHBoxLayout();
+    dbl_row->addWidget(new QLabel(
+        QString::fromStdString(lang_.GetClean("TXT_DOUBLE_CLICK_ACTION", "Double click action:")),
+        behavior_box));
+    double_click_combo_ = new QComboBox(behavior_box);
+    PopulateDoubleClickCombo(double_click_combo_, working_config_.double_click_action);
+    dbl_row->addWidget(double_click_combo_, 1);
+    bgrid->addLayout(dbl_row, 4, 0, 1, 2);
     vbox->addWidget(behavior_box);
 
-    // Font
-    auto* font_box = new QGroupBox(QStringLiteral("Font Override"), tab);
-    auto* frow = new QHBoxLayout(font_box);
+    // Units & Display
+    auto* unit_box = new QGroupBox(
+        QString::fromStdString(lang_.GetClean("TXT_UNIT_SETTINGS", "Unit Settings")), tab);
+    auto* uform = new QFormLayout(unit_box);
+
+    unit_mode_combo_ = new QComboBox(unit_box);
+    unit_mode_combo_->addItem(QStringLiteral("Auto (B/s, KB/s, MB/s)"),
+                              static_cast<int>(SpeedUnitMode::AutoBytes));
+    unit_mode_combo_->addItem(QStringLiteral("Auto (b/s, Kb/s, Mb/s)"),
+                              static_cast<int>(SpeedUnitMode::AutoBits));
+    unit_mode_combo_->addItem(QStringLiteral("Fixed KB/s"),
+                              static_cast<int>(SpeedUnitMode::FixedKB));
+    unit_mode_combo_->addItem(QStringLiteral("Fixed MB/s"),
+                              static_cast<int>(SpeedUnitMode::FixedMB));
+    unit_mode_combo_->addItem(QStringLiteral("Fixed Kb/s"),
+                              static_cast<int>(SpeedUnitMode::FixedKb));
+    unit_mode_combo_->addItem(QStringLiteral("Fixed Mb/s"),
+                              static_cast<int>(SpeedUnitMode::FixedMb));
+    const int unit_idx = unit_mode_combo_->findData(static_cast<int>(working_config_.unit_mode));
+    if (unit_idx >= 0) {
+        unit_mode_combo_->setCurrentIndex(unit_idx);
+    }
+    uform->addRow(
+        QString::fromStdString(lang_.GetClean("TXT_UNIT_SELECTION", "Unit selection:")),
+        unit_mode_combo_);
+
+    mem_display_combo_ = new QComboBox(unit_box);
+    mem_display_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_USAGE_PERCENTAGE", "Used Percentage")),
+        static_cast<int>(MemoryDisplayMode::UsagePercent));
+    mem_display_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_MEMORY_USED", "Memory used")),
+        static_cast<int>(MemoryDisplayMode::Used));
+    mem_display_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_MEMORY_AVAILABLE", "Memory available")),
+        static_cast<int>(MemoryDisplayMode::Available));
+    const int mem_idx =
+        mem_display_combo_->findData(static_cast<int>(working_config_.memory_display_mode));
+    if (mem_idx >= 0) {
+        mem_display_combo_->setCurrentIndex(mem_idx);
+    }
+    uform->addRow(
+        QString::fromStdString(lang_.GetClean("TXT_MEMORY_DISPLAY_MODE", "Memory display mode:")),
+        mem_display_combo_);
+
+    auto* ugrid = new QGridLayout();
+    short_unit_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_SPEED_SHORT_MODE_CHECK", "Short mode for netspeed display")),
+        unit_box);
+    short_unit_cb_->setChecked(working_config_.short_unit);
+    hide_unit_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_HIDE_UNIT_CHECK", "Don't show speed unit")),
+        unit_box);
+    hide_unit_cb_->setChecked(working_config_.hide_unit);
+    hide_percent_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_HIDE_PERCENTAGE_CHECK", "Don't show percent")),
+        unit_box);
+    hide_percent_cb_->setChecked(working_config_.hide_percent);
+    separate_space_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_SEPARATE_VALUE_UNIT_CHECK", "Separate value and unit with space")),
+        unit_box);
+    separate_space_cb_->setChecked(working_config_.separate_value_unit_with_space);
+    swap_up_down_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_SWITCH_UP_DOWN_CHECK", "Swap the position of upload and download")),
+        unit_box);
+    swap_up_down_cb_->setChecked(working_config_.swap_up_down);
+    ugrid->addWidget(short_unit_cb_, 0, 0);
+    ugrid->addWidget(hide_unit_cb_, 0, 1);
+    ugrid->addWidget(hide_percent_cb_, 1, 0);
+    ugrid->addWidget(separate_space_cb_, 1, 1);
+    ugrid->addWidget(swap_up_down_cb_, 2, 0, 1, 2);
+    uform->addRow(ugrid);
+
+    auto* disp_txt_btn = new QPushButton(
+        QString::fromStdString(
+            lang_.GetClean("TXT_DISPLAY_TEXT_SETTING_BUTTON", "Display Text settings...")),
+        unit_box);
+    connect(disp_txt_btn, &QPushButton::clicked, this, &OptionsDialog::OpenDisplayTextDialog);
+    uform->addRow(disp_txt_btn);
+    vbox->addWidget(unit_box);
+
+    // Font & Colors
+    auto* font_box = new QGroupBox(
+        QString::fromStdString(lang_.GetClean("TXT_COLOR_AND_FONT", "Color and Font")), tab);
+    auto* fvbox = new QVBoxLayout(font_box);
+    auto* frow = new QHBoxLayout();
     custom_font_cb_ = new QCheckBox(QStringLiteral("Custom font"), font_box);
     custom_font_cb_->setChecked(working_config_.use_custom_font);
     font_combo_ = new QFontComboBox(font_box);
@@ -169,21 +304,21 @@ QWidget* OptionsDialog::BuildFloatingTab() {
     frow->addWidget(custom_font_cb_);
     frow->addWidget(font_combo_, 1);
     frow->addWidget(font_size_spin_);
-    vbox->addWidget(font_box);
+    fvbox->addLayout(frow);
 
-    // Colors
-    auto* color_box = new QGroupBox(QStringLiteral("Color Override"), tab);
-    auto* cgrid = new QGridLayout(color_box);
-    custom_colors_cb_ = new QCheckBox(QStringLiteral("Use custom background & text colors"),
-                                      color_box);
+    custom_colors_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_SPECIFY_EACH_ITEM_COLOR_CHECK", "Specify colors for each item")),
+        font_box);
     custom_colors_cb_->setChecked(working_config_.use_custom_colors);
-    cgrid->addWidget(custom_colors_cb_, 0, 0, 1, 4);
+    fvbox->addWidget(custom_colors_cb_);
 
-    bg_color_btn_ = new QPushButton(QStringLiteral("Background"), color_box);
+    auto* cgrid = new QGridLayout();
+    bg_color_btn_ = new QPushButton(QStringLiteral("Background"), font_box);
     UpdateColorButton(bg_color_btn_, working_config_.bg_color);
     connect(bg_color_btn_, &QPushButton::clicked, this,
             [this]() { PickColor(working_config_.bg_color, bg_color_btn_); });
-    cgrid->addWidget(bg_color_btn_, 1, 0);
+    cgrid->addWidget(bg_color_btn_, 0, 0);
 
     const std::pair<DisplayItem, const char*> color_items[] = {
         {DisplayItem::Up, "Upload"},      {DisplayItem::Down, "Download"},
@@ -193,7 +328,7 @@ QWidget* OptionsDialog::BuildFloatingTab() {
     };
     int idx = 1;
     for (const auto& [item, label] : color_items) {
-        auto* btn = new QPushButton(QString::fromLatin1(label), color_box);
+        auto* btn = new QPushButton(QString::fromLatin1(label), font_box);
         RgbColor cur{235, 240, 248};
         auto it = working_config_.text_colors.find(item);
         if (it != working_config_.text_colors.end()) {
@@ -208,19 +343,122 @@ QWidget* OptionsDialog::BuildFloatingTab() {
             PickColor(slot, btn);
         });
         item_color_btns_[item] = btn;
-        cgrid->addWidget(btn, 1 + (idx / 4), idx % 4);
+        cgrid->addWidget(btn, idx / 4, idx % 4);
         ++idx;
     }
-    vbox->addWidget(color_box);
-    vbox->addStretch();
-    return tab;
+    fvbox->addLayout(cgrid);
+    vbox->addWidget(font_box);
+
+    scroll->setWidget(tab);
+    return scroll;
+}
+
+void OptionsDialog::OpenDisplayTextDialog() {
+    QDialog dlg(this);
+    dlg.setWindowTitle(QString::fromStdString(
+        lang_.GetClean("TXT_TITLE_DISPLAY_TEXT_SETTING", "Display Text Settings")));
+    auto* vbox = new QVBoxLayout(&dlg);
+    auto* form = new QFormLayout();
+
+    const std::pair<DisplayItem, const char*> items[] = {
+        {DisplayItem::Up, "Upload (UP):"},
+        {DisplayItem::Down, "Download (DN):"},
+        {DisplayItem::TotalSpeed, "Total Speed:"},
+        {DisplayItem::Cpu, "CPU:"},
+        {DisplayItem::Memory, "Memory (MEM):"},
+        {DisplayItem::GpuUsage, "GPU:"},
+        {DisplayItem::HddUsage, "HDD:"},
+        {DisplayItem::CpuTemp, "CPU Temp:"},
+        {DisplayItem::GpuTemp, "GPU Temp:"},
+        {DisplayItem::HddTemp, "HDD Temp:"},
+        {DisplayItem::MainBoardTemp, "Mainboard Temp:"},
+        {DisplayItem::CpuFreq, "CPU Freq:"},
+        {DisplayItem::TodayTraffic, "Today Traffic:"},
+    };
+
+    std::map<DisplayItem, QLineEdit*> edits;
+    for (const auto& [item, lbl] : items) {
+        auto* ed = new QLineEdit(&dlg);
+        auto it = working_config_.display_text.find(item);
+        if (it != working_config_.display_text.end()) {
+            ed->setText(QString::fromStdString(it->second));
+        }
+        ed->setPlaceholderText(QStringLiteral("(Default)"));
+        edits[item] = ed;
+        form->addRow(QString::fromLatin1(lbl), ed);
+    }
+    vbox->addLayout(form);
+
+    auto* row = new QHBoxLayout();
+    auto* restore_btn = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_RESTORE_DEFAULT", "Restore Default for All")),
+        &dlg);
+    connect(restore_btn, &QPushButton::clicked, &dlg, [&edits]() {
+        for (auto& [_, ed] : edits) {
+            ed->clear();
+        }
+    });
+    row->addWidget(restore_btn);
+    row->addStretch();
+    auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg);
+    connect(buttons, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+    row->addWidget(buttons);
+    vbox->addLayout(row);
+
+    if (dlg.exec() == QDialog::Accepted) {
+        working_config_.display_text.clear();
+        for (const auto& [item, ed] : edits) {
+            const std::string val = ed->text().toStdString();
+            if (!val.empty()) {
+                working_config_.display_text[item] = val;
+            }
+        }
+    }
+}
+
+void OptionsDialog::PopulateTaskbarItemsList(const std::vector<std::string>& visible_items) {
+    taskbar_items_list_->clear();
+
+    auto label_for = [this](const std::string& key) -> QString {
+        for (const auto& m : kAllTaskbarItems) {
+            if (key == m.key) {
+                return QString::fromStdString(lang_.GetClean(m.lang_key, m.fallback));
+            }
+        }
+        return QString::fromStdString(key);
+    };
+
+    // Checked items first in configured order
+    for (const auto& key : visible_items) {
+        auto* item = new QListWidgetItem(label_for(key), taskbar_items_list_);
+        item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+        item->setCheckState(Qt::Checked);
+        item->setData(Qt::UserRole, QString::fromStdString(key));
+    }
+    // Remaining unchecked items
+    for (const auto& m : kAllTaskbarItems) {
+        if (std::find(visible_items.begin(), visible_items.end(), std::string(m.key)) ==
+            visible_items.end()) {
+            auto* item = new QListWidgetItem(
+                QString::fromStdString(lang_.GetClean(m.lang_key, m.fallback)),
+                taskbar_items_list_);
+            item->setFlags(item->flags() | Qt::ItemIsUserCheckable);
+            item->setCheckState(Qt::Unchecked);
+            item->setData(Qt::UserRole, QString::fromLatin1(m.key));
+        }
+    }
 }
 
 QWidget* OptionsDialog::BuildTaskbarTab() {
-    auto* tab = new QWidget(this);
+    auto* scroll = new QScrollArea(this);
+    scroll->setWidgetResizable(true);
+    auto* tab = new QWidget(scroll);
     auto* vbox = new QVBoxLayout(tab);
 
-    show_taskbar_cb_ = new QCheckBox(QStringLiteral("Enable docked Taskbar / Panel bar"), tab);
+    show_taskbar_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_SHOW_TASKBAR_WINDOW", "Show Taskbar Window")),
+        tab);
     show_taskbar_cb_->setChecked(working_config_.show_taskbar_window);
     vbox->addWidget(show_taskbar_cb_);
 
@@ -233,6 +471,23 @@ QWidget* OptionsDialog::BuildTaskbarTab() {
     taskbar_pos_combo_->setCurrentIndex(
         working_config_.taskbar_position == TaskbarPosition::Bottom ? 1 : 0);
     form->addRow(QStringLiteral("Position:"), taskbar_pos_combo_);
+
+    taskbar_display_combo_ = new QComboBox(tab);
+    const auto screens = QGuiApplication::screens();
+    const int num_screens = std::max(1, static_cast<int>(screens.size()));
+    for (int i = 0; i < num_screens; ++i) {
+        const QString lbl = (i == 0)
+                                ? QString::fromStdString(
+                                      lang_.GetClean("IDS_PRIMARY_DISPLAY", "Primary display"))
+                                : QString("Display %1").arg(i + 1);
+        taskbar_display_combo_->addItem(lbl, i);
+    }
+    taskbar_display_combo_->setCurrentIndex(
+        std::clamp(working_config_.taskbar_display_index, 0, num_screens - 1));
+    form->addRow(
+        QString::fromStdString(
+            lang_.GetClean("TXT_DISPLAY_TO_SHOW_TASKBAR_WND", "Display monitor:")),
+        taskbar_display_combo_);
 
     taskbar_theme_combo_ = new QComboBox(tab);
     taskbar_theme_combo_->addItem(QStringLiteral("Auto"), static_cast<int>(TaskbarTheme::Auto));
@@ -248,40 +503,235 @@ QWidget* OptionsDialog::BuildTaskbarTab() {
     form->addRow(QStringLiteral("Theme:"), taskbar_theme_combo_);
 
     auto* crow = new QHBoxLayout();
-    taskbar_bg_btn_ = new QPushButton(QStringLiteral("Background Color"), tab);
+    taskbar_bg_btn_ = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_BACKGROUND_COLOR", "Background Color")), tab);
     UpdateColorButton(taskbar_bg_btn_, working_config_.taskbar_bg_color);
     connect(taskbar_bg_btn_, &QPushButton::clicked, this,
             [this]() { PickColor(working_config_.taskbar_bg_color, taskbar_bg_btn_); });
-    taskbar_text_btn_ = new QPushButton(QStringLiteral("Text Color"), tab);
+    taskbar_text_btn_ = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_TEXT_COLOR", "Text Color")), tab);
     UpdateColorButton(taskbar_text_btn_, working_config_.taskbar_text_color);
     connect(taskbar_text_btn_, &QPushButton::clicked, this,
             [this]() { PickColor(working_config_.taskbar_text_color, taskbar_text_btn_); });
     crow->addWidget(taskbar_bg_btn_);
     crow->addWidget(taskbar_text_btn_);
     form->addRow(QStringLiteral("Custom Colors:"), crow);
+
+    auto* layout_row = new QHBoxLayout();
+    taskbar_transparent_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_BACKGROUND_TRANSPARENT", "Background transparent")),
+        tab);
+    taskbar_transparent_cb_->setChecked(working_config_.taskbar_transparent);
+    taskbar_horiz_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_HORIZONTAL_ARRANGE", "Horizontal arrange")),
+        tab);
+    taskbar_horiz_cb_->setChecked(working_config_.taskbar_horizontal_arrange);
+    taskbar_right_align_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_VALUE_RIGHT_ALIGN", "Align values right")), tab);
+    taskbar_right_align_cb_->setChecked(working_config_.taskbar_value_right_align);
+    layout_row->addWidget(taskbar_transparent_cb_);
+    layout_row->addWidget(taskbar_horiz_cb_);
+    layout_row->addWidget(taskbar_right_align_cb_);
+    form->addRow(layout_row);
+
+    taskbar_spacing_spin_ = new QSpinBox(tab);
+    taskbar_spacing_spin_->setRange(0, 32);
+    taskbar_spacing_spin_->setValue(working_config_.taskbar_item_spacing);
+    taskbar_spacing_spin_->setSuffix(QStringLiteral(" px"));
+    form->addRow(QString::fromStdString(lang_.GetClean("TXT_ITEM_SPACING", "Item spacing:")),
+                 taskbar_spacing_spin_);
+
+    taskbar_dbl_click_combo_ = new QComboBox(tab);
+    PopulateDoubleClickCombo(taskbar_dbl_click_combo_,
+                             working_config_.taskbar_double_click_action);
+    form->addRow(
+        QString::fromStdString(lang_.GetClean("TXT_DOUBLE_CLICK_ACTION", "Double click action:")),
+        taskbar_dbl_click_combo_);
     vbox->addLayout(form);
 
-    auto* items_box = new QGroupBox(QStringLiteral("Visible Taskbar Items"), tab);
-    auto* igrid = new QGridLayout(items_box);
-    const std::pair<const char*, const char*> available[] = {
-        {"up", "Upload Speed"},          {"down", "Download Speed"},
-        {"cpu", "CPU Usage"},            {"memory", "Memory Usage"},
-        {"gpu_usage", "GPU Usage"},      {"cpu_temperature", "CPU Temp"},
-        {"gpu_temperature", "GPU Temp"}, {"today_traffic", "Today Traffic"},
-    };
-    int i = 0;
-    for (const auto& [key, label] : available) {
-        auto* cb = new QCheckBox(QString::fromLatin1(label), items_box);
-        const bool checked =
-            std::find(working_config_.visible_items.begin(), working_config_.visible_items.end(),
-                      std::string(key)) != working_config_.visible_items.end();
-        cb->setChecked(checked);
-        taskbar_item_cbs_[key] = cb;
-        igrid->addWidget(cb, i / 2, i % 2);
-        ++i;
-    }
+    // Resource & Net Speed Graphs
+    auto* graph_box = new QGroupBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_RESOURCE_USAGE_GRAPH", "Resource usage graph")),
+        tab);
+    auto* ggrid = new QGridLayout(graph_box);
+    taskbar_res_graph_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_SHOW_RESOURCE_USAGE_GRAPH", "Show resource usage graph")),
+        graph_box);
+    taskbar_res_graph_cb_->setChecked(working_config_.taskbar_show_resource_graph);
+    taskbar_net_graph_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_SHOW_NET_SPEED_GRAPH", "Show net speed graph")),
+        graph_box);
+    taskbar_net_graph_cb_->setChecked(working_config_.taskbar_show_net_speed_graph);
+    ggrid->addWidget(taskbar_res_graph_cb_, 0, 0);
+    ggrid->addWidget(taskbar_net_graph_cb_, 0, 1);
+
+    taskbar_graph_mode_combo_ = new QComboBox(graph_box);
+    taskbar_graph_mode_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("TXT_BAR_MODE", "Bar mode")),
+        static_cast<int>(GraphDisplayMode::Bar));
+    taskbar_graph_mode_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("TXT_PLOT_MODE", "Plot mode")),
+        static_cast<int>(GraphDisplayMode::Plot));
+    taskbar_graph_mode_combo_->setCurrentIndex(
+        working_config_.taskbar_graph_mode == GraphDisplayMode::Plot ? 1 : 0);
+
+    taskbar_graph_color_btn_ = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_USAGE_GRAPH_COLOR", "Graph Color")), graph_box);
+    UpdateColorButton(taskbar_graph_color_btn_, working_config_.taskbar_graph_color);
+    connect(taskbar_graph_color_btn_, &QPushButton::clicked, this,
+            [this]() { PickColor(working_config_.taskbar_graph_color, taskbar_graph_color_btn_); });
+    ggrid->addWidget(taskbar_graph_mode_combo_, 1, 0);
+    ggrid->addWidget(taskbar_graph_color_btn_, 1, 1);
+
+    ggrid->addWidget(new QLabel(QStringLiteral("Net graph max:"), graph_box), 2, 0);
+    taskbar_net_max_spin_ = new QSpinBox(graph_box);
+    taskbar_net_max_spin_->setRange(64, 1048576);
+    taskbar_net_max_spin_->setValue(
+        static_cast<int>(std::min<uint64_t>(working_config_.taskbar_net_speed_graph_max_kib, 1048576)));
+    taskbar_net_max_spin_->setSuffix(QStringLiteral(" KB/s"));
+    ggrid->addWidget(taskbar_net_max_spin_, 2, 1);
+    vbox->addWidget(graph_box);
+
+    // Visible Items & Order (Windows Display Settings parity)
+    auto* items_box = new QGroupBox(
+        QString::fromStdString(lang_.GetClean("TXT_DISPLAY_SETTINGS", "Display Settings")), tab);
+    auto* ihbox = new QHBoxLayout(items_box);
+    taskbar_items_list_ = new QListWidget(items_box);
+    taskbar_items_list_->setMinimumHeight(140);
+    PopulateTaskbarItemsList(working_config_.visible_items);
+    ihbox->addWidget(taskbar_items_list_, 1);
+
+    auto* ibtns = new QVBoxLayout();
+    auto* up_btn = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_MOVE_UP_BUTTON", "Move Up")), items_box);
+    auto* down_btn = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_MOVE_DOWN_BUTTON", "Move Down")), items_box);
+    auto* def_btn = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_RESTORE_DEFAULT_BUTTON", "Restore Default")),
+        items_box);
+    connect(up_btn, &QPushButton::clicked, this, [this]() {
+        const int row = taskbar_items_list_->currentRow();
+        if (row > 0) {
+            auto* it = taskbar_items_list_->takeItem(row);
+            taskbar_items_list_->insertItem(row - 1, it);
+            taskbar_items_list_->setCurrentRow(row - 1);
+        }
+    });
+    connect(down_btn, &QPushButton::clicked, this, [this]() {
+        const int row = taskbar_items_list_->currentRow();
+        if (row >= 0 && row + 1 < taskbar_items_list_->count()) {
+            auto* it = taskbar_items_list_->takeItem(row);
+            taskbar_items_list_->insertItem(row + 1, it);
+            taskbar_items_list_->setCurrentRow(row + 1);
+        }
+    });
+    connect(def_btn, &QPushButton::clicked, this, [this]() {
+        PopulateTaskbarItemsList({"up", "down", "cpu", "memory"});
+    });
+    ibtns->addWidget(up_btn);
+    ibtns->addWidget(down_btn);
+    ibtns->addWidget(def_btn);
+    ibtns->addStretch();
+    ihbox->addLayout(ibtns);
     vbox->addWidget(items_box);
-    vbox->addStretch();
+
+    scroll->setWidget(tab);
+    return scroll;
+}
+
+QWidget* OptionsDialog::BuildGeneralTab(bool autostart_enabled,
+                                        const std::vector<std::string>& interfaces,
+                                        const std::vector<std::string>& language_files) {
+    auto* tab = new QWidget(this);
+    auto* form = new QFormLayout(tab);
+
+    autostart_cb_ = new QCheckBox(
+        QString::fromStdString(
+            lang_.GetClean("TXT_AUTO_RUN_CHECK", "Auto run on login")),
+        tab);
+    autostart_cb_->setChecked(autostart_enabled);
+    form->addRow(QString::fromStdString(lang_.GetClean("TXT_AUTO_RUN", "Auto run")) + ":",
+                 autostart_cb_);
+
+    auto* upd_row = new QHBoxLayout();
+    check_updates_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_CHECK_UPDATE", "Check for update at startup")),
+        tab);
+    check_updates_cb_->setChecked(working_config_.check_updates_on_startup);
+    auto* check_now_btn = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_CHECK_NOW", "Check now")), tab);
+    connect(check_now_btn, &QPushButton::clicked, this, &OptionsDialog::checkUpdateRequested);
+    upd_row->addWidget(check_updates_cb_, 1);
+    upd_row->addWidget(check_now_btn);
+    form->addRow(QStringLiteral("Updates:"), upd_row);
+
+    lang_combo_ = new QComboBox(tab);
+    lang_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("IDS_FOLLOWING_SYSTEM", "Following system")),
+        QStringLiteral("auto"));
+    for (const auto& f : language_files) {
+        lang_combo_->addItem(QString::fromStdString(f), QString::fromStdString(f));
+    }
+    const int lang_idx =
+        lang_combo_->findData(QString::fromStdString(working_config_.language_file));
+    if (lang_idx >= 0) {
+        lang_combo_->setCurrentIndex(lang_idx);
+    }
+    form->addRow(QString::fromStdString(lang_.GetClean("TXT_LANGUAGE", "Language:")), lang_combo_);
+
+    iface_combo_ = new QComboBox(tab);
+    iface_combo_->addItem(
+        QString::fromStdString(lang_.GetClean("TXT_AUTO_SELECT", "Auto Select")), QStringLiteral(""));
+    for (const auto& iface : interfaces) {
+        iface_combo_->addItem(QString::fromStdString(iface), QString::fromStdString(iface));
+    }
+    const int iface_idx =
+        iface_combo_->findData(QString::fromStdString(working_config_.interface_name));
+    if (iface_idx >= 0) {
+        iface_combo_->setCurrentIndex(iface_idx);
+    }
+    form->addRow(QStringLiteral("Network Interface:"), iface_combo_);
+
+    auto* int_row = new QHBoxLayout();
+    interval_spin_ = new QSpinBox(tab);
+    interval_spin_->setRange(200, 5000);
+    interval_spin_->setSingleStep(100);
+    interval_spin_->setValue(working_config_.monitoring_interval_ms);
+    interval_spin_->setSuffix(
+        " " + QString::fromStdString(lang_.GetClean("TXT_MILLISECONDS", "ms")));
+    auto* int_def_btn = new QPushButton(
+        QString::fromStdString(
+            lang_.GetClean("TXT_RESTORE_DEFAULT_TIME_SPAN_BUTTON", "Restore default")),
+        tab);
+    connect(int_def_btn, &QPushButton::clicked, this, [this]() { interval_spin_->setValue(1000); });
+    int_row->addWidget(interval_spin_, 1);
+    int_row->addWidget(int_def_btn);
+    form->addRow(
+        QString::fromStdString(lang_.GetClean("TXT_MONITORING_INTERVALS", "Monitoring intervals:")),
+        int_row);
+
+    show_notify_icon_cb_ = new QCheckBox(
+        QString::fromStdString(lang_.GetClean("TXT_SHOW_NOTIFY_ICON_CHECK", "Show Notify Icon")),
+        tab);
+    show_notify_icon_cb_->setChecked(working_config_.show_notify_icon);
+    form->addRow(QString::fromStdString(lang_.GetClean("TXT_DISPLAY", "Display")) + ":",
+                 show_notify_icon_cb_);
+
+    if (!config_dir_.empty()) {
+        auto* open_cfg_btn = new QPushButton(
+            QString::fromStdString(
+                lang_.GetClean("TXT_OPEN_CONFIG_PATH_BUTTON", "Open configuration file directory")),
+            tab);
+        connect(open_cfg_btn, &QPushButton::clicked, this, [this]() {
+            QDesktopServices::openUrl(
+                QUrl::fromLocalFile(QString::fromStdString(config_dir_.string())));
+        });
+        form->addRow(open_cfg_btn);
+    }
+
     return tab;
 }
 
@@ -291,8 +741,9 @@ QWidget* OptionsDialog::BuildAlertsHotkeysTab() {
     auto* container = new QWidget(scroll);
     auto* vbox = new QVBoxLayout(container);
 
-    // Alerts
-    auto* alerts_box = new QGroupBox(QStringLiteral("Threshold Alerts"), container);
+    auto* alerts_box = new QGroupBox(
+        QString::fromStdString(lang_.GetClean("TXT_NOTIFICATION_MESSAGE", "Notification Message")),
+        container);
     auto* agrid = new QGridLayout(alerts_box);
 
     auto add_rule = [&](int row, const QString& label, bool enabled, int val, int min_v, int max_v,
@@ -307,27 +758,36 @@ QWidget* OptionsDialog::BuildAlertsHotkeysTab() {
         agrid->addWidget(spin, row, 1);
     };
 
-    add_rule(0, QStringLiteral("Daily traffic limit"), working_config_.alert_daily_traffic_enabled,
+    add_rule(0,
+             QString::fromStdString(lang_.GetClean("TXT_TODAY_TRAFFIC_TIP_CHECK",
+                                                   "Notify when today traffic reached")),
+             working_config_.alert_daily_traffic_enabled,
              static_cast<int>(std::min<uint64_t>(working_config_.alert_daily_traffic_mib, 1048576)),
              1, 1048576, QStringLiteral(" MiB"), alert_traffic_cb_, alert_traffic_spin_);
-    add_rule(1, QStringLiteral("CPU temperature"), working_config_.alert_cpu_temp_enabled,
-             working_config_.alert_cpu_temp_c, 30, 120, QStringLiteral(" °C"), alert_cpu_temp_cb_,
-             alert_cpu_temp_spin_);
-    add_rule(2, QStringLiteral("GPU temperature"), working_config_.alert_gpu_temp_enabled,
-             working_config_.alert_gpu_temp_c, 30, 120, QStringLiteral(" °C"), alert_gpu_temp_cb_,
-             alert_gpu_temp_spin_);
-    add_rule(3, QStringLiteral("HDD temperature"), working_config_.alert_hdd_temp_enabled,
-             working_config_.alert_hdd_temp_c, 30, 100, QStringLiteral(" °C"), alert_hdd_temp_cb_,
-             alert_hdd_temp_spin_);
-    add_rule(4, QStringLiteral("Mainboard temperature"),
-             working_config_.alert_mainboard_temp_enabled, working_config_.alert_mainboard_temp_c,
-             30, 110, QStringLiteral(" °C"), alert_mb_temp_cb_, alert_mb_temp_spin_);
+    add_rule(1,
+             QString::fromStdString(lang_.GetClean("TXT_CPU_TEMP_TIP_CHECK", "CPU temperature")),
+             working_config_.alert_cpu_temp_enabled, working_config_.alert_cpu_temp_c, 30, 120,
+             QStringLiteral(" °C"), alert_cpu_temp_cb_, alert_cpu_temp_spin_);
+    add_rule(2,
+             QString::fromStdString(lang_.GetClean("TXT_GPU_TEMP_TIP_CHECK", "GPU temperature")),
+             working_config_.alert_gpu_temp_enabled, working_config_.alert_gpu_temp_c, 30, 120,
+             QStringLiteral(" °C"), alert_gpu_temp_cb_, alert_gpu_temp_spin_);
+    add_rule(3,
+             QString::fromStdString(lang_.GetClean("TXT_HDD_TEMP_TIP_CHECK", "HDD temperature")),
+             working_config_.alert_hdd_temp_enabled, working_config_.alert_hdd_temp_c, 30, 100,
+             QStringLiteral(" °C"), alert_hdd_temp_cb_, alert_hdd_temp_spin_);
+    add_rule(
+        4,
+        QString::fromStdString(lang_.GetClean("TXT_MBD_TEMP_TIP_CHECK", "Mainboard temperature")),
+        working_config_.alert_mainboard_temp_enabled, working_config_.alert_mainboard_temp_c, 30,
+        110, QStringLiteral(" °C"), alert_mb_temp_cb_, alert_mb_temp_spin_);
     add_rule(5, QStringLiteral("CPU usage"), working_config_.alert_cpu_usage_enabled,
              working_config_.alert_cpu_usage_pct, 10, 100, QStringLiteral(" %"),
              alert_cpu_usage_cb_, alert_cpu_usage_spin_);
-    add_rule(6, QStringLiteral("Memory usage"), working_config_.alert_mem_usage_enabled,
-             working_config_.alert_mem_usage_pct, 10, 100, QStringLiteral(" %"),
-             alert_mem_usage_cb_, alert_mem_usage_spin_);
+    add_rule(6,
+             QString::fromStdString(lang_.GetClean("TXT_MEMORY_USAGE_TIP_CHECK", "Memory usage")),
+             working_config_.alert_mem_usage_enabled, working_config_.alert_mem_usage_pct, 10, 100,
+             QStringLiteral(" %"), alert_mem_usage_cb_, alert_mem_usage_spin_);
 
     agrid->addWidget(new QLabel(QStringLiteral("Alert cooldown:"), alerts_box), 7, 0);
     alert_cooldown_spin_ = new QSpinBox(alerts_box);
@@ -337,7 +797,6 @@ QWidget* OptionsDialog::BuildAlertsHotkeysTab() {
     agrid->addWidget(alert_cooldown_spin_, 7, 1);
     vbox->addWidget(alerts_box);
 
-    // Hotkeys
     auto* hk_box = new QGroupBox(QStringLiteral("Global Hotkeys"), container);
     auto* hform = new QFormLayout(hk_box);
     auto make_hk = [&](const std::string& seq) {
@@ -352,9 +811,9 @@ QWidget* OptionsDialog::BuildAlertsHotkeysTab() {
     hk_open_options_ = make_hk(working_config_.hotkey_open_options);
     hk_open_history_ = make_hk(working_config_.hotkey_open_history);
 
-    hform->addRow(QStringLiteral("Toggle Floating Window:"), hk_toggle_floating_);
-    hform->addRow(QStringLiteral("Toggle Taskbar Bar:"), hk_toggle_taskbar_);
-    hform->addRow(QStringLiteral("Toggle Mouse-Through:"), hk_toggle_mouse_through_);
+    hform->addRow(QStringLiteral("Toggle Main Window:"), hk_toggle_floating_);
+    hform->addRow(QStringLiteral("Toggle Taskbar Window:"), hk_toggle_taskbar_);
+    hform->addRow(QStringLiteral("Toggle Mouse Penetrate:"), hk_toggle_mouse_through_);
     hform->addRow(QStringLiteral("Toggle Lock Position:"), hk_toggle_lock_pos_);
     hform->addRow(QStringLiteral("Open Options:"), hk_open_options_);
     hform->addRow(QStringLiteral("Open History:"), hk_open_history_);
@@ -384,7 +843,9 @@ QWidget* OptionsDialog::BuildPluginsTab(const std::vector<PluginOptionEntry>& pl
     }
     vbox->addWidget(plugin_list_);
 
-    plugin_opts_btn_ = new QPushButton(QStringLiteral("Plugin Options..."), tab);
+    auto* btn_row = new QHBoxLayout();
+    plugin_opts_btn_ = new QPushButton(
+        QString::fromStdString(lang_.GetClean("TXT_OPTINS_BUTTON", "Options...")), tab);
     plugin_opts_btn_->setEnabled(false);
     connect(plugin_list_, &QListWidget::currentRowChanged, this, [this](int row) {
         const bool ok =
@@ -397,7 +858,23 @@ QWidget* OptionsDialog::BuildPluginsTab(const std::vector<PluginOptionEntry>& pl
             emit pluginOptionsRequested(plugins_[row].id);
         }
     });
-    vbox->addWidget(plugin_opts_btn_);
+    btn_row->addWidget(plugin_opts_btn_);
+
+    if (!user_plugins_dir_.empty()) {
+        auto* open_pdir = new QPushButton(
+            QString::fromStdString(
+                lang_.GetClean("TXT_OPEN_PLUGIN_DIR_STATIC", "Open plugin directory")),
+            tab);
+        connect(open_pdir, &QPushButton::clicked, this, [this]() {
+            std::error_code ec;
+            std::filesystem::create_directories(user_plugins_dir_, ec);
+            QDesktopServices::openUrl(
+                QUrl::fromLocalFile(QString::fromStdString(user_plugins_dir_.string())));
+        });
+        btn_row->addWidget(open_pdir);
+    }
+    btn_row->addStretch();
+    vbox->addLayout(btn_row);
     return tab;
 }
 
@@ -409,8 +886,8 @@ void OptionsDialog::UpdateColorButton(QPushButton* btn, const RgbColor& color) {
 }
 
 void OptionsDialog::PickColor(RgbColor& target, QPushButton* btn) {
-    const QColor chosen =
-        QColorDialog::getColor(QColor(target.r, target.g, target.b), this, QStringLiteral("Pick Color"));
+    const QColor chosen = QColorDialog::getColor(QColor(target.r, target.g, target.b), this,
+                                                 QStringLiteral("Pick Color"));
     if (chosen.isValid()) {
         target.r = static_cast<uint8_t>(chosen.red());
         target.g = static_cast<uint8_t>(chosen.green());
@@ -423,6 +900,8 @@ AppConfig OptionsDialog::ResultConfig() const {
     AppConfig cfg = working_config_;
 
     cfg.check_updates_on_startup = check_updates_cb_->isChecked();
+    cfg.monitoring_interval_ms = interval_spin_->value();
+    cfg.show_notify_icon = show_notify_icon_cb_->isChecked();
     if (lang_combo_->currentIndex() >= 0) {
         cfg.language_file = lang_combo_->currentData().toString().toStdString();
     }
@@ -431,14 +910,23 @@ AppConfig OptionsDialog::ResultConfig() const {
     }
     cfg.unit_mode = static_cast<SpeedUnitMode>(unit_mode_combo_->currentData().toInt());
     cfg.short_unit = short_unit_cb_->isChecked();
+    cfg.hide_unit = hide_unit_cb_->isChecked();
+    cfg.hide_percent = hide_percent_cb_->isChecked();
+    cfg.separate_value_unit_with_space = separate_space_cb_->isChecked();
     cfg.swap_up_down = swap_up_down_cb_->isChecked();
+    cfg.memory_display_mode =
+        static_cast<MemoryDisplayMode>(mem_display_combo_->currentData().toInt());
 
     cfg.opacity = static_cast<double>(opacity_slider_->value()) / 100.0;
     cfg.always_on_top = always_on_top_cb_->isChecked();
     cfg.lock_position = lock_position_cb_->isChecked();
     cfg.mouse_through = mouse_through_cb_->isChecked();
     cfg.snap_to_edges = snap_to_edges_cb_->isChecked();
+    cfg.allow_out_of_border = allow_out_of_border_cb_->isChecked();
     cfg.hide_when_fullscreen = hide_fullscreen_cb_->isChecked();
+    cfg.show_tool_tip = show_tooltip_cb_->isChecked();
+    cfg.double_click_action =
+        static_cast<DoubleClickAction>(double_click_combo_->currentData().toInt());
     cfg.use_custom_font = custom_font_cb_->isChecked();
     cfg.font_family = font_combo_->currentFont().family().toStdString();
     cfg.font_size = font_size_spin_->value();
@@ -446,11 +934,25 @@ AppConfig OptionsDialog::ResultConfig() const {
 
     cfg.show_taskbar_window = show_taskbar_cb_->isChecked();
     cfg.taskbar_position = static_cast<TaskbarPosition>(taskbar_pos_combo_->currentData().toInt());
+    cfg.taskbar_display_index = taskbar_display_combo_->currentData().toInt();
     cfg.taskbar_theme = static_cast<TaskbarTheme>(taskbar_theme_combo_->currentData().toInt());
+    cfg.taskbar_transparent = taskbar_transparent_cb_->isChecked();
+    cfg.taskbar_horizontal_arrange = taskbar_horiz_cb_->isChecked();
+    cfg.taskbar_value_right_align = taskbar_right_align_cb_->isChecked();
+    cfg.taskbar_item_spacing = taskbar_spacing_spin_->value();
+    cfg.taskbar_show_resource_graph = taskbar_res_graph_cb_->isChecked();
+    cfg.taskbar_show_net_speed_graph = taskbar_net_graph_cb_->isChecked();
+    cfg.taskbar_graph_mode =
+        static_cast<GraphDisplayMode>(taskbar_graph_mode_combo_->currentData().toInt());
+    cfg.taskbar_net_speed_graph_max_kib = static_cast<uint64_t>(taskbar_net_max_spin_->value());
+    cfg.taskbar_double_click_action =
+        static_cast<DoubleClickAction>(taskbar_dbl_click_combo_->currentData().toInt());
+
     cfg.visible_items.clear();
-    for (const auto& [key, cb] : taskbar_item_cbs_) {
-        if (cb->isChecked()) {
-            cfg.visible_items.push_back(key);
+    for (int i = 0; i < taskbar_items_list_->count(); ++i) {
+        const auto* item = taskbar_items_list_->item(i);
+        if (item->checkState() == Qt::Checked) {
+            cfg.visible_items.push_back(item->data(Qt::UserRole).toString().toStdString());
         }
     }
 

@@ -24,6 +24,9 @@ public:
     // Returns localized string for key, or fallback (or key itself if fallback is empty).
     std::string Get(const std::string& key, const std::string& fallback = {}) const;
 
+    // Same as Get(), but strips Windows '&' mnemonic markers (preserving '&&' as '&').
+    std::string GetClean(const std::string& key, const std::string& fallback = {}) const;
+
     bool HasKey(const std::string& key) const;
     std::size_t StringCount() const { return strings_.size(); }
 

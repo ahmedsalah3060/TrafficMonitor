@@ -48,12 +48,21 @@ public:
 
     static QString FormatSpeed(double bytes_per_sec,
                                SpeedUnitMode mode = SpeedUnitMode::AutoBytes,
-                               bool short_unit = false);
+                               bool short_unit = false,
+                               bool hide_unit = false,
+                               bool separate_space = true);
     static QString FormatTrafficKib(uint64_t kib);
+    static QString FormatMemory(const MemorySnapshot& mem,
+                                MemoryDisplayMode mode,
+                                bool hide_percent);
+    static QString BuildMonitorTooltip(const MonitorSnapshot& snapshot,
+                                       const AppConfig& config,
+                                       const LanguagePack& lang);
 
 signals:
     void contextMenuRequested(const QPoint& global_pos);
     void showMoreInfoToggled(bool show_more);
+    void doubleClicked();
     void positionChanged(const QPoint& pos);
 
 protected:

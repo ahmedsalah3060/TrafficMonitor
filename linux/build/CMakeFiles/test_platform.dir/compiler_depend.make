@@ -703,6 +703,7 @@ test_platform: /lib/x86_64-linux-gnu/libproxy.so.1 \
   /usr/lib/x86_64-linux-gnu/crti.o \
   /usr/lib/x86_64-linux-gnu/crtn.o \
   /usr/lib/x86_64-linux-gnu/libc.so \
+  /usr/lib/x86_64-linux-gnu/libdl.a \
   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
   /usr/lib/x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o \
@@ -1992,6 +1993,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h:
 
 /usr/include/c++/16/cwchar:
+
+/usr/lib/x86_64-linux-gnu/libdl.a:
 
 /usr/include/c++/16/pstl/execution_defs.h:
 

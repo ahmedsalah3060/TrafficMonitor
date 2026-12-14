@@ -11,8 +11,15 @@
 #include <QScreen>
 
 #include <algorithm>
+#include <cmath>
 
 namespace tm_linux {
+
+namespace {
+
+constexpr std::size_t kMaxHistorySamples = 28;
+
+}  // namespace
 
 TaskbarWindow::TaskbarWindow(QWidget* parent)
     : QWidget(parent,
@@ -20,7 +27,7 @@ TaskbarWindow::TaskbarWindow(QWidget* parent)
                   Qt::WindowDoesNotAcceptFocus) {
     setAttribute(Qt::WA_TranslucentBackground, true);
     setAttribute(Qt::WA_ShowWithoutActivating, true);
-    setFixedHeight(28);
+    setFixedHeight(36);
     Reposition();
 }
 
@@ -31,56 +38,195 @@ void TaskbarWindow::ApplyConfig(const AppConfig& config) {
     update();
 }
 
+void TaskbarWindow::SetLanguage(const LanguagePack& lang) {
+    lang_ = lang;
+    update();
+}
+
 void TaskbarWindow::UpdateSnapshot(const MonitorSnapshot& snapshot) {
     snapshot_ = snapshot;
+    const auto cells = BuildCells();
+    RecordGraphHistory(cells);
+    if (config_.show_tool_tip) {
+        setToolTip(FloatingWindow::BuildMonitorTooltip(snapshot_, config_, lang_));
+    } else if (!toolTip().isEmpty()) {
+        setToolTip(QString());
+    }
     Reposition();
     update();
 }
 
-QString TaskbarWindow::BuildBarText() const {
-    QStringList parts;
-    for (const auto& item : config_.visible_items) {
-        if (item == "up") {
-            parts << ("↑ " + FloatingWindow::FormatSpeed(snapshot_.net.tx_bytes_per_sec,
-                                                         config_.unit_mode, config_.short_unit));
-        } else if (item == "down") {
-            parts << ("↓ " + FloatingWindow::FormatSpeed(snapshot_.net.rx_bytes_per_sec,
-                                                         config_.unit_mode, config_.short_unit));
-        } else if (item == "cpu") {
-            parts << ("CPU " + QString::number(snapshot_.sys.cpu_usage_percent, 'f', 0) + "%");
-        } else if (item == "memory") {
-            parts << ("MEM " + QString::number(snapshot_.sys.memory.usage_percent, 'f', 0) + "%");
-        } else if (item == "gpu_usage") {
-            const QString v =
-                snapshot_.hw.gpu_usage_percent.has_value()
-                    ? (QString::number(*snapshot_.hw.gpu_usage_percent, 'f', 0) + "%")
-                    : QStringLiteral("--");
-            parts << ("GPU " + v);
-        } else if (item == "cpu_temperature") {
-            const QString v =
-                snapshot_.hw.cpu_temp_c.has_value()
-                    ? (QString::number(*snapshot_.hw.cpu_temp_c, 'f', 0) + "°C")
-                    : QStringLiteral("--");
-            parts << ("CPU " + v);
-        } else if (item == "gpu_temperature") {
-            const QString v =
-                snapshot_.hw.gpu_temp_c.has_value()
-                    ? (QString::number(*snapshot_.hw.gpu_temp_c, 'f', 0) + "°C")
-                    : QStringLiteral("--");
-            parts << ("GPU " + v);
-        } else if (item == "today_traffic") {
-            parts << ("Today " + FloatingWindow::FormatTrafficKib(snapshot_.today_total_kib));
+void TaskbarWindow::RecordGraphHistory(const std::vector<TaskbarCell>& cells) {
+    for (const auto& cell : cells) {
+        if (cell.graph_ratio < 0.0) {
+            continue;
         }
+        auto& q = graph_history_[cell.key];
+        q.push_back(std::clamp(cell.graph_ratio, 0.0, 1.0));
+        while (q.size() > kMaxHistorySamples) {
+            q.pop_front();
+        }
+    }
+}
+
+std::vector<TaskbarCell> TaskbarWindow::BuildCells() const {
+    std::vector<TaskbarCell> cells;
+    const QString pct = config_.hide_percent ? QString() : QStringLiteral("%");
+    const double max_net_bps =
+        std::max(1024.0, static_cast<double>(config_.taskbar_net_speed_graph_max_kib) * 1024.0);
+
+    auto custom_lbl = [&](DisplayItem item, const QString& fallback) -> QString {
+        auto it = config_.display_text.find(item);
+        if (it != config_.display_text.end() && !it->second.empty()) {
+            return QString::fromStdString(it->second);
+        }
+        return fallback;
+    };
+
+    for (const auto& raw_item : config_.visible_items) {
+        std::string item = raw_item;
+        if (config_.swap_up_down) {
+            if (item == "up") {
+                item = "down";
+            } else if (item == "down") {
+                item = "up";
+            }
+        }
+
+        TaskbarCell c;
+        c.key = item;
+        if (item == "up") {
+            c.display_item = DisplayItem::Up;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Up, QStringLiteral("↑"));
+            c.value = FloatingWindow::FormatSpeed(
+                snapshot_.net.tx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+                config_.hide_unit, config_.separate_value_unit_with_space);
+            c.is_net_speed = true;
+            c.graph_ratio = std::clamp(snapshot_.net.tx_bytes_per_sec / max_net_bps, 0.0, 1.0);
+        } else if (item == "down") {
+            c.display_item = DisplayItem::Down;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Down, QStringLiteral("↓"));
+            c.value = FloatingWindow::FormatSpeed(
+                snapshot_.net.rx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+                config_.hide_unit, config_.separate_value_unit_with_space);
+            c.is_net_speed = true;
+            c.graph_ratio = std::clamp(snapshot_.net.rx_bytes_per_sec / max_net_bps, 0.0, 1.0);
+        } else if (item == "total_speed") {
+            c.display_item = DisplayItem::TotalSpeed;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::TotalSpeed, QStringLiteral("↑↓"));
+            const double tot = snapshot_.net.tx_bytes_per_sec + snapshot_.net.rx_bytes_per_sec;
+            c.value = FloatingWindow::FormatSpeed(
+                tot, config_.unit_mode, config_.short_unit, config_.hide_unit,
+                config_.separate_value_unit_with_space);
+            c.is_net_speed = true;
+            c.graph_ratio = std::clamp(tot / max_net_bps, 0.0, 1.0);
+        } else if (item == "cpu") {
+            c.display_item = DisplayItem::Cpu;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Cpu, QStringLiteral("CPU"));
+            c.value = QString::number(snapshot_.sys.cpu_usage_percent, 'f', 0) + pct;
+            c.graph_ratio = std::clamp(snapshot_.sys.cpu_usage_percent / 100.0, 0.0, 1.0);
+        } else if (item == "memory") {
+            c.display_item = DisplayItem::Memory;
+            c.has_display_item = true;
+            c.label = custom_lbl(
+                DisplayItem::Memory,
+                QString::fromStdString(lang_.GetClean("IDS_MEMORY_DISP", "MEM")));
+            c.value = FloatingWindow::FormatMemory(snapshot_.sys.memory,
+                                                   config_.memory_display_mode,
+                                                   config_.hide_percent);
+            c.graph_ratio = std::clamp(snapshot_.sys.memory.usage_percent / 100.0, 0.0, 1.0);
+        } else if (item == "gpu_usage") {
+            c.display_item = DisplayItem::GpuUsage;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::GpuUsage, QStringLiteral("GPU"));
+            if (snapshot_.hw.gpu_usage_percent.has_value()) {
+                c.value = QString::number(*snapshot_.hw.gpu_usage_percent, 'f', 0) + pct;
+                c.graph_ratio = std::clamp(*snapshot_.hw.gpu_usage_percent / 100.0, 0.0, 1.0);
+            } else {
+                c.value = QStringLiteral("--");
+            }
+        } else if (item == "hdd_usage") {
+            c.display_item = DisplayItem::HddUsage;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::HddUsage, QStringLiteral("HDD"));
+            c.value = QString::number(snapshot_.sys.disk_usage_percent, 'f', 0) + pct;
+            c.graph_ratio = std::clamp(snapshot_.sys.disk_usage_percent / 100.0, 0.0, 1.0);
+        } else if (item == "cpu_temperature") {
+            c.display_item = DisplayItem::CpuTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::CpuTemp, QStringLiteral("CPU"));
+            if (snapshot_.hw.cpu_temp_c.has_value()) {
+                c.value = QString::number(*snapshot_.hw.cpu_temp_c, 'f', 0) + "°C";
+                c.graph_ratio = std::clamp(*snapshot_.hw.cpu_temp_c / 100.0, 0.0, 1.0);
+            } else {
+                c.value = QStringLiteral("--");
+            }
+        } else if (item == "gpu_temperature") {
+            c.display_item = DisplayItem::GpuTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::GpuTemp, QStringLiteral("GPU"));
+            if (snapshot_.hw.gpu_temp_c.has_value()) {
+                c.value = QString::number(*snapshot_.hw.gpu_temp_c, 'f', 0) + "°C";
+                c.graph_ratio = std::clamp(*snapshot_.hw.gpu_temp_c / 100.0, 0.0, 1.0);
+            } else {
+                c.value = QStringLiteral("--");
+            }
+        } else if (item == "hdd_temperature") {
+            c.display_item = DisplayItem::HddTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::HddTemp, QStringLiteral("HDD"));
+            if (snapshot_.hw.hdd_temp_c.has_value()) {
+                c.value = QString::number(*snapshot_.hw.hdd_temp_c, 'f', 0) + "°C";
+                c.graph_ratio = std::clamp(*snapshot_.hw.hdd_temp_c / 80.0, 0.0, 1.0);
+            } else {
+                c.value = QStringLiteral("--");
+            }
+        } else if (item == "main_board_temperature") {
+            c.display_item = DisplayItem::MainBoardTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::MainBoardTemp, QStringLiteral("MBD"));
+            if (snapshot_.hw.mainboard_temp_c.has_value()) {
+                c.value = QString::number(*snapshot_.hw.mainboard_temp_c, 'f', 0) + "°C";
+                c.graph_ratio = std::clamp(*snapshot_.hw.mainboard_temp_c / 90.0, 0.0, 1.0);
+            } else {
+                c.value = QStringLiteral("--");
+            }
+        } else if (item == "cpu_freq") {
+            c.display_item = DisplayItem::CpuFreq;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::CpuFreq, QStringLiteral("Freq"));
+            c.value = QString::number(snapshot_.sys.cpu_freq_mhz / 1000.0, 'f', 2) + " GHz";
+        } else if (item == "today_traffic") {
+            c.display_item = DisplayItem::TodayTraffic;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::TodayTraffic, QStringLiteral("Today"));
+            c.value = FloatingWindow::FormatTrafficKib(snapshot_.today_total_kib);
+        } else {
+            continue;
+        }
+        cells.push_back(std::move(c));
     }
 
     for (const auto& p : snapshot_.plugin_items) {
-        parts << (QString::fromStdString(p.label) + " " + QString::fromStdString(p.value));
+        TaskbarCell c;
+        c.key = "plugin:" + p.plugin_id + ":" + p.item_id;
+        c.label = QString::fromStdString(p.label);
+        c.value = QString::fromStdString(p.value);
+        cells.push_back(std::move(c));
     }
 
-    if (parts.isEmpty()) {
-        return QStringLiteral("↑ 0 B/s  ↓ 0 B/s");
+    if (cells.empty()) {
+        TaskbarCell up;
+        up.key = "up";
+        up.label = QStringLiteral("↑");
+        up.value = QStringLiteral("0 B/s");
+        cells.push_back(up);
     }
-    return parts.join(QStringLiteral("  |  "));
+    return cells;
 }
 
 void TaskbarWindow::Reposition() {
@@ -88,14 +234,61 @@ void TaskbarWindow::Reposition() {
     if (config_.use_custom_font && !config_.font_family.empty()) {
         f.setFamily(QString::fromStdString(config_.font_family));
     }
-    f.setPointSize(std::clamp(config_.font_size, 8, 13));
+    const int pt = std::clamp(config_.font_size, 8, 13);
+    f.setPointSize(pt);
     const QFontMetrics fm(f);
-    const int desired_w = std::max(140, fm.horizontalAdvance(BuildBarText()) + 24);
-    if (width() != desired_w) {
-        setFixedWidth(desired_w);
+
+    const auto cells = BuildCells();
+    const int spacing = std::clamp(config_.taskbar_item_spacing, 2, 24);
+    const int pad_x = 8;
+
+    int desired_w = 120;
+    int desired_h = 28;
+
+    if (config_.taskbar_horizontal_arrange) {
+        desired_h = std::max(24, fm.height() + 10);
+        int total_w = pad_x * 2;
+        for (std::size_t i = 0; i < cells.size(); ++i) {
+            const int cw = fm.horizontalAdvance(cells[i].label + " " + cells[i].value) + 8;
+            total_w += cw;
+            if (i + 1 < cells.size()) {
+                total_w += spacing;
+            }
+        }
+        desired_w = std::max(100, total_w);
+    } else {
+        // Classic Windows TrafficMonitor 2-row stacked taskbar layout
+        const int row_h = std::max(15, fm.height() + 2);
+        desired_h = row_h * 2 + 4;
+        const std::size_t num_cols = (cells.size() + 1) / 2;
+        int total_w = pad_x * 2;
+        for (std::size_t col = 0; col < num_cols; ++col) {
+            const std::size_t idx0 = col * 2;
+            const std::size_t idx1 = idx0 + 1;
+            int col_w = fm.horizontalAdvance(cells[idx0].label + " " + cells[idx0].value) + 8;
+            if (idx1 < cells.size()) {
+                col_w = std::max(
+                    col_w, fm.horizontalAdvance(cells[idx1].label + " " + cells[idx1].value) + 8);
+            }
+            col_w = std::max(col_w, 56);
+            total_w += col_w;
+            if (col + 1 < num_cols) {
+                total_w += spacing;
+            }
+        }
+        desired_w = std::max(100, total_w);
     }
 
+    if (width() != desired_w || height() != desired_h) {
+        setFixedSize(desired_w, desired_h);
+    }
+
+    const auto screens = QGuiApplication::screens();
     QScreen* screen = QGuiApplication::primaryScreen();
+    if (config_.taskbar_display_index >= 0 &&
+        config_.taskbar_display_index < static_cast<int>(screens.size())) {
+        screen = screens[config_.taskbar_display_index];
+    }
     if (!screen) {
         return;
     }
@@ -132,11 +325,13 @@ void TaskbarWindow::paintEvent(QPaintEvent* /*event*/) {
         }
     }
 
-    QPainterPath path;
-    path.addRoundedRect(rect().adjusted(1, 1, -1, -1), 6, 6);
-    p.fillPath(path, bg_color);
-    p.setPen(QColor(110, 120, 140, 150));
-    p.drawPath(path);
+    if (!config_.taskbar_transparent) {
+        QPainterPath path;
+        path.addRoundedRect(rect().adjusted(1, 1, -1, -1), 5, 5);
+        p.fillPath(path, bg_color);
+        p.setPen(QColor(110, 120, 140, 140));
+        p.drawPath(path);
+    }
 
     QFont f = p.font();
     if (config_.use_custom_font && !config_.font_family.empty()) {
@@ -144,9 +339,95 @@ void TaskbarWindow::paintEvent(QPaintEvent* /*event*/) {
     }
     f.setPointSize(std::clamp(config_.font_size, 8, 13));
     p.setFont(f);
-    p.setPen(fg_color);
-    p.drawText(rect().adjusted(10, 0, -10, 0), Qt::AlignVCenter | Qt::AlignHCenter,
-               BuildBarText());
+    const QFontMetrics fm(f);
+
+    const auto cells = BuildCells();
+    const int spacing = std::clamp(config_.taskbar_item_spacing, 2, 24);
+    const int pad_x = 8;
+
+    auto draw_cell = [&](const TaskbarCell& cell, const QRect& cell_rect) {
+        const bool show_graph =
+            (cell.graph_ratio >= 0.0) &&
+            ((cell.is_net_speed && config_.taskbar_show_net_speed_graph) ||
+             (!cell.is_net_speed && config_.taskbar_show_resource_graph));
+
+        if (show_graph) {
+            const QColor gcol(config_.taskbar_graph_color.r, config_.taskbar_graph_color.g,
+                              config_.taskbar_graph_color.b, 75);
+            if (config_.taskbar_graph_mode == GraphDisplayMode::Bar) {
+                const int fill_w =
+                    std::max(1, static_cast<int>(std::round(cell_rect.width() * cell.graph_ratio)));
+                p.fillRect(QRect(cell_rect.left(), cell_rect.top() + 1, fill_w,
+                                 std::max(2, cell_rect.height() - 2)),
+                           gcol);
+            } else {
+                // Plot / sparkline mode
+                auto hit = graph_history_.find(cell.key);
+                if (hit != graph_history_.end() && hit->second.size() >= 2) {
+                    const auto& q = hit->second;
+                    QPainterPath spark;
+                    const double dx =
+                        static_cast<double>(cell_rect.width()) / static_cast<double>(q.size() - 1);
+                    spark.moveTo(cell_rect.left(), cell_rect.bottom());
+                    for (std::size_t i = 0; i < q.size(); ++i) {
+                        const double sx = cell_rect.left() + dx * static_cast<double>(i);
+                        const double sy =
+                            cell_rect.bottom() - q[i] * static_cast<double>(cell_rect.height() - 2);
+                        spark.lineTo(sx, sy);
+                    }
+                    spark.lineTo(cell_rect.right(), cell_rect.bottom());
+                    spark.closeSubpath();
+                    p.fillPath(spark, gcol);
+                }
+            }
+        }
+
+        QColor pen = fg_color;
+        if (config_.use_custom_colors && cell.has_display_item) {
+            auto cit = config_.text_colors.find(cell.display_item);
+            if (cit != config_.text_colors.end()) {
+                pen = QColor(cit->second.r, cit->second.g, cit->second.b);
+            }
+        }
+        p.setPen(pen);
+
+        const QRect inner = cell_rect.adjusted(2, 0, -2, 0);
+        if (config_.taskbar_value_right_align && !cell.label.isEmpty()) {
+            p.drawText(inner, Qt::AlignLeft | Qt::AlignVCenter, cell.label);
+            p.drawText(inner, Qt::AlignRight | Qt::AlignVCenter, cell.value);
+        } else {
+            p.drawText(inner, Qt::AlignLeft | Qt::AlignVCenter, cell.label + " " + cell.value);
+        }
+    };
+
+    if (config_.taskbar_horizontal_arrange) {
+        int x = pad_x;
+        for (const auto& cell : cells) {
+            const int cw = fm.horizontalAdvance(cell.label + " " + cell.value) + 8;
+            draw_cell(cell, QRect(x, 2, cw, height() - 4));
+            x += cw + spacing;
+        }
+    } else {
+        const int row_h = (height() - 4) / 2;
+        const std::size_t num_cols = (cells.size() + 1) / 2;
+        int x = pad_x;
+        for (std::size_t col = 0; col < num_cols; ++col) {
+            const std::size_t idx0 = col * 2;
+            const std::size_t idx1 = idx0 + 1;
+            int col_w = fm.horizontalAdvance(cells[idx0].label + " " + cells[idx0].value) + 8;
+            if (idx1 < cells.size()) {
+                col_w = std::max(
+                    col_w, fm.horizontalAdvance(cells[idx1].label + " " + cells[idx1].value) + 8);
+            }
+            col_w = std::max(col_w, 56);
+
+            draw_cell(cells[idx0], QRect(x, 2, col_w, row_h));
+            if (idx1 < cells.size()) {
+                draw_cell(cells[idx1], QRect(x, 2 + row_h, col_w, row_h));
+            }
+            x += col_w + spacing;
+        }
+    }
 }
 
 void TaskbarWindow::mousePressEvent(QMouseEvent* event) {
@@ -179,6 +460,15 @@ void TaskbarWindow::mouseReleaseEvent(QMouseEvent* event) {
         return;
     }
     QWidget::mouseReleaseEvent(event);
+}
+
+void TaskbarWindow::mouseDoubleClickEvent(QMouseEvent* event) {
+    if (event->button() == Qt::LeftButton) {
+        emit doubleClicked();
+        event->accept();
+        return;
+    }
+    QWidget::mouseDoubleClickEvent(event);
 }
 
 void TaskbarWindow::contextMenuEvent(QContextMenuEvent* event) {

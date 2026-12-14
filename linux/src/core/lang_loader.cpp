@@ -118,7 +118,7 @@ bool LanguagePack::ParseContent(const std::string& content) {
             } else if (key == "DEFAULT_FONT") {
                 meta_.default_font = val;
             }
-        } else if (section == "text") {
+        } else if (section == "text" || section == "menu") {
             strings_[key] = val;
         }
     }
@@ -132,6 +132,23 @@ std::string LanguagePack::Get(const std::string& key, const std::string& fallbac
         return it->second;
     }
     return fallback.empty() ? key : fallback;
+}
+
+std::string LanguagePack::GetClean(const std::string& key, const std::string& fallback) const {
+    const std::string raw = Get(key, fallback);
+    std::string out;
+    out.reserve(raw.size());
+    for (std::size_t i = 0; i < raw.size(); ++i) {
+        if (raw[i] == '&') {
+            if (i + 1 < raw.size() && raw[i + 1] == '&') {
+                out.push_back('&');
+                ++i;
+            }
+            continue;
+        }
+        out.push_back(raw[i]);
+    }
+    return out;
 }
 
 bool LanguagePack::HasKey(const std::string& key) const {

@@ -2,7 +2,7 @@ Package: trafficmonitor
 Version: 1.86.0
 Architecture: amd64
 Maintainer: TrafficMonitor Contributors <noreply@github.com>
-Installed-Size: 2565
+Installed-Size: 2801
 Depends: libc6 (>= 2.38), libgcc-s1 (>= 3.0), libqt6core6t64 (>= 6.11.2), libqt6dbus6 (>= 6.1.2), libqt6gui6 (>= 6.11.2), libqt6network6 (>= 6.7.2), libqt6widgets6 (>= 6.6.0), libstdc++6 (>= 13.1), libtinyxml2-11 (>= 11.0.0), libx11-6
 Section: utils
 Priority: optional

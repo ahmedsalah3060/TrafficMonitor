@@ -198,10 +198,109 @@ tm_plugin_bad_abi_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/li
   /usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake \
   /usr/share/cmake-4.3/Templates/CTestScript.cmake.in
 
+CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/tests/bad_abi_plugin.cpp \
+  /usr/include/c++/16/cstdint \
+  /usr/include/c++/16/pstl/pstl_config.h \
+  /usr/include/features-time64.h \
+  /usr/include/features.h \
+  /usr/include/stdc-predef.h \
+  /usr/include/stdint.h \
+  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/x86_64-linux-gnu/bits/long-double.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
+  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/time64.h \
+  /usr/include/x86_64-linux-gnu/bits/timesize.h \
+  /usr/include/x86_64-linux-gnu/bits/types.h \
+  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
+  /usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h \
+  /usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h \
+  /usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
+  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
+  /usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h
+
+CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o: tm_plugin_bad_abi_autogen/mocs_compilation.cpp \
+  /usr/include/stdc-predef.h
+
+bad_plugins/libtm_plugin_bad_abi.so: /lib64/ld-linux-x86-64.so.2 \
+  /usr/lib/x86_64-linux-gnu/crti.o \
+  /usr/lib/x86_64-linux-gnu/crtn.o \
+  /usr/lib/x86_64-linux-gnu/libc.so \
+  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 \
+  /usr/lib/x86_64-linux-gnu/libm.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libatomic_asneeded.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-linux-gnu/16/libstdc++.so \
+  /usr/lib/x86_64-linux-gnu/libc.so.6 \
+  /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
+  /usr/lib/x86_64-linux-gnu/libm.so.6 \
+  /usr/lib/x86_64-linux-gnu/libmvec.so.1 \
+  CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o \
+  CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o
+
+
+/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+
+/usr/lib/x86_64-linux-gnu/libm.so.6:
+
+/usr/lib/x86_64-linux-gnu/libc_nonshared.a:
+
+/usr/lib/x86_64-linux-gnu/libc.so.6:
+
+CMakeFiles/tm_plugin_bad_abi.dir/tests/bad_abi_plugin.cpp.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libgcc_s.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libatomic_asneeded.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libatomic.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/crtendS.o:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/crtbeginS.o:
+
+/usr/lib/x86_64-linux-gnu/libm.so:
+
+/usr/lib/x86_64-linux-gnu/libgcc_s.so.1:
+
+/usr/lib/x86_64-linux-gnu/crtn.o:
+
+/usr/lib/x86_64-linux-gnu/crti.o:
+
+tm_plugin_bad_abi_autogen/mocs_compilation.cpp:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
+
+/usr/include/x86_64-linux-gnu/bits/time64.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
+
+/usr/include/x86_64-linux-gnu/bits/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
+
+/usr/include/features.h:
+
+/usr/include/features-time64.h:
 
 /usr/share/cmake-4.3/Templates/CTestScript.cmake.in:
 
+/usr/include/c++/16/cstdint:
+
 /usr/share/cmake-4.3/Modules/SelectLibraryConfigurations.cmake:
+
+/lib64/ld-linux-x86-64.so.2:
 
 /usr/share/cmake-4.3/Modules/Platform/Linux.cmake:
 
@@ -225,9 +324,13 @@ tm_plugin_bad_abi_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/li
 
 /usr/share/cmake-4.3/Modules/FindOpenGL.cmake:
 
+/usr/include/x86_64-linux-gnu/bits/timesize.h:
+
 /usr/share/cmake-4.3/Modules/Compiler/GNU-CXX.cmake:
 
 /usr/share/cmake-4.3/Modules/Compiler/CMakeCommonCompilerMacros.cmake:
+
+/usr/include/stdc-predef.h:
 
 /usr/share/cmake-4.3/Modules/CheckFunctionExists.cmake:
 
@@ -240,6 +343,8 @@ tm_plugin_bad_abi_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/li
 /usr/share/cmake-4.3/Modules/CMakeSystemSpecificInformation.cmake:
 
 /usr/share/cmake-4.3/Modules/CMakeLanguageInformation.cmake:
+
+/usr/include/stdint.h:
 
 /usr/share/cmake-4.3/Modules/CMakeFindDependencyMacro.cmake:
 
@@ -254,6 +359,8 @@ tm_plugin_bad_abi_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/li
 /usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-shared-targets.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-shared-targets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/tinyxml2/tinyxml2-config.cmake:
 
@@ -282,6 +389,8 @@ tm_plugin_bad_abi_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/li
 CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicWindowsHelpers.cmake:
+
+/usr/lib/gcc/x86_64-linux-gnu/16/libstdc++.so:
 
 /usr/share/cmake-4.3/Modules/Linker/GNU.cmake:
 
@@ -312,6 +421,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicPluginHelpers_v2.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/typesizes.h:
 
 /usr/share/cmake-4.3/Modules/Platform/Linker/GNU.cmake:
 
@@ -345,6 +456,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsTargetsPrecheck.cmake:
 
+/usr/lib/gcc/x86_64-linux-gnu/16/libgcc.a:
+
 /usr/share/cmake-4.3/Modules/Platform/UnixPaths.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersion.cmake:
@@ -373,11 +486,15 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsDependencies.cmake:
 
+/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h:
+
 /usr/bin/cmake:
 
 /usr/share/cmake-4.3/Modules/CMakeGenericSystem.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsAdditionalTargetInfo.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeatureCommon.cmake:
 
@@ -388,6 +505,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsTargetsPrecheck.cmake:
+
+/usr/include/x86_64-linux-gnu/sys/cdefs.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargetsPrecheck.cmake:
 
@@ -402,6 +521,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomCpeHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicCMakeHelpers.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsTargets-none.cmake:
 
@@ -433,6 +554,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomSystemDepHelpers.cmake:
 
+/usr/include/x86_64-linux-gnu/bits/long-double.h:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicPluginHelpers.cmake:
@@ -451,6 +574,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreTargets-none.cmake:
 
+/usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicDependencyHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomGenerationCycloneDXHelpers.cmake:
@@ -464,6 +589,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicExternalProjectHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreMacros.cmake:
+
+/usr/include/c++/16/pstl/pstl_config.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreTargetsPrecheck.cmake:
 
@@ -483,6 +610,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake:
 
+/usr/lib/x86_64-linux-gnu/libc.so:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicSbomFileHelpers.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsTargets.cmake:
@@ -492,6 +621,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreTargets.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsVersionlessTargets.cmake:
+
+CMakeFiles/tm_plugin_bad_abi.dir/tm_plugin_bad_abi_autogen/mocs_compilation.cpp.o:
 
 /usr/share/cmake-4.3/Modules/Internal/CMakeCommonLinkerInformation.cmake:
 
@@ -508,6 +639,8 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/FindWrapOpenGL.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargets-none.cmake:
+
+/usr/include/x86_64-linux-gnu/bits/wchar.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicToolHelpers.cmake:
 
@@ -564,6 +697,10 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h:
+
+/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h:
 
 /usr/share/cmake-4.3/Modules/Internal/CheckSourceCompiles.cmake:
 

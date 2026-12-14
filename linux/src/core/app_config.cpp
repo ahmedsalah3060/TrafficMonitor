@@ -212,10 +212,90 @@ TaskbarTheme ParseTaskbarTheme(const std::string& s) {
     return TaskbarTheme::Auto;
 }
 
+const char* DoubleClickActionToString(DoubleClickAction action) {
+    switch (action) {
+        case DoubleClickAction::OpenConnectionDetails:
+            return "connection_details";
+        case DoubleClickAction::OpenHistory:
+            return "history";
+        case DoubleClickAction::ShowMoreInfo:
+            return "show_more_info";
+        case DoubleClickAction::OpenOptions:
+            return "options";
+        case DoubleClickAction::OpenTaskManager:
+            return "task_manager";
+        case DoubleClickAction::ChangeSkin:
+            return "change_skin";
+        case DoubleClickAction::None:
+            return "none";
+    }
+    return "show_more_info";
+}
+
+DoubleClickAction ParseDoubleClickAction(const std::string& s) {
+    const std::string low = ToLower(Trim(s));
+    if (low == "connection_details") {
+        return DoubleClickAction::OpenConnectionDetails;
+    }
+    if (low == "history") {
+        return DoubleClickAction::OpenHistory;
+    }
+    if (low == "options") {
+        return DoubleClickAction::OpenOptions;
+    }
+    if (low == "task_manager") {
+        return DoubleClickAction::OpenTaskManager;
+    }
+    if (low == "change_skin") {
+        return DoubleClickAction::ChangeSkin;
+    }
+    if (low == "none") {
+        return DoubleClickAction::None;
+    }
+    return DoubleClickAction::ShowMoreInfo;
+}
+
+const char* MemoryDisplayModeToString(MemoryDisplayMode mode) {
+    switch (mode) {
+        case MemoryDisplayMode::UsagePercent:
+            return "percent";
+        case MemoryDisplayMode::Used:
+            return "used";
+        case MemoryDisplayMode::Available:
+            return "available";
+    }
+    return "percent";
+}
+
+MemoryDisplayMode ParseMemoryDisplayMode(const std::string& s) {
+    const std::string low = ToLower(Trim(s));
+    if (low == "used") {
+        return MemoryDisplayMode::Used;
+    }
+    if (low == "available") {
+        return MemoryDisplayMode::Available;
+    }
+    return MemoryDisplayMode::UsagePercent;
+}
+
+const char* GraphDisplayModeToString(GraphDisplayMode mode) {
+    return (mode == GraphDisplayMode::Plot) ? "plot" : "bar";
+}
+
+GraphDisplayMode ParseGraphDisplayMode(const std::string& s) {
+    return (ToLower(Trim(s)) == "plot") ? GraphDisplayMode::Plot : GraphDisplayMode::Bar;
+}
+
 void AppConfig::Clamp() {
+    monitoring_interval_ms = std::clamp(monitoring_interval_ms, 200, 5000);
+    notify_icon_style = std::clamp(notify_icon_style, 0, 4);
     font_size = std::clamp(font_size, 7, 48);
     opacity = std::clamp(opacity, 0.2, 1.0);
     taskbar_x_offset = std::clamp(taskbar_x_offset, 0, 16384);
+    taskbar_item_spacing = std::clamp(taskbar_item_spacing, 0, 32);
+    taskbar_display_index = std::clamp(taskbar_display_index, 0, 16);
+    taskbar_net_speed_graph_max_kib =
+        std::clamp<uint64_t>(taskbar_net_speed_graph_max_kib, 64, 10485760);
 
     alert_daily_traffic_mib = std::clamp<uint64_t>(alert_daily_traffic_mib, 1, 1048576);
     alert_cpu_temp_c = std::clamp(alert_cpu_temp_c, 30, 120);
@@ -241,7 +321,10 @@ std::string AppConfig::Serialize() const {
 
     oss << "[general]\n";
     oss << "check_updates_on_startup=" << (copy.check_updates_on_startup ? "true" : "false")
-        << "\n\n";
+        << "\n";
+    oss << "monitoring_interval_ms=" << copy.monitoring_interval_ms << "\n";
+    oss << "show_notify_icon=" << (copy.show_notify_icon ? "true" : "false") << "\n";
+    oss << "notify_icon_style=" << copy.notify_icon_style << "\n\n";
 
     oss << "[ui]\n";
     oss << "skin=" << SanitizeValue(copy.skin_name) << "\n";
@@ -257,11 +340,19 @@ std::string AppConfig::Serialize() const {
     oss << "unit_mode=" << SpeedUnitModeToString(copy.unit_mode) << "\n";
     oss << "swap_up_down=" << (copy.swap_up_down ? "true" : "false") << "\n";
     oss << "short_unit=" << (copy.short_unit ? "true" : "false") << "\n";
+    oss << "hide_unit=" << (copy.hide_unit ? "true" : "false") << "\n";
+    oss << "hide_percent=" << (copy.hide_percent ? "true" : "false") << "\n";
+    oss << "separate_value_unit_with_space="
+        << (copy.separate_value_unit_with_space ? "true" : "false") << "\n";
+    oss << "memory_display_mode=" << MemoryDisplayModeToString(copy.memory_display_mode) << "\n";
     oss << "always_on_top=" << (copy.always_on_top ? "true" : "false") << "\n";
     oss << "lock_position=" << (copy.lock_position ? "true" : "false") << "\n";
     oss << "mouse_through=" << (copy.mouse_through ? "true" : "false") << "\n";
     oss << "snap_to_edges=" << (copy.snap_to_edges ? "true" : "false") << "\n";
+    oss << "allow_out_of_border=" << (copy.allow_out_of_border ? "true" : "false") << "\n";
     oss << "hide_when_fullscreen=" << (copy.hide_when_fullscreen ? "true" : "false") << "\n";
+    oss << "show_tool_tip=" << (copy.show_tool_tip ? "true" : "false") << "\n";
+    oss << "double_click_action=" << DoubleClickActionToString(copy.double_click_action) << "\n";
     if (copy.has_window_pos) {
         oss << "window_x=" << copy.window_x << "\n";
         oss << "window_y=" << copy.window_y << "\n";
@@ -274,6 +365,12 @@ std::string AppConfig::Serialize() const {
     }
     oss << "\n";
 
+    oss << "[display_text]\n";
+    for (const auto& [item, txt] : copy.display_text) {
+        oss << DisplayItemNodeName(item) << "=" << SanitizeValue(txt) << "\n";
+    }
+    oss << "\n";
+
     oss << "[taskbar]\n";
     oss << "show_taskbar_window=" << (copy.show_taskbar_window ? "true" : "false") << "\n";
     oss << "position=" << TaskbarPositionToString(copy.taskbar_position) << "\n";
@@ -281,6 +378,19 @@ std::string AppConfig::Serialize() const {
     oss << "bg_color=" << RgbToHex(copy.taskbar_bg_color) << "\n";
     oss << "text_color=" << RgbToHex(copy.taskbar_text_color) << "\n";
     oss << "x_offset=" << copy.taskbar_x_offset << "\n";
+    oss << "horizontal_arrange=" << (copy.taskbar_horizontal_arrange ? "true" : "false") << "\n";
+    oss << "transparent=" << (copy.taskbar_transparent ? "true" : "false") << "\n";
+    oss << "show_resource_graph=" << (copy.taskbar_show_resource_graph ? "true" : "false") << "\n";
+    oss << "show_net_speed_graph=" << (copy.taskbar_show_net_speed_graph ? "true" : "false")
+        << "\n";
+    oss << "net_speed_graph_max_kib=" << copy.taskbar_net_speed_graph_max_kib << "\n";
+    oss << "graph_mode=" << GraphDisplayModeToString(copy.taskbar_graph_mode) << "\n";
+    oss << "graph_color=" << RgbToHex(copy.taskbar_graph_color) << "\n";
+    oss << "item_spacing=" << copy.taskbar_item_spacing << "\n";
+    oss << "value_right_align=" << (copy.taskbar_value_right_align ? "true" : "false") << "\n";
+    oss << "display_index=" << copy.taskbar_display_index << "\n";
+    oss << "double_click_action=" << DoubleClickActionToString(copy.taskbar_double_click_action)
+        << "\n";
     oss << "visible_items=" << SanitizeValue(JoinComma(copy.visible_items)) << "\n\n";
 
     oss << "[alerts]\n";
@@ -324,6 +434,9 @@ bool AppConfig::Parse(const std::string& content) {
     bool saw_y = false;
 
     while (std::getline(iss, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         const std::string trimmed = Trim(line);
         if (trimmed.empty() || trimmed[0] == '#' || trimmed[0] == ';') {
             continue;
@@ -333,12 +446,13 @@ bool AppConfig::Parse(const std::string& content) {
             continue;
         }
 
-        const std::size_t eq = trimmed.find('=');
-        if (eq == std::string::npos) {
+        const std::size_t raw_eq = line.find('=');
+        if (raw_eq == std::string::npos) {
             continue;
         }
-        const std::string key = ToLower(Trim(trimmed.substr(0, eq)));
-        const std::string val = Trim(trimmed.substr(eq + 1));
+        const std::string key = ToLower(Trim(line.substr(0, raw_eq)));
+        const std::string raw_val = line.substr(raw_eq + 1);
+        const std::string val = Trim(raw_val);
 
         if (section == "network") {
             if (key == "interface") {
@@ -347,6 +461,12 @@ bool AppConfig::Parse(const std::string& content) {
         } else if (section == "general") {
             if (key == "check_updates_on_startup") {
                 check_updates_on_startup = ParseBool(val, check_updates_on_startup);
+            } else if (key == "monitoring_interval_ms") {
+                monitoring_interval_ms = ParseInt(val, monitoring_interval_ms);
+            } else if (key == "show_notify_icon") {
+                show_notify_icon = ParseBool(val, show_notify_icon);
+            } else if (key == "notify_icon_style") {
+                notify_icon_style = ParseInt(val, notify_icon_style);
             }
         } else if (section == "ui") {
             if (key == "skin") {
@@ -378,6 +498,14 @@ bool AppConfig::Parse(const std::string& content) {
                 swap_up_down = ParseBool(val, swap_up_down);
             } else if (key == "short_unit") {
                 short_unit = ParseBool(val, short_unit);
+            } else if (key == "hide_unit") {
+                hide_unit = ParseBool(val, hide_unit);
+            } else if (key == "hide_percent") {
+                hide_percent = ParseBool(val, hide_percent);
+            } else if (key == "separate_value_unit_with_space") {
+                separate_value_unit_with_space = ParseBool(val, separate_value_unit_with_space);
+            } else if (key == "memory_display_mode") {
+                memory_display_mode = ParseMemoryDisplayMode(val);
             } else if (key == "always_on_top") {
                 always_on_top = ParseBool(val, always_on_top);
             } else if (key == "lock_position") {
@@ -386,8 +514,14 @@ bool AppConfig::Parse(const std::string& content) {
                 mouse_through = ParseBool(val, mouse_through);
             } else if (key == "snap_to_edges") {
                 snap_to_edges = ParseBool(val, snap_to_edges);
+            } else if (key == "allow_out_of_border") {
+                allow_out_of_border = ParseBool(val, allow_out_of_border);
             } else if (key == "hide_when_fullscreen") {
                 hide_when_fullscreen = ParseBool(val, hide_when_fullscreen);
+            } else if (key == "show_tool_tip") {
+                show_tool_tip = ParseBool(val, show_tool_tip);
+            } else if (key == "double_click_action") {
+                double_click_action = ParseDoubleClickAction(val);
             } else if (key == "window_x") {
                 window_x = ParseInt(val, window_x);
                 saw_x = true;
@@ -400,6 +534,11 @@ bool AppConfig::Parse(const std::string& content) {
             RgbColor c;
             if (ParseDisplayItemName(key, item) && ParseHexRgb(val, c)) {
                 text_colors[item] = c;
+            }
+        } else if (section == "display_text") {
+            DisplayItem item;
+            if (ParseDisplayItemName(key, item)) {
+                display_text[item] = raw_val;
             }
         } else if (section == "taskbar") {
             if (key == "show_taskbar_window") {
@@ -420,6 +559,32 @@ bool AppConfig::Parse(const std::string& content) {
                 }
             } else if (key == "x_offset") {
                 taskbar_x_offset = ParseInt(val, taskbar_x_offset);
+            } else if (key == "horizontal_arrange") {
+                taskbar_horizontal_arrange = ParseBool(val, taskbar_horizontal_arrange);
+            } else if (key == "transparent") {
+                taskbar_transparent = ParseBool(val, taskbar_transparent);
+            } else if (key == "show_resource_graph") {
+                taskbar_show_resource_graph = ParseBool(val, taskbar_show_resource_graph);
+            } else if (key == "show_net_speed_graph") {
+                taskbar_show_net_speed_graph = ParseBool(val, taskbar_show_net_speed_graph);
+            } else if (key == "net_speed_graph_max_kib") {
+                taskbar_net_speed_graph_max_kib =
+                    ParseUint64(val, taskbar_net_speed_graph_max_kib);
+            } else if (key == "graph_mode") {
+                taskbar_graph_mode = ParseGraphDisplayMode(val);
+            } else if (key == "graph_color") {
+                RgbColor c;
+                if (ParseHexRgb(val, c)) {
+                    taskbar_graph_color = c;
+                }
+            } else if (key == "item_spacing") {
+                taskbar_item_spacing = ParseInt(val, taskbar_item_spacing);
+            } else if (key == "value_right_align") {
+                taskbar_value_right_align = ParseBool(val, taskbar_value_right_align);
+            } else if (key == "display_index") {
+                taskbar_display_index = ParseInt(val, taskbar_display_index);
+            } else if (key == "double_click_action") {
+                taskbar_double_click_action = ParseDoubleClickAction(val);
             } else if (key == "visible_items") {
                 const auto parsed = SplitComma(val);
                 if (!parsed.empty()) {

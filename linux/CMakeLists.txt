@@ -129,6 +129,8 @@ if(TM_BUILD_UI)
         src/ui/autostart.cpp
         src/ui/floating_window.cpp
         src/ui/taskbar_window.cpp
+        src/ui/skin_dialog.cpp
+        src/ui/icon_select_dialog.cpp
         src/ui/options_dialog.cpp
         src/ui/connection_details_dialog.cpp
         src/ui/history_dialog.cpp

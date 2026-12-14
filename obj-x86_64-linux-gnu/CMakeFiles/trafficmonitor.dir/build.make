@@ -137,10 +137,38 @@ CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.s"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp -o CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.s
 
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp
+
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp > CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.i
+
+CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp -o CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.s
+
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp
+
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp > CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.i
+
+CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp -o CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.s
+
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp
 
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.i: cmake_force
@@ -154,7 +182,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.s: cmake_force
 CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
 CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp
 CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.cpp
 
 CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.i: cmake_force
@@ -168,7 +196,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.s: cmake_forc
 CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
 CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp
 CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.cpp
 
 CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.i: cmake_force
@@ -182,7 +210,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.s: cmake_force
 CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
 CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp
 CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp
 
 CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.i: cmake_force
@@ -196,7 +224,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.s: cmake_force
 CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o: CMakeFiles/trafficmonitor.dir/flags.make
 CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp
 CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o: CMakeFiles/trafficmonitor.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o -MF CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o.d -o CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp
 
 CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.i: cmake_force
@@ -213,6 +241,8 @@ trafficmonitor_OBJECTS = \
 "CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o" \
 "CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o" \
 "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o" \
+"CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o" \
+"CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o" \
 "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o" \
 "CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o" \
 "CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o" \
@@ -226,6 +256,8 @@ trafficmonitor: CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compil
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/autostart.cpp.o
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/floating_window.cpp.o
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o
+trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o
+trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o
 trafficmonitor: CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o
@@ -247,7 +279,7 @@ trafficmonitor: /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.11.2
 trafficmonitor: /usr/lib/x86_64-linux-gnu/libGLX.so
 trafficmonitor: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 trafficmonitor: CMakeFiles/trafficmonitor.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Linking CXX executable trafficmonitor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Linking CXX executable trafficmonitor"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/trafficmonitor.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

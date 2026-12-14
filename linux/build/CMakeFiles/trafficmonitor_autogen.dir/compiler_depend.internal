@@ -6,11 +6,13 @@
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/4.3.4/CMakeCXXCompiler.cmake
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/CMakeFiles/4.3.4/CMakeSystem.cmake
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/moc_predefs.h
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h

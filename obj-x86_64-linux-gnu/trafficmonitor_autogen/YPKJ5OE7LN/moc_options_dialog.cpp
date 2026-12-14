@@ -45,7 +45,12 @@ template <> constexpr inline auto tm_linux::OptionsDialog::qt_create_metaobjectd
         "opacity",
         "pluginOptionsRequested",
         "std::string",
-        "plugin_id"
+        "plugin_id",
+        "checkUpdateRequested",
+        "applyRequested",
+        "AppConfig",
+        "config",
+        "autostart_enabled"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -56,6 +61,12 @@ template <> constexpr inline auto tm_linux::OptionsDialog::qt_create_metaobjectd
         // Signal 'pluginOptionsRequested'
         QtMocHelpers::SignalData<void(const std::string &)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
             { 0x80000000 | 5, 6 },
+        }}),
+        // Signal 'checkUpdateRequested'
+        QtMocHelpers::SignalData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'applyRequested'
+        QtMocHelpers::SignalData<void(const AppConfig &, bool)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { 0x80000000 | 9, 10 }, { QMetaType::Bool, 11 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
@@ -82,6 +93,8 @@ void tm_linux::OptionsDialog::qt_static_metacall(QObject *_o, QMetaObject::Call 
         switch (_id) {
         case 0: _t->opacityPreviewChanged((*reinterpret_cast<std::add_pointer_t<double>>(_a[1]))); break;
         case 1: _t->pluginOptionsRequested((*reinterpret_cast<std::add_pointer_t<std::string>>(_a[1]))); break;
+        case 2: _t->checkUpdateRequested(); break;
+        case 3: _t->applyRequested((*reinterpret_cast<std::add_pointer_t<AppConfig>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<bool>>(_a[2]))); break;
         default: ;
         }
     }
@@ -89,6 +102,10 @@ void tm_linux::OptionsDialog::qt_static_metacall(QObject *_o, QMetaObject::Call 
         if (QtMocHelpers::indexOfMethod<void (OptionsDialog::*)(double )>(_a, &OptionsDialog::opacityPreviewChanged, 0))
             return;
         if (QtMocHelpers::indexOfMethod<void (OptionsDialog::*)(const std::string & )>(_a, &OptionsDialog::pluginOptionsRequested, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (OptionsDialog::*)()>(_a, &OptionsDialog::checkUpdateRequested, 2))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (OptionsDialog::*)(const AppConfig & , bool )>(_a, &OptionsDialog::applyRequested, 3))
             return;
     }
 }
@@ -112,14 +129,14 @@ int tm_linux::OptionsDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 4)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 4;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 4)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 4;
     }
     return _id;
 }
@@ -134,5 +151,17 @@ void tm_linux::OptionsDialog::opacityPreviewChanged(double _t1)
 void tm_linux::OptionsDialog::pluginOptionsRequested(const std::string & _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
+}
+
+// SIGNAL 2
+void tm_linux::OptionsDialog::checkUpdateRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+}
+
+// SIGNAL 3
+void tm_linux::OptionsDialog::applyRequested(const AppConfig & _t1, bool _t2)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1, _t2);
 }
 QT_WARNING_POP
