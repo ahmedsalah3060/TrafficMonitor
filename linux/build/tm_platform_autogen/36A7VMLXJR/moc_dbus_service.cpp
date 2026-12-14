@@ -45,8 +45,13 @@ template <> constexpr inline auto tm_linux::DbusTelemetryService::qt_create_meta
         "",
         "QVariantMap",
         "metrics",
+        "PanelClicked",
         "GetMetrics",
-        "GetSummary"
+        "GetSummary",
+        "GetPanelMarkup",
+        "GetTooltip",
+        "GetGenmonOutput",
+        "TriggerPanelClick"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -54,10 +59,20 @@ template <> constexpr inline auto tm_linux::DbusTelemetryService::qt_create_meta
         QtMocHelpers::SignalData<void(const QVariantMap &)>(3, 4, QMC::AccessPublic, QMetaType::Void, {{
             { 0x80000000 | 5, 6 },
         }}),
+        // Signal 'PanelClicked'
+        QtMocHelpers::SignalData<void()>(7, 4, QMC::AccessPublic, QMetaType::Void),
         // Slot 'GetMetrics'
-        QtMocHelpers::SlotData<QVariantMap() const>(7, 4, QMC::AccessPublic, 0x80000000 | 5),
+        QtMocHelpers::SlotData<QVariantMap() const>(8, 4, QMC::AccessPublic, 0x80000000 | 5),
         // Slot 'GetSummary'
-        QtMocHelpers::SlotData<QString() const>(8, 4, QMC::AccessPublic, QMetaType::QString),
+        QtMocHelpers::SlotData<QString() const>(9, 4, QMC::AccessPublic, QMetaType::QString),
+        // Slot 'GetPanelMarkup'
+        QtMocHelpers::SlotData<QString() const>(10, 4, QMC::AccessPublic, QMetaType::QString),
+        // Slot 'GetTooltip'
+        QtMocHelpers::SlotData<QString() const>(11, 4, QMC::AccessPublic, QMetaType::QString),
+        // Slot 'GetGenmonOutput'
+        QtMocHelpers::SlotData<QString() const>(12, 4, QMC::AccessPublic, QMetaType::QString),
+        // Slot 'TriggerPanelClick'
+        QtMocHelpers::SlotData<void()>(13, 4, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -86,15 +101,25 @@ void tm_linux::DbusTelemetryService::qt_static_metacall(QObject *_o, QMetaObject
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->MetricsUpdated((*reinterpret_cast<std::add_pointer_t<QVariantMap>>(_a[1]))); break;
-        case 1: { QVariantMap _r = _t->GetMetrics();
+        case 1: _t->PanelClicked(); break;
+        case 2: { QVariantMap _r = _t->GetMetrics();
             if (_a[0]) *reinterpret_cast<QVariantMap*>(_a[0]) = std::move(_r); }  break;
-        case 2: { QString _r = _t->GetSummary();
+        case 3: { QString _r = _t->GetSummary();
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 4: { QString _r = _t->GetPanelMarkup();
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 5: { QString _r = _t->GetTooltip();
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 6: { QString _r = _t->GetGenmonOutput();
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 7: _t->TriggerPanelClick(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (DbusTelemetryService::*)(const QVariantMap & )>(_a, &DbusTelemetryService::MetricsUpdated, 0))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (DbusTelemetryService::*)()>(_a, &DbusTelemetryService::PanelClicked, 1))
             return;
     }
 }
@@ -118,14 +143,14 @@ int tm_linux::DbusTelemetryService::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 3)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 3;
+        _id -= 8;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 3)
+        if (_id < 8)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 3;
+        _id -= 8;
     }
     return _id;
 }
@@ -134,5 +159,11 @@ int tm_linux::DbusTelemetryService::qt_metacall(QMetaObject::Call _c, int _id, v
 void tm_linux::DbusTelemetryService::MetricsUpdated(const QVariantMap & _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
+}
+
+// SIGNAL 1
+void tm_linux::DbusTelemetryService::PanelClicked()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
 }
 QT_WARNING_POP

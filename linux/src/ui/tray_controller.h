@@ -59,6 +59,7 @@ private slots:
     void ShowContextMenu(const QPoint& global_pos);
 
 private:
+    void SyncTaskbarIntegration();
     void ExecuteDoubleClickAction(DoubleClickAction action);
     void ApplyConfig(const AppConfig& new_config);
     void RefreshTrayIcon();
@@ -97,6 +98,7 @@ private:
     FullscreenDetector fullscreen_detector_;
     HotkeyManager hotkey_manager_;
     bool hidden_by_fullscreen_ = false;
+    bool use_xfce_native_panel_ = false;
     QSystemTrayIcon tray_icon_;
     QMenu menu_;
     QTimer poll_timer_;

@@ -93,7 +93,7 @@ struct AppConfig {
     int window_y = 0;
 
     // Taskbar / Panel
-    bool show_taskbar_window = false;
+    bool show_taskbar_window = true;
     TaskbarPosition taskbar_position = TaskbarPosition::Top;
     TaskbarTheme taskbar_theme = TaskbarTheme::Auto;
     RgbColor taskbar_bg_color{24, 28, 36};

@@ -25,9 +25,14 @@ public:
 public slots:
     QVariantMap GetMetrics() const;
     QString GetSummary() const;
+    QString GetPanelMarkup() const;
+    QString GetTooltip() const;
+    QString GetGenmonOutput() const;
+    void TriggerPanelClick();
 
 signals:
     void MetricsUpdated(const QVariantMap& metrics);
+    void PanelClicked();
 
 private:
     bool registered_ = false;

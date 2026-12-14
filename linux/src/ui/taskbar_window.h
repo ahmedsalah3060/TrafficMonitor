@@ -34,6 +34,10 @@ public:
     void SetLanguage(const LanguagePack& lang);
     void UpdateSnapshot(const MonitorSnapshot& snapshot);
 
+    static QString BuildPanelMarkup(const MonitorSnapshot& snapshot,
+                                    const AppConfig& config,
+                                    const LanguagePack& lang);
+
 signals:
     void xOffsetChanged(int x_offset);
     void contextMenuRequested(const QPoint& global_pos);

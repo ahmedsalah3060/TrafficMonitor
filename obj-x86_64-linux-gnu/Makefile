@@ -1236,6 +1236,30 @@ src/platform/hotkey_manager.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.s
 .PHONY : src/platform/hotkey_manager.cpp.s
 
+src/platform/xfce_panel_helper.o: src/platform/xfce_panel_helper.cpp.o
+.PHONY : src/platform/xfce_panel_helper.o
+
+# target to build an object file
+src/platform/xfce_panel_helper.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o
+.PHONY : src/platform/xfce_panel_helper.cpp.o
+
+src/platform/xfce_panel_helper.i: src/platform/xfce_panel_helper.cpp.i
+.PHONY : src/platform/xfce_panel_helper.i
+
+# target to preprocess a source file
+src/platform/xfce_panel_helper.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.i
+.PHONY : src/platform/xfce_panel_helper.cpp.i
+
+src/platform/xfce_panel_helper.s: src/platform/xfce_panel_helper.cpp.s
+.PHONY : src/platform/xfce_panel_helper.s
+
+# target to generate assembly for a file
+src/platform/xfce_panel_helper.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_platform.dir/build.make CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.s
+.PHONY : src/platform/xfce_panel_helper.cpp.s
+
 src/telemetry/hwmon_monitor.o: src/telemetry/hwmon_monitor.cpp.o
 .PHONY : src/telemetry/hwmon_monitor.o
 
@@ -1972,6 +1996,9 @@ help:
 	@echo "... src/platform/hotkey_manager.o"
 	@echo "... src/platform/hotkey_manager.i"
 	@echo "... src/platform/hotkey_manager.s"
+	@echo "... src/platform/xfce_panel_helper.o"
+	@echo "... src/platform/xfce_panel_helper.i"
+	@echo "... src/platform/xfce_panel_helper.s"
 	@echo "... src/telemetry/hwmon_monitor.o"
 	@echo "... src/telemetry/hwmon_monitor.i"
 	@echo "... src/telemetry/hwmon_monitor.s"

@@ -13,6 +13,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp" "CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o" "gcc" "CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.cpp" "CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o" "gcc" "CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.cpp" "CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o" "gcc" "CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp" "CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o" "gcc" "CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/tm_platform_autogen/mocs_compilation.cpp" "CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.o.d"
   )
 

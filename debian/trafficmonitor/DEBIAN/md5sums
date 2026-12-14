@@ -1,8 +1,8 @@
-db0df7fdc04247b6a896c155884580e3  usr/bin/trafficmonitor
+6625a7d87904af8e4e2324ef329862bb  usr/bin/trafficmonitor
 6b7f92629666c03f516d5d7df7eab175  usr/include/trafficmonitor/tm_plugin_api.h
-96e7faa85ec903364f65719069313813  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
-2752b10bf82e0ca794e4c66f9a1bf032  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so
-4aa858089686e246777af220736750cc  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_local_ip.so
+8c757cec723658634121b7601a5b4d29  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
+0532d379fdcfa24500c142fe36a22814  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so
+7d231d949668bcc4698c77bbd1b0616f  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_local_ip.so
 97ca21ffc0ad3348455c37adf4e255c0  usr/share/applications/trafficmonitor.desktop
 2c818fdb568af619808ca1ad0f3ecc91  usr/share/doc/trafficmonitor/changelog.gz
 f0fbed817ff53bb393fbf9bc1926ea97  usr/share/doc/trafficmonitor/copyright
@@ -15,7 +15,7 @@ a9c0c544394307430cff22b2f26dd90a  usr/share/trafficmonitor/applets/gnome-extensi
 891a2c08d3ae8a130148961d52be273b  usr/share/trafficmonitor/applets/gnome-extension/trafficmonitor@linux/metadata.json
 035aff517023697b03379c64ee65ea2d  usr/share/trafficmonitor/applets/kde-plasmoid/org.trafficmonitor.panel/contents/ui/main.qml
 ecc0a9c20edb3f1c65475b383ae86b69  usr/share/trafficmonitor/applets/kde-plasmoid/org.trafficmonitor.panel/metadata.json
-38b23aeb07434f065aa2bcbed6e08c08  usr/share/trafficmonitor/applets/xfce-genmon/trafficmonitor-genmon.sh
+703b273ef31cd6564e8e891e51338a2c  usr/share/trafficmonitor/applets/xfce-genmon/trafficmonitor-genmon.sh
 e6e51783344d94535687bc6e02d8670e  usr/share/trafficmonitor/language/English.ini
 3620190f7662b489b691de5f2cb60e86  usr/share/trafficmonitor/language/French.ini
 0ae8aeba31b49309becf1423ffc6b589  usr/share/trafficmonitor/language/German.ini

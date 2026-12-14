@@ -105,10 +105,16 @@ void TestUpdateCheckerSemVer() {
 
 void TestDbusTelemetryService() {
     tm_linux::DbusTelemetryService svc;
+    bool clicked = false;
+    QObject::connect(&svc, &tm_linux::DbusTelemetryService::PanelClicked,
+                     [&clicked]() { clicked = true; });
+
     QVariantMap m;
     m[QStringLiteral("up_text")] = QStringLiteral("12.3 KB/s");
     m[QStringLiteral("down_text")] = QStringLiteral("45.6 KB/s");
     m[QStringLiteral("summary_text")] = QStringLiteral("↑ 12.3 KB/s  ↓ 45.6 KB/s");
+    m[QStringLiteral("panel_markup")] = QStringLiteral("<span>↑ 12.3 KB/s\n↓ 45.6 KB/s</span>");
+    m[QStringLiteral("tooltip_text")] = QStringLiteral("UP & DN <live>");
     svc.PublishMetrics(m);
 
     const QVariantMap out = svc.GetMetrics();
@@ -116,6 +122,15 @@ void TestDbusTelemetryService() {
            "DbusTelemetryService up_text mismatch");
     Expect(svc.GetSummary() == QStringLiteral("↑ 12.3 KB/s  ↓ 45.6 KB/s"),
            "DbusTelemetryService GetSummary mismatch");
+    Expect(svc.GetPanelMarkup().contains(QStringLiteral("12.3 KB/s")),
+           "DbusTelemetryService GetPanelMarkup mismatch");
+    const QString genmon = svc.GetGenmonOutput();
+    Expect(genmon.contains(QStringLiteral("<txt>")) &&
+               genmon.contains(QStringLiteral("UP &amp; DN &lt;live&gt;")) &&
+               genmon.contains(QStringLiteral("<txtclick>")),
+           "DbusTelemetryService GetGenmonOutput mismatch");
+    svc.TriggerPanelClick();
+    Expect(clicked, "DbusTelemetryService TriggerPanelClick should emit PanelClicked");
 }
 
 }  // namespace

@@ -47,4 +47,27 @@ QString DbusTelemetryService::GetSummary() const {
         .toString();
 }
 
+QString DbusTelemetryService::GetPanelMarkup() const {
+    return latest_metrics_.value(QStringLiteral("panel_markup"), GetSummary()).toString();
+}
+
+QString DbusTelemetryService::GetTooltip() const {
+    return latest_metrics_.value(QStringLiteral("tooltip_text"), QStringLiteral("TrafficMonitor"))
+        .toString();
+}
+
+QString DbusTelemetryService::GetGenmonOutput() const {
+    const QString markup = GetPanelMarkup();
+    const QString tooltip = GetTooltip().toHtmlEscaped();
+    return QStringLiteral("<txt>") + markup + QStringLiteral("</txt>\n<tool>") + tooltip +
+           QStringLiteral(
+               "</tool>\n<txtclick>dbus-send --session --type=method_call "
+               "--dest=org.trafficmonitor.Daemon /org/trafficmonitor/Daemon "
+               "org.trafficmonitor.Daemon.TriggerPanelClick</txtclick>\n");
+}
+
+void DbusTelemetryService::TriggerPanelClick() {
+    emit PanelClicked();
+}
+
 }  // namespace tm_linux

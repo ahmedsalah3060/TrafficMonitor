@@ -11,6 +11,8 @@
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.cpp
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/4.3.4/CMakeCXXCompiler.cmake
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles/4.3.4/CMakeSystem.cmake
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/tm_platform_autogen/moc_predefs.h

@@ -219,6 +219,28 @@ Track phase status, created files, verified command outputs, and open prerequisi
   - `dpkg-buildpackage -us -uc -b`: Exit code `0`, produced `../trafficmonitor_1.86.0_amd64.deb` (`691K`, SHA256 `72748d058cc7b1868e5536dced6eb1900cfc0c5a325a5a24076c7ecd34d885ac`).
   - `lintian --fail-on error ../trafficmonitor_*.deb`: Exit code `0` (0 errors, 0 warnings).
 
+## Parity Phase P8 — Native Kali Linux / XFCE Taskbar Panel Embedding
+- **Status:** DONE
+- **Files Created / Updated:**
+  - [linux/src/platform/xfce_panel_helper.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h)
+  - [linux/src/platform/xfce_panel_helper.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp)
+  - [linux/src/platform/dbus_service.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h)
+  - [linux/src/platform/dbus_service.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp)
+  - [linux/applets/xfce-genmon/trafficmonitor-genmon.sh](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/applets/xfce-genmon/trafficmonitor-genmon.sh)
+  - [linux/src/ui/taskbar_window.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.h)
+  - [linux/src/ui/taskbar_window.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp)
+  - [linux/src/ui/tray_controller.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.h)
+  - [linux/src/ui/tray_controller.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp)
+  - [linux/src/core/app_config.h](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h)
+  - [linux/CMakeLists.txt](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt)
+  - [linux/tests/test_platform.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_platform.cpp)
+- **Verification Gate Output:**
+  - ASan+UBSan & Release `ctest`: `4/4` passed, zero compiler warnings, zero leaks.
+  - `checksec --file=linux/build/trafficmonitor`: `Full RELRO`, `Canary found`, `NX enabled`, `PIE enabled`, `No RPATH`, `No RUNPATH`, `FORTIFY: Yes`.
+  - `dpkg-buildpackage -us -uc -b`: Exit code `0`, produced `../trafficmonitor_1.86.0_amd64.deb` (`712K`, SHA256 `b216d534964a7ab3c36a941846923c4671ca7c03dc758d55176ea45b803fcd3e`).
+  - `lintian --fail-on error ../trafficmonitor_*.deb`: Exit code `0` (0 errors, 0 warnings).
+  - Live Kali Linux XFCE (`xfce4-panel` 4.20.8 + `xfce4-genmon-plugin` 4.3.0): verified `plugin-30` auto-registered in `panel-1` beside `systray` and live 2-row Pango markup + tooltip + D-Bus click action rendered cleanly.
+
 ---
 
 ## Security & Anti-Regression Checklist

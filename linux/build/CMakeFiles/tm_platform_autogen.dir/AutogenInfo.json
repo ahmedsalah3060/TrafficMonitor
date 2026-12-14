@@ -295,6 +295,12 @@
 			"Mu",
 			"36A7VMLXJR/moc_hotkey_manager.cpp",
 			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h",
+			"Mu",
+			"36A7VMLXJR/moc_xfce_panel_helper.cpp",
+			null
 		]
 	],
 	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
@@ -383,6 +389,11 @@
 		],
 		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.cpp",
+			"Mu",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp",
 			"Mu",
 			null
 		]

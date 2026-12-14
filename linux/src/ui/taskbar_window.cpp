@@ -24,10 +24,10 @@ constexpr std::size_t kMaxHistorySamples = 28;
 TaskbarWindow::TaskbarWindow(QWidget* parent)
     : QWidget(parent,
               Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::Tool |
-                  Qt::WindowDoesNotAcceptFocus) {
+                  Qt::WindowDoesNotAcceptFocus | Qt::X11BypassWindowManagerHint) {
     setAttribute(Qt::WA_TranslucentBackground, true);
     setAttribute(Qt::WA_ShowWithoutActivating, true);
-    setFixedHeight(36);
+    setFixedHeight(34);
     Reposition();
 }
 
@@ -227,6 +227,205 @@ std::vector<TaskbarCell> TaskbarWindow::BuildCells() const {
         cells.push_back(up);
     }
     return cells;
+}
+
+QString TaskbarWindow::BuildPanelMarkup(const MonitorSnapshot& snapshot,
+                                        const AppConfig& config,
+                                        const LanguagePack& lang) {
+    // Reuse exact cell logic via a temporary builder lambda
+    std::vector<TaskbarCell> cells;
+    const QString pct = config.hide_percent ? QString() : QStringLiteral("%");
+
+    auto custom_lbl = [&](DisplayItem item, const QString& fallback) -> QString {
+        auto it = config.display_text.find(item);
+        if (it != config.display_text.end() && !it->second.empty()) {
+            return QString::fromStdString(it->second).trimmed();
+        }
+        return fallback;
+    };
+
+    for (const auto& raw_item : config.visible_items) {
+        std::string item = raw_item;
+        if (config.swap_up_down) {
+            if (item == "up") {
+                item = "down";
+            } else if (item == "down") {
+                item = "up";
+            }
+        }
+        TaskbarCell c;
+        c.key = item;
+        if (item == "up") {
+            c.display_item = DisplayItem::Up;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Up, QStringLiteral("↑"));
+            c.value = FloatingWindow::FormatSpeed(
+                snapshot.net.tx_bytes_per_sec, config.unit_mode, config.short_unit,
+                config.hide_unit, config.separate_value_unit_with_space);
+        } else if (item == "down") {
+            c.display_item = DisplayItem::Down;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Down, QStringLiteral("↓"));
+            c.value = FloatingWindow::FormatSpeed(
+                snapshot.net.rx_bytes_per_sec, config.unit_mode, config.short_unit,
+                config.hide_unit, config.separate_value_unit_with_space);
+        } else if (item == "total_speed") {
+            c.display_item = DisplayItem::TotalSpeed;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::TotalSpeed, QStringLiteral("↑↓"));
+            c.value = FloatingWindow::FormatSpeed(
+                snapshot.net.tx_bytes_per_sec + snapshot.net.rx_bytes_per_sec, config.unit_mode,
+                config.short_unit, config.hide_unit, config.separate_value_unit_with_space);
+        } else if (item == "cpu") {
+            c.display_item = DisplayItem::Cpu;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Cpu, QStringLiteral("CPU"));
+            c.value = QString::number(snapshot.sys.cpu_usage_percent, 'f', 0) + pct;
+        } else if (item == "memory") {
+            c.display_item = DisplayItem::Memory;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::Memory,
+                                 QString::fromStdString(lang.GetClean("IDS_MEMORY_DISP", "MEM")));
+            c.value = FloatingWindow::FormatMemory(snapshot.sys.memory, config.memory_display_mode,
+                                                   config.hide_percent);
+        } else if (item == "gpu_usage") {
+            c.display_item = DisplayItem::GpuUsage;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::GpuUsage, QStringLiteral("GPU"));
+            c.value = snapshot.hw.gpu_usage_percent.has_value()
+                          ? (QString::number(*snapshot.hw.gpu_usage_percent, 'f', 0) + pct)
+                          : QStringLiteral("--");
+        } else if (item == "hdd_usage") {
+            c.display_item = DisplayItem::HddUsage;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::HddUsage, QStringLiteral("HDD"));
+            c.value = QString::number(snapshot.sys.disk_usage_percent, 'f', 0) + pct;
+        } else if (item == "cpu_temperature") {
+            c.display_item = DisplayItem::CpuTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::CpuTemp, QStringLiteral("CPU"));
+            c.value = snapshot.hw.cpu_temp_c.has_value()
+                          ? (QString::number(*snapshot.hw.cpu_temp_c, 'f', 0) + "°C")
+                          : QStringLiteral("--");
+        } else if (item == "gpu_temperature") {
+            c.display_item = DisplayItem::GpuTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::GpuTemp, QStringLiteral("GPU"));
+            c.value = snapshot.hw.gpu_temp_c.has_value()
+                          ? (QString::number(*snapshot.hw.gpu_temp_c, 'f', 0) + "°C")
+                          : QStringLiteral("--");
+        } else if (item == "hdd_temperature") {
+            c.display_item = DisplayItem::HddTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::HddTemp, QStringLiteral("HDD"));
+            c.value = snapshot.hw.hdd_temp_c.has_value()
+                          ? (QString::number(*snapshot.hw.hdd_temp_c, 'f', 0) + "°C")
+                          : QStringLiteral("--");
+        } else if (item == "main_board_temperature") {
+            c.display_item = DisplayItem::MainBoardTemp;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::MainBoardTemp, QStringLiteral("MBD"));
+            c.value = snapshot.hw.mainboard_temp_c.has_value()
+                          ? (QString::number(*snapshot.hw.mainboard_temp_c, 'f', 0) + "°C")
+                          : QStringLiteral("--");
+        } else if (item == "cpu_freq") {
+            c.display_item = DisplayItem::CpuFreq;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::CpuFreq, QStringLiteral("Freq"));
+            c.value = QString::number(snapshot.sys.cpu_freq_mhz / 1000.0, 'f', 2) + " GHz";
+        } else if (item == "today_traffic") {
+            c.display_item = DisplayItem::TodayTraffic;
+            c.has_display_item = true;
+            c.label = custom_lbl(DisplayItem::TodayTraffic, QStringLiteral("Today"));
+            c.value = FloatingWindow::FormatTrafficKib(snapshot.today_total_kib);
+        } else {
+            continue;
+        }
+        cells.push_back(std::move(c));
+    }
+
+    for (const auto& p : snapshot.plugin_items) {
+        TaskbarCell c;
+        c.key = "plugin:" + p.plugin_id + ":" + p.item_id;
+        c.label = QString::fromStdString(p.label).trimmed();
+        c.value = QString::fromStdString(p.value).trimmed();
+        cells.push_back(std::move(c));
+    }
+
+    if (cells.empty()) {
+        TaskbarCell up;
+        up.label = QStringLiteral("↑");
+        up.value = QStringLiteral("0 B/s");
+        cells.push_back(up);
+    }
+
+    auto format_cell_html = [&](const TaskbarCell& cell, int pad_val_width) -> QString {
+        QString txt;
+        if (config.taskbar_value_right_align && pad_val_width > 0) {
+            txt = cell.label + " " + cell.value.rightJustified(pad_val_width, QLatin1Char(' '));
+        } else {
+            txt = cell.label + " " + cell.value;
+        }
+        const QString esc = txt.toHtmlEscaped();
+        if (config.use_custom_colors && cell.has_display_item) {
+            auto cit = config.text_colors.find(cell.display_item);
+            if (cit != config.text_colors.end()) {
+                return QString("<span foreground=\"%1\">%2</span>")
+                    .arg(QString::fromStdString(RgbToHex(cit->second)), esc);
+            }
+        }
+        if (config.taskbar_theme == TaskbarTheme::Custom) {
+            return QString("<span foreground=\"%1\">%2</span>")
+                .arg(QString::fromStdString(RgbToHex(config.taskbar_text_color)), esc);
+        }
+        return esc;
+    };
+
+    if (config.taskbar_horizontal_arrange) {
+        QStringList parts;
+        for (const auto& c : cells) {
+            parts << format_cell_html(c, 0);
+        }
+        return QStringLiteral("<span font_family=\"monospace\" size=\"small\"> ") +
+               parts.join(QStringLiteral("  ")) + QStringLiteral(" </span>");
+    }
+
+    // Classic Windows TrafficMonitor 2-row stacked layout for native XFCE/Kali taskbar panel
+    const std::size_t num_cols = (cells.size() + 1) / 2;
+    QStringList row0;
+    QStringList row1;
+    for (std::size_t col = 0; col < num_cols; ++col) {
+        const std::size_t i0 = col * 2;
+        const std::size_t i1 = i0 + 1;
+        int val_w = static_cast<int>(cells[i0].value.size());
+        int lbl_w = static_cast<int>(cells[i0].label.size());
+        if (i1 < cells.size()) {
+            val_w = std::max(val_w, static_cast<int>(cells[i1].value.size()));
+            lbl_w = std::max(lbl_w, static_cast<int>(cells[i1].label.size()));
+        }
+        // Keep network speed column width stable so panel doesn't jitter
+        if (cells[i0].key == "up" || cells[i0].key == "down") {
+            val_w = std::max(val_w, 10);
+        } else if (cells[i0].key == "cpu" || cells[i0].key == "memory") {
+            val_w = std::max(val_w, 4);
+        }
+
+        TaskbarCell c0 = cells[i0];
+        c0.label = c0.label.leftJustified(lbl_w, QLatin1Char(' '));
+        row0 << format_cell_html(c0, val_w);
+
+        if (i1 < cells.size()) {
+            TaskbarCell c1 = cells[i1];
+            c1.label = c1.label.leftJustified(lbl_w, QLatin1Char(' '));
+            row1 << format_cell_html(c1, val_w);
+        } else {
+            row1 << QString(lbl_w + 1 + val_w, QLatin1Char(' '));
+        }
+    }
+
+    return QStringLiteral("<span font_family=\"monospace\" size=\"small\"> ") +
+           row0.join(QStringLiteral("  ")) + QStringLiteral(" \n ") +
+           row1.join(QStringLiteral("  ")) + QStringLiteral(" </span>");
 }
 
 void TaskbarWindow::Reposition() {

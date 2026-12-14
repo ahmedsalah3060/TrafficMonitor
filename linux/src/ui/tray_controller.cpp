@@ -1,6 +1,7 @@
 #include "ui/tray_controller.h"
 
 #include "core/url_guard.h"
+#include "platform/xfce_panel_helper.h"
 #include "ui/connection_details_dialog.h"
 #include "ui/history_dialog.h"
 #include "ui/icon_select_dialog.h"
@@ -144,6 +145,15 @@ TrayController::TrayController(const AppPaths& paths,
             &TrayController::OnHotkeyTriggered);
     RegisterHotkeys();
 
+    connect(&dbus_service_, &DbusTelemetryService::PanelClicked, this, [this]() {
+        const DoubleClickAction act =
+            (config_.taskbar_double_click_action == DoubleClickAction::None)
+                ? DoubleClickAction::OpenOptions
+                : config_.taskbar_double_click_action;
+        ExecuteDoubleClickAction(act);
+    });
+    use_xfce_native_panel_ = XfcePanelHelper::IsXfcePanelAvailable();
+
     connect(&update_checker_, &UpdateChecker::checkFinished, this,
             [this](bool success, const UpdateReleaseInfo& info, const QString& err) {
                 const bool interactive = update_check_user_initiated_;
@@ -199,15 +209,41 @@ void TrayController::Start() {
         window_.show();
         fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(window_.winId()));
     }
-    if (config_.show_taskbar_window) {
-        taskbar_window_.show();
-        fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
-    }
     dbus_service_.RegisterOnSessionBus();
+    SyncTaskbarIntegration();
     if (config_.check_updates_on_startup) {
         CheckForUpdates(false);
     }
     poll_timer_.start();
+}
+
+void TrayController::SyncTaskbarIntegration() {
+    if (use_xfce_native_panel_) {
+        // Native Kali / XFCE panel embedding via xfce4-genmon-plugin
+        taskbar_window_.hide();
+        if (config_.show_taskbar_window) {
+            const std::string exe_path = QCoreApplication::applicationFilePath().toStdString();
+            const auto script = XfcePanelHelper::EnsureGenmonScript(paths_.data_dir, exe_path);
+            if (!script.empty() &&
+                XfcePanelHelper::EmbedInPanel(script, config_.monitoring_interval_ms,
+                                              config_.taskbar_horizontal_arrange)) {
+                XfcePanelHelper::UpdatePanelSettings(config_.monitoring_interval_ms,
+                                                     config_.taskbar_horizontal_arrange);
+                return;
+            }
+            // Fallback to overlay bar if XFCE panel embedding fails
+            taskbar_window_.show();
+            fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
+        } else if (XfcePanelHelper::IsEmbedded()) {
+            XfcePanelHelper::RemoveFromPanel();
+        }
+        return;
+    }
+
+    taskbar_window_.setVisible(config_.show_taskbar_window);
+    if (config_.show_taskbar_window) {
+        fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
+    }
 }
 
 void TrayController::SaveState() {
@@ -296,10 +332,7 @@ void TrayController::ApplyConfig(const AppConfig& new_config) {
     for (const auto& p : plugin_manager_.ListPlugins()) {
         plugin_manager_.SetPluginEnabled(p.id, !config_.IsPluginDisabled(p.id));
     }
-    taskbar_window_.setVisible(config_.show_taskbar_window);
-    if (config_.show_taskbar_window) {
-        fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
-    }
+    SyncTaskbarIntegration();
     RegisterHotkeys();
     if (!config_.hide_when_fullscreen && hidden_by_fullscreen_) {
         hidden_by_fullscreen_ = false;
@@ -351,12 +384,8 @@ void TrayController::OnHotkeyTriggered(HotkeyAction action) {
             RebuildMenu();
             break;
         case HotkeyAction::ToggleTaskbar:
-            config_.show_taskbar_window = !taskbar_window_.isVisible();
-            taskbar_window_.setVisible(config_.show_taskbar_window);
-            if (config_.show_taskbar_window) {
-                fullscreen_detector_.AddIgnoredWindow(
-                    static_cast<uint64_t>(taskbar_window_.winId()));
-            }
+            config_.show_taskbar_window = !config_.show_taskbar_window;
+            SyncTaskbarIntegration();
             config_.SaveToFile(config_path_);
             RebuildMenu();
             break;
@@ -441,6 +470,10 @@ void TrayController::OnTick() {
         QString("↑ %1  ↓ %2  CPU %3%  MEM %4%")
             .arg(up_str, dn_str, QString::number(snap.sys.cpu_usage_percent, 'f', 0),
                  QString::number(snap.sys.memory.usage_percent, 'f', 0));
+    dbus_metrics[QStringLiteral("panel_markup")] =
+        TaskbarWindow::BuildPanelMarkup(snap, config_, current_lang_);
+    dbus_metrics[QStringLiteral("tooltip_text")] =
+        FloatingWindow::BuildMonitorTooltip(snap, config_, current_lang_);
     dbus_service_.PublishMetrics(dbus_metrics);
 
     if (config_.hide_when_fullscreen && fullscreen_detector_.IsBackendAvailable()) {
@@ -627,13 +660,10 @@ void TrayController::RebuildMenu() {
     auto* show_taskbar_action =
         menu_.addAction(tr("TXT_SHOW_TASKBAR_WINDOW", "Show Taskbar &Window"));
     show_taskbar_action->setCheckable(true);
-    show_taskbar_action->setChecked(taskbar_window_.isVisible());
+    show_taskbar_action->setChecked(config_.show_taskbar_window);
     connect(show_taskbar_action, &QAction::toggled, this, [this](bool visible) {
         config_.show_taskbar_window = visible;
-        taskbar_window_.setVisible(visible);
-        if (visible) {
-            fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
-        }
+        SyncTaskbarIntegration();
         config_.SaveToFile(config_path_);
     });
 

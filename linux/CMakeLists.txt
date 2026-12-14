@@ -113,6 +113,7 @@ if(TM_BUILD_UI)
         src/platform/fullscreen_detector.cpp
         src/platform/hotkey_manager.cpp
         src/platform/dbus_service.cpp
+        src/platform/xfce_panel_helper.cpp
         src/core/update_checker.cpp
     )
     target_include_directories(tm_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)

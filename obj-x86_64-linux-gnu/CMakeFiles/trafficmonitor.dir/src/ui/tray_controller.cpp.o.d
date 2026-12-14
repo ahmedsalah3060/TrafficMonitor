@@ -515,6 +515,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qeventloop.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdeadlinetimer.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/url_guard.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/connection_details_dialog.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QComboBox \

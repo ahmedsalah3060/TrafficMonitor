@@ -13,6 +13,8 @@ tm_platform_autogen/timestamp: /home/mr_hacker/Downloads/TrafficMonitor/linux/CM
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.cpp \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h \
   /usr/bin/cmake \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -2981,12 +2983,6 @@ tm_platform_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusVersionlessAliasTargets.cmake:
 
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
@@ -3107,10 +3103,6 @@ tm_platform_autogen/mocs_compilation.cpp:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6CoreTools/Qt6CoreToolsVersionlessTargets.cmake:
 
-/usr/include/c++/16/tr1/gamma.tcc:
-
-/usr/include/c++/16/bits/erase_if.h:
-
 /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
 
 /usr/include/c++/16/bits/stl_construct.h:
@@ -3121,8 +3113,6 @@ tm_platform_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/16/tr1/beta_function.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
-
 /usr/include/stdio.h:
 
 /usr/lib/linux/uapi/x86/asm/errno.h:
@@ -3130,8 +3120,6 @@ tm_platform_autogen/mocs_compilation.cpp:
 /usr/include/c++/16/pstl/pstl_config.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h:
-
-/usr/include/c++/16/pstl/glue_numeric_defs.h:
 
 /usr/include/x86_64-linux-gnu/c++/16/bits/c++allocator.h:
 
@@ -3261,11 +3249,11 @@ tm_platform_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/16/cmath:
 
+/usr/include/c++/16/climits:
+
 /usr/share/cmake-4.3/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake:
 
 /usr/include/c++/16/backward/auto_ptr.h:
-
-/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp:
 
 /usr/include/locale.h:
 
@@ -3291,19 +3279,9 @@ tm_platform_autogen/mocs_compilation.cpp:
 
 /usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h:
 
-/usr/include/c++/16/bits/locale_classes.tcc:
-
 tm_platform_autogen/moc_predefs.h:
 
 /usr/include/c++/16/bits/basic_string.tcc:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/usr/include/c++/16/cassert:
 
 /usr/include/c++/16/bits/exception_defines.h:
 
@@ -3319,27 +3297,39 @@ tm_platform_autogen/moc_predefs.h:
 
 /usr/include/c++/16/bits/allocated_ptr.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmocconstants.h:
+/usr/include/c++/16/pstl/glue_numeric_defs.h:
 
-/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qgenericatomic.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake:
 
-/usr/include/c++/16/debug/assertions.h:
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
-/usr/include/c++/16/pstl/execution_defs.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h:
 
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake:
+/usr/include/c++/16/system_error:
 
-/usr/include/c++/16/bits/allocator.h:
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h:
 
-/usr/include/c++/16/array:
+/usr/include/strings.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlist.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmochelpers.h:
 
-/usr/include/c++/16/bits/stl_algobase.h:
+/usr/include/c++/16/bits/exception_ptr.h:
 
-/usr/include/c++/16/bits/stl_iterator_base_funcs.h:
+/usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
+
+/usr/bin/cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtformat_impl.h:
+
+/usr/include/x86_64-linux-gnu/bits/locale.h:
+
+/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+
+/usr/include/c++/16/bits/vector.tcc:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake:
 
@@ -3349,6 +3339,14 @@ tm_platform_autogen/moc_predefs.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicWindowsHelpers.cmake:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake:
+
+/usr/include/c++/16/bits/allocator.h:
+
+/usr/include/c++/16/debug/assertions.h:
+
+/usr/include/c++/16/pstl/execution_defs.h:
+
 /usr/include/c++/16/string_view:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qassert.h:
@@ -3356,6 +3354,12 @@ tm_platform_autogen/moc_predefs.h:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiAdditionalTargetInfo.cmake:
 
 /usr/include/c++/16/bits/nested_exception.h:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager:
+
+/usr/include/c++/16/bits/stl_tree.h:
 
 /usr/include/c++/16/bits/exception.h:
 
@@ -3379,6 +3383,16 @@ tm_platform_autogen/moc_predefs.h:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.cpp:
 
+/usr/include/c++/16/tr1/gamma.tcc:
+
+/usr/include/c++/16/bits/erase_if.h:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h:
+
+/usr/include/x86_64-linux-gnu/bits/waitflags.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicExternalProjectHelpers.cmake:
+
 /usr/include/c++/16/bits/uses_allocator_args.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessAliasTargets.cmake:
@@ -3400,6 +3414,14 @@ tm_platform_autogen/moc_predefs.h:
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/url_guard.h:
 
 /usr/include/assert.h:
+
+/usr/share/cmake-4.3/Modules/Platform/Linux.cmake:
+
+/usr/include/asm-generic/errno.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6TargetsPrecheck.cmake:
 
 /usr/include/c++/16/bits/stl_heap.h:
 
@@ -3463,41 +3485,19 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h:
 
-/usr/include/c++/16/system_error:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmocconstants.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h:
+/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
-/usr/include/strings.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qgenericatomic.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtmochelpers.h:
+/usr/include/c++/16/array:
 
-/usr/include/c++/16/bits/exception_ptr.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlist.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/16/include/stdint.h:
+/usr/include/c++/16/bits/stl_algobase.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
-
-/usr/bin/cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtformat_impl.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager:
-
-/usr/include/c++/16/bits/stl_tree.h:
-
-/usr/share/cmake-4.3/Modules/Platform/Linux.cmake:
-
-/usr/include/asm-generic/errno.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6TargetsPrecheck.cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h:
-
-/usr/include/x86_64-linux-gnu/bits/locale.h:
-
-/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
-
-/usr/include/c++/16/bits/vector.tcc:
+/usr/include/c++/16/bits/stl_iterator_base_funcs.h:
 
 /usr/include/c++/16/bits/stl_multiset.h:
 
@@ -3547,6 +3547,12 @@ CMakeFiles/4.3.4/CMakeSystem.cmake:
 
 /usr/include/c++/16/bits/std_abs.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
+
+/usr/include/c++/16/bits/atomic_base.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h:
+
 /usr/include/c++/16/bits/alloc_traits.h:
 
 CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
@@ -3555,9 +3561,15 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/include/c++/16/backward/binders.h:
 
-/usr/include/c++/16/ext/atomicity.h:
+/usr/include/c++/16/bits/locale_classes.tcc:
 
-/usr/include/c++/16/bits/string_view.tcc:
+/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
+
+/usr/include/c++/16/cassert:
 
 /usr/include/c++/16/bits/unordered_set.h:
 
@@ -3566,6 +3578,10 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h:
+
+/usr/include/c++/16/ext/atomicity.h:
+
+/usr/include/c++/16/bits/string_view.tcc:
 
 /usr/lib/linux/uapi/x86/asm/posix_types_64.h:
 
@@ -3576,6 +3592,10 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
 /usr/include/wchar.h:
+
+/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargetsPrecheck.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtpreprocessorsupport.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake:
 
@@ -3687,9 +3707,9 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 
 /usr/include/c++/16/bits/stl_function.h:
 
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
-
 /usr/include/c++/16/bits/stl_relops.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
 
 /usr/include/c++/16/bits/stl_iterator_base_types.h:
 
@@ -3727,13 +3747,13 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h:
 
-/usr/include/c++/16/climits:
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
+/usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake:
 
-/usr/include/c++/16/bits/atomic_base.h:
+/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h:
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
@@ -3760,10 +3780,6 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsDependencies.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h:
-
-/usr/include/x86_64-linux-gnu/bits/waitflags.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6/QtPublicExternalProjectHelpers.cmake:
 
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
@@ -3822,12 +3838,6 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20type_traits.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsysinfo.h:
 
@@ -3957,6 +3967,10 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata_impl.h:
 
+/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargets.cmake:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h:
+
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringalgorithms.h:
@@ -4026,10 +4040,6 @@ tm_platform_autogen/36A7VMLXJR/moc_dbus_service.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtpreprocessorsupport.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargetsPrecheck.cmake:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h:
 
@@ -4230,7 +4240,3 @@ tm_platform_autogen/PRMOGMWJPH/moc_update_checker.cpp:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusMacros.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargets-none.cmake:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h:
-
-/usr/lib/x86_64-linux-gnu/cmake/Qt6DBus/Qt6DBusTargets.cmake:

@@ -134,10 +134,24 @@ CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.cpp -o CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.s
 
+CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o: CMakeFiles/tm_platform.dir/flags.make
+CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp
+CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o: CMakeFiles/tm_platform.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o -MF CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o.d -o CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp
+
+CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp > CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.i
+
+CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.cpp -o CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.s
+
 CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o: CMakeFiles/tm_platform.dir/flags.make
 CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.cpp
 CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o: CMakeFiles/tm_platform.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o -MF CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o.d -o CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/update_checker.cpp
 
 CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.i: cmake_force
@@ -154,6 +168,7 @@ tm_platform_OBJECTS = \
 "CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o" \
 "CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o" \
 "CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o" \
+"CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o" \
 "CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o"
 
 # External object files for target tm_platform
@@ -163,10 +178,11 @@ libtm_platform.a: CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilatio
 libtm_platform.a: CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o
 libtm_platform.a: CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o
 libtm_platform.a: CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o
+libtm_platform.a: CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o
 libtm_platform.a: CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o
 libtm_platform.a: CMakeFiles/tm_platform.dir/build.make
 libtm_platform.a: CMakeFiles/tm_platform.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libtm_platform.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/linux/build-san/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX static library libtm_platform.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/tm_platform.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tm_platform.dir/link.txt --verbose=$(VERBOSE)
 
