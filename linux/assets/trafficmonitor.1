@@ -1,0 +1,29 @@
+.TH TRAFFICMONITOR 1 "December 2026" "TrafficMonitor 1.85.1" "User Commands"
+.SH NAME
+trafficmonitor \- native Linux network speed and hardware monitor
+.SH SYNOPSIS
+.B trafficmonitor
+.SH DESCRIPTION
+.B trafficmonitor
+is a lightweight Qt 6 desktop utility that displays real-time network upload
+and download speeds, CPU and memory utilization, and unprivileged hardware
+temperatures from
+.I /proc
+and
+.IR /sys/class/hwmon .
+.PP
+It provides a translucent always-on-top floating widget, a system tray icon
+(StatusNotifierItem) with adapter, skin, and language selectors, daily traffic
+history persistence, and optional XDG login autostart.
+.SH FILES
+.TP
+.I $XDG_CONFIG_HOME/trafficmonitor/settings.ini
+Per-user UI and network interface settings.
+.TP
+.I $XDG_DATA_HOME/trafficmonitor/history_traffic.dat
+Per-user daily network traffic history log.
+.TP
+.I /usr/share/trafficmonitor/
+System-wide bundled skins and language packs.
+.SH AUTHOR
+TrafficMonitor contributors (https://github.com/zhongyang219/TrafficMonitor).

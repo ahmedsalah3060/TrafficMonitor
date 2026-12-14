@@ -1,0 +1,5 @@
+trafficmonitor (1.85.1) unstable; urgency=medium
+
+  * Initial native Linux Qt 6 release and Debian packaging.
+
+ -- TrafficMonitor Contributors <noreply@github.com>  Mon, 14 Dec 2026 13:45:00 +0200

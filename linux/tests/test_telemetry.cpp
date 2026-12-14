@@ -1,0 +1,170 @@
+#include "telemetry/hwmon_monitor.h"
+#include "telemetry/net_monitor.h"
+#include "telemetry/sys_monitor.h"
+
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+namespace {
+
+void AssertTrue(bool cond, const std::string& msg) {
+    if (!cond) {
+        throw std::runtime_error("ASSERT FAILED: " + msg);
+    }
+}
+
+void AssertNear(double actual, double expected, double eps, const std::string& msg) {
+    if (std::fabs(actual - expected) > eps) {
+        throw std::runtime_error("ASSERT NEAR FAILED: " + msg + " (actual=" +
+                                 std::to_string(actual) + ", expected=" +
+                                 std::to_string(expected) + ")");
+    }
+}
+
+void WriteFile(const std::filesystem::path& path, const std::string& content) {
+    std::filesystem::create_directories(path.parent_path());
+    std::ofstream ofs(path);
+    ofs << content;
+}
+
+void TestNetMonitorParsingAndSpeed() {
+    const std::string sample1 =
+        "Inter-|   Receive                                                |  Transmit\n"
+        " face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n"
+        "    lo: 100000     100    0    0    0     0          0         0   100000     100    0    0    0     0       0          0\n"
+        "  eth0: 500000     500    0    0    0     0          0         0   200000     200    0    0    0     0       0          0\n"
+        " wlan0: 100000     100    0    0    0     0          0         0    50000      50    0    0    0     0       0          0\n";
+
+    const std::string sample2 =
+        "Inter-|   Receive                                                |  Transmit\n"
+        " face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n"
+        "    lo: 999999     999    0    0    0     0          0         0   999999     999    0    0    0     0       0          0\n"
+        "  eth0: 520480     520    0    0    0     0          0         0   210240     210    0    0    0     0       0          0\n"
+        " wlan0: 110240     110    0    0    0     0          0         0    55120      55    0    0    0     0       0          0\n";
+
+    const auto c1 = tm_linux::NetMonitor::ParseProcNetDev(sample1);
+    AssertTrue(c1.size() == 3, "expected 3 interfaces");
+    AssertTrue(c1[0].name == "lo" && c1[0].is_loopback, "lo must be flagged loopback");
+    AssertTrue(c1[1].name == "eth0" && c1[1].rx_bytes == 500000 && c1[1].tx_bytes == 200000,
+               "eth0 counters mismatch");
+
+    tm_linux::NetMonitor mon;
+    const auto s1 = mon.UpdateFromCounters(c1, 1.0, "auto");
+    AssertNear(s1.rx_bytes_per_sec, 0.0, 1e-6, "first sample rx speed must be 0");
+    AssertNear(s1.tx_bytes_per_sec, 0.0, 1e-6, "first sample tx speed must be 0");
+
+    const auto c2 = tm_linux::NetMonitor::ParseProcNetDev(sample2);
+    const auto s2 = mon.UpdateFromCounters(c2, 2.0, "auto");
+    // eth0 delta: rx=20480, tx=10240; wlan0 delta: rx=10240, tx=5120; lo excluded.
+    AssertTrue(s2.delta_rx_bytes == 30720, "aggregate delta_rx mismatch");
+    AssertTrue(s2.delta_tx_bytes == 15360, "aggregate delta_tx mismatch");
+    AssertNear(s2.rx_bytes_per_sec, 15360.0, 1e-6, "aggregate rx/s mismatch");
+    AssertNear(s2.tx_bytes_per_sec, 7680.0, 1e-6, "aggregate tx/s mismatch");
+
+    // Specific interface mode
+    tm_linux::NetMonitor mon_eth0;
+    mon_eth0.UpdateFromCounters(c1, 1.0, "eth0");
+    const auto s_eth = mon_eth0.UpdateFromCounters(c2, 1.0, "eth0");
+    AssertNear(s_eth.rx_bytes_per_sec, 20480.0, 1e-6, "eth0 rx/s mismatch");
+    AssertNear(s_eth.tx_bytes_per_sec, 10240.0, 1e-6, "eth0 tx/s mismatch");
+}
+
+void TestSysMonitorParsing() {
+    const auto cpu1 = tm_linux::SysMonitor::ParseProcStat(
+        "cpu  1000 0 500 8500 0 0 0 0 0 0\ncpu0 500 0 250 4250 0 0 0 0 0 0\n");
+    const auto cpu2 = tm_linux::SysMonitor::ParseProcStat(
+        "cpu  1200 0 600 9200 0 0 0 0 0 0\n");
+    // total delta = 1000, busy delta = 300 => 30%
+    AssertNear(tm_linux::SysMonitor::ComputeCpuPercent(cpu1, cpu2), 30.0, 1e-6,
+               "CPU usage percent mismatch");
+
+    const auto mem = tm_linux::SysMonitor::ParseProcMeminfo(
+        "MemTotal:       16000000 kB\n"
+        "MemFree:         2000000 kB\n"
+        "MemAvailable:    4000000 kB\n");
+    AssertTrue(mem.valid, "meminfo must be valid");
+    AssertTrue(mem.used_kib == 12000000, "used_kib mismatch");
+    AssertNear(mem.usage_percent, 75.0, 1e-6, "memory usage percent mismatch");
+
+    const double mhz = tm_linux::SysMonitor::ParseProcCpuinfoMhz(
+        "processor\t: 0\ncpu MHz\t\t: 2400.000\n\nprocessor\t: 1\ncpu MHz\t\t: 3600.000\n");
+    AssertNear(mhz, 3000.0, 1e-6, "average CPU MHz mismatch");
+
+    const auto d1 = tm_linux::SysMonitor::ParseProcDiskstats(
+        "   8       0 sda 10 0 100 50 20 0 200 80 0 1000 130\n"
+        "   8       1 sda1 10 0 100 50 20 0 200 80 0 9999 130\n"
+        " 259       0 nvme0n1 10 0 100 50 20 0 200 80 0 500 130\n"
+        " 259       1 nvme0n1p1 10 0 100 50 20 0 200 80 0 8888 130\n");
+    const auto d2 = tm_linux::SysMonitor::ParseProcDiskstats(
+        "   8       0 sda 10 0 100 50 20 0 200 80 0 1250 130\n"
+        " 259       0 nvme0n1 10 0 100 50 20 0 200 80 0 750 130\n");
+    // delta = (1250-1000) + (750-500) = 500ms over 1.0s => 50%
+    AssertTrue(d1.io_time_ms == 1500, "diskstats must exclude partitions");
+    AssertNear(tm_linux::SysMonitor::ComputeDiskPercent(d1, d2, 1.0), 50.0, 1e-6,
+               "disk usage percent mismatch");
+}
+
+void TestHwmonSyntheticFixtures() {
+    namespace fs = std::filesystem;
+    const fs::path root = fs::temp_directory_path() / "tm_test_hwmon_fixture";
+    std::error_code ec;
+    fs::remove_all(root, ec);
+
+    WriteFile(root / "hwmon0" / "name", "coretemp\n");
+    WriteFile(root / "hwmon0" / "temp1_label", "Package id 0\n");
+    WriteFile(root / "hwmon0" / "temp1_input", "52500\n");
+
+    WriteFile(root / "hwmon1" / "name", "amdgpu\n");
+    WriteFile(root / "hwmon1" / "temp1_label", "edge\n");
+    WriteFile(root / "hwmon1" / "temp1_input", "61000\n");
+
+    WriteFile(root / "hwmon2" / "name", "nvme\n");
+    WriteFile(root / "hwmon2" / "temp1_label", "Composite\n");
+    WriteFile(root / "hwmon2" / "temp1_input", "43200\n");
+
+    WriteFile(root / "hwmon3" / "name", "acpitz\n");
+    WriteFile(root / "hwmon3" / "temp1_input", "38000\n");
+
+    tm_linux::HwmonMonitor hwmon(root.string(), /*enable_nvml=*/false);
+    const auto sample = hwmon.Sample();
+
+    AssertTrue(sample.all_temps.size() == 4, "expected 4 synthetic hwmon readings");
+    AssertTrue(sample.cpu_temp_c.has_value(), "expected cpu_temp_c");
+    AssertNear(*sample.cpu_temp_c, 52.5, 1e-6, "cpu temp mismatch");
+    AssertTrue(sample.gpu_temp_c.has_value(), "expected gpu_temp_c");
+    AssertNear(*sample.gpu_temp_c, 61.0, 1e-6, "gpu temp mismatch");
+    AssertTrue(sample.hdd_temp_c.has_value(), "expected hdd_temp_c");
+    AssertNear(*sample.hdd_temp_c, 43.2, 1e-6, "hdd temp mismatch");
+    AssertTrue(sample.mainboard_temp_c.has_value(), "expected mainboard_temp_c");
+    AssertNear(*sample.mainboard_temp_c, 38.0, 1e-6, "mainboard temp mismatch");
+
+    fs::remove_all(root, ec);
+}
+
+void TestLiveProcReadSmoke() {
+    tm_linux::NetMonitor net;
+    (void)net.Sample(1.0, "auto");
+    tm_linux::SysMonitor sys;
+    const auto s = sys.Sample(1.0);
+    AssertTrue(s.memory.valid && s.memory.total_kib > 0, "live /proc/meminfo read failed");
+}
+
+}  // namespace
+
+int main() {
+    try {
+        TestNetMonitorParsingAndSpeed();
+        TestSysMonitorParsing();
+        TestHwmonSyntheticFixtures();
+        TestLiveProcReadSmoke();
+        std::cout << "All telemetry tests passed!\n";
+        return 0;
+    } catch (const std::exception& ex) {
+        std::cerr << ex.what() << "\n";
+        return 1;
+    }
+}
