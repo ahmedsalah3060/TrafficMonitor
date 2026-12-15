@@ -199,6 +199,11 @@ PYEOF
 
 strip_bundled_rpaths
 
+# Ensure the real binary has literal DT_RPATH='$ORIGIN/../lib' (single '$', not '$$ORIGIN').
+if command -v patchelf >/dev/null 2>&1; then
+    patchelf --force-rpath --set-rpath '$ORIGIN/../lib' "${REAL_BIN}"
+fi
+
 # Expose /usr/bin/trafficmonitor as a relative symlink to the real binary.
 # The binary has DT_RPATH=$ORIGIN/../lib and qt.conf next to it, so it resolves
 # bundled libraries and Qt plugins cleanly without polluting LD_LIBRARY_PATH
@@ -207,4 +212,36 @@ ln -s ../lib/trafficmonitor/bin/trafficmonitor "${LAUNCHER}"
 
 BUNDLED_COUNT=$(find "${BUNDLE_LIB}" -maxdepth 1 -type f | wc -l)
 BUNDLE_SIZE=$(du -sh "${BUNDLE_ROOT}" | awk '{print $1}')
-echo "Bundled ${BUNDLED_COUNT} shared libraries into ${BUNDLE_LIB} (total bundle: ${BUNDLE_SIZE})"
+
+# Detect the highest GLIBC symbol version required by the binary or any bundled library.
+MAX_GLIBC="2.35"
+if command -v objdump >/dev/null 2>&1; then
+    DETECTED_GLIBC=$(
+        find "${BUNDLE_ROOT}" "${STAGE_DIR}/usr/lib" -type f \( -path "${REAL_BIN}" -o -name '*.so*' \) -print0 2>/dev/null \
+        | xargs -0 -r objdump -T 2>/dev/null \
+        | grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' \
+        | sed 's/^GLIBC_//' \
+        | sort -Vu \
+        | tail -n 1 || true
+    )
+    if [[ -n "${DETECTED_GLIBC}" ]]; then
+        MAX_GLIBC=$(printf '%s\n%s\n' "2.35" "${DETECTED_GLIBC}" | sort -V | tail -n 1)
+    fi
+fi
+
+# Record the actual minimum libc6 version in debian/trafficmonitor.substvars so the
+# resulting .deb never advertises libc6 (>= 2.35) when built on a newer GLIBC host.
+SUBSTVARS_FILE="$(dirname "${STAGE_DIR}")/trafficmonitor.substvars"
+if [[ -d "$(dirname "${SUBSTVARS_FILE}")" ]]; then
+    touch "${SUBSTVARS_FILE}"
+    grep -v '^tm:LibcDep=' "${SUBSTVARS_FILE}" > "${SUBSTVARS_FILE}.tmp" || true
+    echo "tm:LibcDep=libc6 (>= ${MAX_GLIBC})" >> "${SUBSTVARS_FILE}.tmp"
+    mv "${SUBSTVARS_FILE}.tmp" "${SUBSTVARS_FILE}"
+fi
+
+echo "Bundled ${BUNDLED_COUNT} shared libraries into ${BUNDLE_LIB} (total bundle: ${BUNDLE_SIZE}, min GLIBC: ${MAX_GLIBC})"
+if [[ "${MAX_GLIBC}" != "2.35" ]]; then
+    echo "WARNING: This .deb requires GLIBC >= ${MAX_GLIBC} (inherited from this build host)." >&2
+    echo "WARNING: It will NOT run on Linux Mint 21/22, Ubuntu 22.04/24.04, or Debian 12/13." >&2
+    echo "WARNING: Use linux/scripts/build_universal_deb.sh (Ubuntu 22.04) or GitHub Actions for a universal GLIBC 2.35 .deb." >&2
+fi

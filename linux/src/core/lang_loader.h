@@ -1,6 +1,8 @@
 #pragma once
 
+#ifndef Q_MOC_RUN
 #include <filesystem>
+#endif
 #include <map>
 #include <string>
 

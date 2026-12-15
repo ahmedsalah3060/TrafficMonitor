@@ -42,6 +42,7 @@ jobs:
             dpkg-dev \
             patchelf \
             qt6-base-dev \
+            libgl-dev \
             libx11-dev \
             libtinyxml2-dev \
             lintian \
@@ -75,6 +76,14 @@ jobs:
           dpkg-deb --ctrl-tarfile "$DEB_FILE" | tar -tf - | tee /tmp/ctrl.out
           ! grep -qE '(^|\./)(shlibs|triggers)$' /tmp/ctrl.out
           dpkg-deb -c "$DEB_FILE"
+          if [ "${{ matrix.arch }}" = "amd64" ]; then
+            mkdir -p /tmp/glibc-check
+            dpkg-deb -x "$DEB_FILE" /tmp/glibc-check
+            MAX_GLIBC=$(find /tmp/glibc-check/usr/lib/trafficmonitor -type f \( -name trafficmonitor -o -name '*.so*' \) -print0 | xargs -0 -r objdump -T 2>/dev/null | grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' | sed 's/^GLIBC_//' | sort -Vu | tail -n 1 || true)
+            echo "Max required GLIBC (amd64): ${MAX_GLIBC}"
+            test "$(printf '%s\n%s\n' '2.35' "${MAX_GLIBC:-2.35}" | sort -V | tail -n 1)" = "2.35"
+            rm -rf /tmp/glibc-check
+          fi
           lintian --fail-on error "$DEB_FILE"
 
       - name: Clean-room install, checksec, xvfb smoke test, and purge
@@ -100,6 +109,7 @@ jobs:
 
       - name: Stage release artifacts and checksums
         run: |
+          rm -rf dist
           mkdir -p dist
           cp ../trafficmonitor_*_${{ matrix.arch }}.deb dist/
           (cd dist && sha256sum trafficmonitor_*_${{ matrix.arch }}.deb > SHA256SUMS-${{ matrix.arch }}.txt)

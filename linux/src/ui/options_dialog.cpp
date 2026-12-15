@@ -929,7 +929,16 @@ QWidget* OptionsDialog::BuildAlertsHotkeysTab() {
     auto* hform = new QFormLayout(hk_box);
     auto make_hk = [&](const std::string& seq) {
         auto* edit = new QKeySequenceEdit(QKeySequence(QString::fromStdString(seq)), hk_box);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
         edit->setMaximumSequenceLength(1);
+#else
+        QObject::connect(edit, &QKeySequenceEdit::keySequenceChanged, edit,
+                         [edit](const QKeySequence& ks) {
+                             if (ks.count() > 1) {
+                                 edit->setKeySequence(QKeySequence(ks[0]));
+                             }
+                         });
+#endif
         return edit;
     };
     hk_toggle_floating_ = make_hk(working_config_.hotkey_toggle_floating);

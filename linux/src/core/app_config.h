@@ -3,7 +3,9 @@
 #include "core/skin_loader.h"
 
 #include <cstdint>
+#ifndef Q_MOC_RUN
 #include <filesystem>
+#endif
 #include <map>
 #include <string>
 #include <vector>

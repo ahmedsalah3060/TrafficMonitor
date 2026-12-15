@@ -60,7 +60,14 @@ target_include_directories(tm_telemetry PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(tm_telemetry PUBLIC tm_build_options ${CMAKE_DL_LIBS})
 
 # Phase 2: Core Library (XDG Paths, Skins, Languages, History, URL Guard)
-find_package(tinyxml2 REQUIRED)
+find_package(tinyxml2 CONFIG QUIET)
+if(TARGET tinyxml2::tinyxml2)
+    set(TM_TINYXML2_TARGET tinyxml2::tinyxml2)
+else()
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(TINYXML2 REQUIRED IMPORTED_TARGET tinyxml2)
+    set(TM_TINYXML2_TARGET PkgConfig::TINYXML2)
+endif()
 
 add_library(tm_core STATIC
     src/core/paths.cpp
@@ -76,7 +83,7 @@ target_include_directories(tm_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-target_link_libraries(tm_core PUBLIC tm_build_options tinyxml2::tinyxml2 ${CMAKE_DL_LIBS})
+target_link_libraries(tm_core PUBLIC tm_build_options ${TM_TINYXML2_TARGET} ${CMAKE_DL_LIBS})
 
 # Phase P5: Built-in Native Linux Plugins
 include(GNUInstallDirs)
@@ -152,10 +159,11 @@ if(TM_BUILD_UI)
         tm_build_options
     )
     if(TM_BUNDLE_RPATH)
-        target_link_options(trafficmonitor PRIVATE
-            "-Wl,--disable-new-dtags"
-            "-Wl,-rpath,\$ORIGIN/../lib"
+        set_target_properties(trafficmonitor PROPERTIES
+            INSTALL_RPATH "\$ORIGIN/../lib"
+            BUILD_WITH_INSTALL_RPATH TRUE
         )
+        target_link_options(trafficmonitor PRIVATE "-Wl,--disable-new-dtags")
     endif()
 
     include(GNUInstallDirs)

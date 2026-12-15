@@ -2,7 +2,9 @@
 
 #include "tm_plugin_api.h"
 
+#ifndef Q_MOC_RUN
 #include <filesystem>
+#endif
 #include <string>
 #include <vector>
 

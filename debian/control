@@ -7,6 +7,7 @@ Build-Depends:
  cmake,
  pkgconf | pkg-config,
  qt6-base-dev,
+ libgl-dev,
  libx11-dev,
  libtinyxml2-dev
 Standards-Version: 4.7.0
@@ -16,7 +17,7 @@ Rules-Requires-Root: no
 Package: trafficmonitor
 Architecture: any
 Depends:
- libc6 (>= 2.35),
+ ${tm:LibcDep},
  libstdc++6,
  libgcc-s1,
  libx11-6,
