@@ -7,3 +7,20 @@ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
 
 override_dh_auto_configure:
 	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+
+override_dh_auto_install:
+	dh_auto_install
+	bash linux/scripts/bundle_offline_deps.sh debian/trafficmonitor
+
+override_dh_shlibdeps:
+	# Self-contained offline bundle: Qt6, tinyxml2, and transitive libs are packaged inside /usr/lib/trafficmonitor/lib
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 0755 debian/trafficmonitor/usr/lib/trafficmonitor/runtime/ld-linux-x86-64.so.2
+
+override_dh_dwz:
+	# Skip dwz on bundled third-party libraries
+
+override_dh_strip:
+	dh_strip --exclude=/usr/lib/trafficmonitor/lib --exclude=/usr/lib/trafficmonitor/runtime --exclude=/usr/lib/trafficmonitor/qt6

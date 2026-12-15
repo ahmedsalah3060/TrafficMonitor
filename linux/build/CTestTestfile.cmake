@@ -5,10 +5,10 @@
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
 add_test(telemetry_unit_tests "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_telemetry")
-set_tests_properties(telemetry_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;177;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
+set_tests_properties(telemetry_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;179;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
 add_test(core_unit_tests "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_core")
-set_tests_properties(core_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;183;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
+set_tests_properties(core_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;185;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
 add_test(platform_unit_tests "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_platform")
-set_tests_properties(platform_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;188;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
+set_tests_properties(platform_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;190;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
 add_test(plugin_unit_tests "/home/mr_hacker/Downloads/TrafficMonitor/linux/build/test_plugins")
-set_tests_properties(plugin_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;204;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")
+set_tests_properties(plugin_unit_tests PROPERTIES  _BACKTRACE_TRIPLES "/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;206;add_test;/home/mr_hacker/Downloads/TrafficMonitor/linux/CMakeLists.txt;0;")

@@ -51,6 +51,7 @@ endif()
 add_library(tm_telemetry STATIC
     src/telemetry/net_monitor.cpp
     src/telemetry/net_details.cpp
+    src/telemetry/process_net_monitor.cpp
     src/telemetry/sys_monitor.cpp
     src/telemetry/hwmon_monitor.cpp
 )
@@ -134,6 +135,7 @@ if(TM_BUILD_UI)
         src/ui/icon_select_dialog.cpp
         src/ui/options_dialog.cpp
         src/ui/connection_details_dialog.cpp
+        src/ui/process_traffic_dialog.cpp
         src/ui/history_dialog.cpp
         src/ui/tray_controller.cpp
         src/ui/main.cpp

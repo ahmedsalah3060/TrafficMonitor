@@ -482,6 +482,7 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/QPixmap \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint \
@@ -522,6 +523,10 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
+ /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_process_traffic_dialog.cpp \
+ /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/../../../linux/src/ui/process_traffic_dialog.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLineEdit \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlineedit.h \
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_skin_dialog.cpp \
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/../../../linux/src/ui/skin_dialog.h \
  /home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/trafficmonitor_autogen/YPKJ5OE7LN/moc_taskbar_window.cpp \
@@ -578,6 +583,8 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qelapsedtimer.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMenu \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmenu.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QPointer \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSystemTrayIcon \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsystemtrayicon.h \
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslError

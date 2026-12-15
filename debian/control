@@ -15,7 +15,7 @@ Rules-Requires-Root: no
 
 Package: trafficmonitor
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
+Depends: libx11-6, ${misc:Depends}
 Description: Native Linux network speed and hardware monitor
  TrafficMonitor is a lightweight desktop utility that displays real-time
  network upload and download speeds, CPU and memory usage, and unprivileged

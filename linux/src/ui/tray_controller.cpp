@@ -92,6 +92,9 @@ TrayController::TrayController(const AppPaths& paths,
     window_.ApplyConfig(config_);
     taskbar_window_.ApplyConfig(config_);
     taskbar_window_.SetLanguage(current_lang_);
+    if (process_dialog_) {
+        process_dialog_->UpdateConfig(config_);
+    }
 
     if (config_.has_window_pos) {
         window_.move(config_.window_x, config_.window_y);
@@ -334,6 +337,9 @@ void TrayController::ApplyConfig(const AppConfig& new_config) {
     window_.ApplyConfig(config_);
     taskbar_window_.ApplyConfig(config_);
     taskbar_window_.SetLanguage(current_lang_);
+    if (process_dialog_) {
+        process_dialog_->UpdateConfig(config_);
+    }
     RefreshTrayIcon();
 
     for (const auto& p : plugin_manager_.ListPlugins()) {
@@ -422,6 +428,8 @@ void TrayController::OnTick() {
 
     MonitorSnapshot snap;
     snap.net = net_monitor_.Sample(dt_sec, config_.interface_name);
+    snap.process_net = process_net_monitor_.Sample(dt_sec);
+    last_process_snap_ = snap.process_net;
     snap.sys = sys_monitor_.Sample(dt_sec);
     snap.hw = hwmon_monitor_.Sample();
 
@@ -452,6 +460,9 @@ void TrayController::OnTick() {
 
     window_.UpdateSnapshot(snap);
     taskbar_window_.UpdateSnapshot(snap);
+    if (process_dialog_ && process_dialog_->isVisible()) {
+        process_dialog_->UpdateSnapshot(snap.process_net);
+    }
 
     const QString up_str = FloatingWindow::FormatSpeed(
         snap.net.tx_bytes_per_sec, config_.unit_mode, config_.short_unit, false,
@@ -467,6 +478,26 @@ void TrayController::OnTick() {
     dbus_metrics[QStringLiteral("mem_percent")] = snap.sys.memory.usage_percent;
     dbus_metrics[QStringLiteral("today_text")] =
         FloatingWindow::FormatTrafficKib(snap.today_total_kib);
+    if (snap.process_net.has_active_app) {
+        const QString app_dn = FloatingWindow::FormatSpeed(
+            snap.process_net.top_app.rx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+            false, config_.separate_value_unit_with_space);
+        const QString app_up = FloatingWindow::FormatSpeed(
+            snap.process_net.top_app.tx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+            false, config_.separate_value_unit_with_space);
+        dbus_metrics[QStringLiteral("top_app_name")] =
+            QString::fromStdString(snap.process_net.top_app.app_name);
+        dbus_metrics[QStringLiteral("top_app_rx_bps")] = snap.process_net.top_app.rx_bytes_per_sec;
+        dbus_metrics[QStringLiteral("top_app_tx_bps")] = snap.process_net.top_app.tx_bytes_per_sec;
+        dbus_metrics[QStringLiteral("top_app_text")] =
+            QString("%1 (↓ %2 ↑ %3)")
+                .arg(QString::fromStdString(snap.process_net.top_app.app_name), app_dn, app_up);
+    } else {
+        dbus_metrics[QStringLiteral("top_app_name")] = QString();
+        dbus_metrics[QStringLiteral("top_app_rx_bps")] = 0.0;
+        dbus_metrics[QStringLiteral("top_app_tx_bps")] = 0.0;
+        dbus_metrics[QStringLiteral("top_app_text")] = QStringLiteral("Idle");
+    }
     if (snap.hw.cpu_temp_c.has_value()) {
         dbus_metrics[QStringLiteral("cpu_temp_c")] = *snap.hw.cpu_temp_c;
     }
@@ -620,10 +651,14 @@ void TrayController::RebuildMenu() {
         RebuildMenu();
     });
 
-    // 2. Connection Details
+    // 2. Connection Details & App Network Usage
     auto* details_action = menu_.addAction(tr("TXT_CONNECTION_DETAILS", "Connection &Details"));
     connect(details_action, &QAction::triggered, this,
             &TrayController::ShowConnectionDetailsDialog);
+
+    auto* app_usage_action = menu_.addAction(QStringLiteral("App &Network Usage..."));
+    connect(app_usage_action, &QAction::triggered, this,
+            &TrayController::ShowProcessTrafficDialog);
 
     menu_.addSeparator();
 
@@ -892,6 +927,34 @@ void TrayController::ShowConnectionDetailsDialog() {
     ConnectionDetailsDialog dlg(config_.interface_name, current_lang_, start_epoch_sec_,
                                 session_rx_bytes_, session_tx_bytes_, &window_);
     dlg.exec();
+}
+
+void TrayController::ShowProcessTrafficDialog() {
+    if (!process_dialog_) {
+        process_dialog_ = new ProcessTrafficDialog(
+            config_, current_lang_, process_net_monitor_.IncludeLoopback(), nullptr);
+        process_dialog_->setAttribute(Qt::WA_DeleteOnClose);
+        connect(process_dialog_, &ProcessTrafficDialog::resetTotalsRequested, this, [this]() {
+            process_net_monitor_.ResetTotals();
+            last_process_snap_ = process_net_monitor_.Sample(1.0);
+            if (process_dialog_) {
+                process_dialog_->UpdateSnapshot(last_process_snap_);
+            }
+        });
+        connect(process_dialog_, &ProcessTrafficDialog::includeLoopbackChanged, this,
+                [this](bool include) {
+                    process_net_monitor_.SetIncludeLoopback(include);
+                    last_process_snap_ = process_net_monitor_.Sample(1.0);
+                    if (process_dialog_) {
+                        process_dialog_->UpdateSnapshot(last_process_snap_);
+                    }
+                });
+    }
+    process_dialog_->UpdateConfig(config_);
+    process_dialog_->UpdateSnapshot(last_process_snap_);
+    process_dialog_->show();
+    process_dialog_->raise();
+    process_dialog_->activateWindow();
 }
 
 void TrayController::CheckForUpdates(bool user_initiated) {

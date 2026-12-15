@@ -5,6 +5,7 @@
 #include "core/skin_loader.h"
 #include "telemetry/hwmon_monitor.h"
 #include "telemetry/net_monitor.h"
+#include "telemetry/process_net_monitor.h"
 #include "telemetry/sys_monitor.h"
 
 #include <QPixmap>
@@ -26,6 +27,7 @@ struct PluginItemSnapshot {
 
 struct MonitorSnapshot {
     NetSpeedSample net;
+    ProcessTrafficSnapshot process_net;
     SystemSample sys;
     HardwareSample hw;
     uint64_t today_total_kib = 0;

@@ -17,6 +17,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o.d"
   "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o"
   "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o.d"
+  "CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o"
+  "CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o.d"
   "CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o"
   "CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o.d"
   "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o"

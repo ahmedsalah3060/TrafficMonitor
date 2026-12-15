@@ -1,6 +1,7 @@
 #include "telemetry/hwmon_monitor.h"
 #include "telemetry/net_details.h"
 #include "telemetry/net_monitor.h"
+#include "telemetry/process_net_monitor.h"
 #include "telemetry/sys_monitor.h"
 
 #include <cmath>
@@ -187,6 +188,71 @@ void TestNetDetailsParsing() {
     fs::remove_all(root, ec);
 }
 
+void TestProcessNetMonitorAggregationAndDeltas() {
+    uint64_t parsed_inode = 0;
+    AssertTrue(tm_linux::ProcessNetMonitor::ParseSocketInodeLink("socket:[98765]", parsed_inode) &&
+                   parsed_inode == 98765,
+               "ParseSocketInodeLink valid socket failed");
+    AssertTrue(!tm_linux::ProcessNetMonitor::ParseSocketInodeLink("pipe:[123]", parsed_inode),
+               "ParseSocketInodeLink should reject pipe");
+    AssertTrue(!tm_linux::ProcessNetMonitor::ParseSocketInodeLink("socket:[abc]", parsed_inode),
+               "ParseSocketInodeLink should reject non-digits");
+
+    tm_linux::ProcessNetMonitor mon(/*include_loopback=*/false);
+    std::unordered_map<uint64_t, tm_linux::SocketOwner> owners = {
+        {101, {1001, "chrome"}},
+        {102, {1002, "chrome"}},
+        {201, {2001, "slack"}},
+        {301, {3001, "local-ipc"}},
+    };
+
+    // Baseline tick: speeds must be 0, totals 0, loopback excluded.
+    std::vector<tm_linux::SocketTrafficRecord> tick1 = {
+        {101, 1000, 10000, 2000, false},
+        {102, 1000, 5000, 1000, false},
+        {201, 1000, 8000, 4000, false},
+        {301, 1000, 999999, 999999, true},
+    };
+    const auto s1 = mon.UpdateFromSockets(tick1, owners, 1.0);
+    AssertTrue(!s1.has_active_app, "first sample must not report active app");
+    AssertTrue(s1.apps.size() == 2, "loopback app must be filtered out");
+
+    // Second tick (2 seconds elapsed):
+    // chrome: socket 101 +4000 rx / +1000 tx, socket 102 +2000 rx / +1000 tx => 6000 rx, 2000 tx => 3000 B/s rx, 1000 B/s tx
+    // slack:  socket 201 +1000 rx / +500 tx => 500 B/s rx, 250 B/s tx
+    // brand new socket 401 owned by curl: 2000 rx / 400 tx => counted as delta!
+    owners[401] = {4001, "curl"};
+    std::vector<tm_linux::SocketTrafficRecord> tick2 = {
+        {101, 1000, 14000, 3000, false},
+        {102, 1000, 7000, 2000, false},
+        {201, 1000, 9000, 4500, false},
+        {401, 1000, 2000, 400, false},
+        {301, 1000, 1999999, 1999999, true},
+    };
+    const auto s2 = mon.UpdateFromSockets(tick2, owners, 2.0);
+    AssertTrue(s2.has_active_app, "second sample should have active top app");
+    AssertTrue(s2.top_app.app_name == "chrome", "chrome should be top active app");
+    AssertNear(s2.top_app.rx_bytes_per_sec, 3000.0, 1e-6, "chrome rx/s mismatch");
+    AssertNear(s2.top_app.tx_bytes_per_sec, 1000.0, 1e-6, "chrome tx/s mismatch");
+    AssertTrue(s2.top_app.total_rx_bytes == 6000 && s2.top_app.total_tx_bytes == 2000,
+               "chrome cumulative totals mismatch");
+    AssertTrue(s2.top_app.active_connections == 2, "chrome active connections mismatch");
+    AssertTrue(s2.top_app.pids.size() == 2, "chrome pid aggregation mismatch");
+
+    // Verify ResetTotals clears cumulative bytes while keeping baselines.
+    mon.ResetTotals();
+    const auto s3 = mon.UpdateFromSockets(tick2, owners, 1.0);
+    AssertTrue(!s3.has_active_app, "unchanged counters should report no active app");
+    for (const auto& a : s3.apps) {
+        AssertTrue(a.total_rx_bytes == 0 && a.total_tx_bytes == 0,
+                   "ResetTotals must zero cumulative totals");
+    }
+
+    // Smoke test live NETLINK_SOCK_DIAG sampling (must not crash without root).
+    tm_linux::ProcessNetMonitor live_mon;
+    (void)live_mon.Sample(1.0);
+}
+
 }  // namespace
 
 int main() {
@@ -196,6 +262,7 @@ int main() {
         TestHwmonSyntheticFixtures();
         TestLiveProcReadSmoke();
         TestNetDetailsParsing();
+        TestProcessNetMonitorAggregationAndDeltas();
         std::cout << "All telemetry tests passed!\n";
         return 0;
     } catch (const std::exception& ex) {

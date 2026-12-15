@@ -10,6 +10,7 @@ trafficmonitor: \
   CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o \
+  CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o \
   CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o \
@@ -153,6 +154,8 @@ CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o:
 CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o:
 
 CMakeFiles/trafficmonitor.dir/src/ui/connection_details_dialog.cpp.o:
+
+CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o:
 
 CMakeFiles/trafficmonitor.dir/src/ui/history_dialog.cpp.o:
 

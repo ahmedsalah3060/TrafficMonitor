@@ -379,6 +379,12 @@
 			null
 		],
 		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.h",
+			"Mu",
+			"YPKJ5OE7LN/moc_process_traffic_dialog.cpp",
+			null
+		],
+		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.h",
 			"Mu",
 			"YPKJ5OE7LN/moc_skin_dialog.cpp",
@@ -505,6 +511,11 @@
 		],
 		[
 			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp",
+			"Mu",
+			null
+		],
+		[
+			"/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.cpp",
 			"Mu",
 			null
 		],

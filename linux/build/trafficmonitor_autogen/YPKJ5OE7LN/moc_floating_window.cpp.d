@@ -5,6 +5,7 @@
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \

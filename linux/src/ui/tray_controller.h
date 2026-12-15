@@ -13,14 +13,17 @@
 #include "platform/hotkey_manager.h"
 #include "telemetry/hwmon_monitor.h"
 #include "telemetry/net_monitor.h"
+#include "telemetry/process_net_monitor.h"
 #include "telemetry/sys_monitor.h"
 #include "ui/autostart.h"
 #include "ui/floating_window.h"
+#include "ui/process_traffic_dialog.h"
 #include "ui/taskbar_window.h"
 
 #include <QElapsedTimer>
 #include <QMenu>
 #include <QObject>
+#include <QPointer>
 #include <QSystemTrayIcon>
 #include <QTimer>
 
@@ -48,6 +51,7 @@ public slots:
     void ShowSkinDialog();
     void ShowIconSelectDialog();
     void ShowConnectionDetailsDialog();
+    void ShowProcessTrafficDialog();
     void ShowHistoryDialog();
     void OpenTaskManager();
     void CheckForUpdates(bool user_initiated = true);
@@ -77,6 +81,8 @@ private:
     AppConfig config_;
 
     NetMonitor net_monitor_;
+    ProcessNetMonitor process_net_monitor_;
+    ProcessTrafficSnapshot last_process_snap_;
     SysMonitor sys_monitor_;
     HwmonMonitor hwmon_monitor_;
     HistoryStore history_store_;
@@ -94,6 +100,7 @@ private:
 
     FloatingWindow window_;
     TaskbarWindow taskbar_window_;
+    QPointer<ProcessTrafficDialog> process_dialog_;
     DbusTelemetryService dbus_service_;
     FullscreenDetector fullscreen_detector_;
     HotkeyManager hotkey_manager_;

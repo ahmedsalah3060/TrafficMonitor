@@ -103,10 +103,24 @@ CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.s"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.cpp -o CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.s
 
+CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/flags.make
+CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.cpp
+CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o -MF CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o.d -o CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.cpp
+
+CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.i"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.cpp > CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.i
+
+CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.s"
+	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.cpp -o CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.s
+
 CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/flags.make
 CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.cpp
 CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o -MF CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o.d -o CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.cpp
 
 CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.i: cmake_force
@@ -120,7 +134,7 @@ CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.s: cmake_force
 CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/flags.make
 CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o: /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.cpp
 CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o: CMakeFiles/tm_telemetry.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o"
 	/usr/bin/x86_64-linux-gnu-g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o -MF CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o.d -o CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o -c /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.cpp
 
 CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.i: cmake_force
@@ -135,6 +149,7 @@ CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.s: cmake_force
 tm_telemetry_OBJECTS = \
 "CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o" \
 "CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o" \
+"CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o" \
 "CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o" \
 "CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o"
 
@@ -143,11 +158,12 @@ tm_telemetry_EXTERNAL_OBJECTS =
 
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o
+libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/build.make
 libtm_telemetry.a: CMakeFiles/tm_telemetry.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libtm_telemetry.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libtm_telemetry.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/tm_telemetry.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tm_telemetry.dir/link.txt --verbose=$(VERBOSE)
 

@@ -1332,6 +1332,30 @@ src/telemetry/net_monitor.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.s
 .PHONY : src/telemetry/net_monitor.cpp.s
 
+src/telemetry/process_net_monitor.o: src/telemetry/process_net_monitor.cpp.o
+.PHONY : src/telemetry/process_net_monitor.o
+
+# target to build an object file
+src/telemetry/process_net_monitor.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o
+.PHONY : src/telemetry/process_net_monitor.cpp.o
+
+src/telemetry/process_net_monitor.i: src/telemetry/process_net_monitor.cpp.i
+.PHONY : src/telemetry/process_net_monitor.i
+
+# target to preprocess a source file
+src/telemetry/process_net_monitor.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.i
+.PHONY : src/telemetry/process_net_monitor.cpp.i
+
+src/telemetry/process_net_monitor.s: src/telemetry/process_net_monitor.cpp.s
+.PHONY : src/telemetry/process_net_monitor.s
+
+# target to generate assembly for a file
+src/telemetry/process_net_monitor.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_telemetry.dir/build.make CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.s
+.PHONY : src/telemetry/process_net_monitor.cpp.s
+
 src/telemetry/sys_monitor.o: src/telemetry/sys_monitor.cpp.o
 .PHONY : src/telemetry/sys_monitor.o
 
@@ -1523,6 +1547,30 @@ src/ui/options_dialog.s: src/ui/options_dialog.cpp.s
 src/ui/options_dialog.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.s
 .PHONY : src/ui/options_dialog.cpp.s
+
+src/ui/process_traffic_dialog.o: src/ui/process_traffic_dialog.cpp.o
+.PHONY : src/ui/process_traffic_dialog.o
+
+# target to build an object file
+src/ui/process_traffic_dialog.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o
+.PHONY : src/ui/process_traffic_dialog.cpp.o
+
+src/ui/process_traffic_dialog.i: src/ui/process_traffic_dialog.cpp.i
+.PHONY : src/ui/process_traffic_dialog.i
+
+# target to preprocess a source file
+src/ui/process_traffic_dialog.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.i
+.PHONY : src/ui/process_traffic_dialog.cpp.i
+
+src/ui/process_traffic_dialog.s: src/ui/process_traffic_dialog.cpp.s
+.PHONY : src/ui/process_traffic_dialog.s
+
+# target to generate assembly for a file
+src/ui/process_traffic_dialog.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.s
+.PHONY : src/ui/process_traffic_dialog.cpp.s
 
 src/ui/skin_dialog.o: src/ui/skin_dialog.cpp.o
 .PHONY : src/ui/skin_dialog.o
@@ -2008,6 +2056,9 @@ help:
 	@echo "... src/telemetry/net_monitor.o"
 	@echo "... src/telemetry/net_monitor.i"
 	@echo "... src/telemetry/net_monitor.s"
+	@echo "... src/telemetry/process_net_monitor.o"
+	@echo "... src/telemetry/process_net_monitor.i"
+	@echo "... src/telemetry/process_net_monitor.s"
 	@echo "... src/telemetry/sys_monitor.o"
 	@echo "... src/telemetry/sys_monitor.i"
 	@echo "... src/telemetry/sys_monitor.s"
@@ -2032,6 +2083,9 @@ help:
 	@echo "... src/ui/options_dialog.o"
 	@echo "... src/ui/options_dialog.i"
 	@echo "... src/ui/options_dialog.s"
+	@echo "... src/ui/process_traffic_dialog.o"
+	@echo "... src/ui/process_traffic_dialog.i"
+	@echo "... src/ui/process_traffic_dialog.s"
 	@echo "... src/ui/skin_dialog.o"
 	@echo "... src/ui/skin_dialog.i"
 	@echo "... src/ui/skin_dialog.s"

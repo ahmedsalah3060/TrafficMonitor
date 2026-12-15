@@ -18,6 +18,7 @@ trafficmonitor_autogen/timestamp: \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.h \
@@ -32,6 +33,8 @@ trafficmonitor_autogen/timestamp: \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.cpp \
+	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.h \
 	/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp \
@@ -356,6 +359,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/QPointer \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
@@ -450,6 +454,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qoverload.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h \
@@ -525,6 +530,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpalette.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpen.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpicture.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h \
@@ -532,7 +538,10 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextcursor.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocument.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextoption.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h \
@@ -563,6 +572,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QFontComboBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QKeySequenceEdit \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLineEdit \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QListWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMenu \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
@@ -585,6 +595,7 @@ trafficmonitor_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qframe.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qkeysequenceedit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlabel.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlineedit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistwidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmenu.h \

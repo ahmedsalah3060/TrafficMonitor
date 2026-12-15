@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.cpp" "CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o" "gcc" "CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.cpp" "CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o" "gcc" "CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.cpp" "CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o" "gcc" "CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.cpp" "CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o" "gcc" "CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.cpp" "CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o" "gcc" "CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o.d"
   )
 

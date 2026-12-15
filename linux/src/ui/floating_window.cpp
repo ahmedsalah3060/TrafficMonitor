@@ -247,6 +247,25 @@ QString FloatingWindow::BuildMonitorTooltip(const MonitorSnapshot& snapshot,
                                                                "Hard Disk Temperature")))
                      .arg(QString::number(*snapshot.hw.hdd_temp_c, 'f', 1));
     }
+    if (snapshot.process_net.has_active_app) {
+        int shown = 0;
+        for (const auto& app : snapshot.process_net.apps) {
+            if (app.TotalBytesPerSec() <= 0.0 || shown >= 3) {
+                break;
+            }
+            const QString app_dn = FormatSpeed(app.rx_bytes_per_sec, config.unit_mode,
+                                               config.short_unit, false,
+                                               config.separate_value_unit_with_space);
+            const QString app_up = FormatSpeed(app.tx_bytes_per_sec, config.unit_mode,
+                                               config.short_unit, false,
+                                               config.separate_value_unit_with_space);
+            const QString prefix =
+                (shown == 0) ? QStringLiteral("Active App: ") : QStringLiteral("  • ");
+            lines << QString("%1%2 (↓ %3  ↑ %4)")
+                         .arg(prefix, QString::fromStdString(app.app_name), app_dn, app_up);
+            ++shown;
+        }
+    }
     return lines.join(QLatin1Char('\n'));
 }
 

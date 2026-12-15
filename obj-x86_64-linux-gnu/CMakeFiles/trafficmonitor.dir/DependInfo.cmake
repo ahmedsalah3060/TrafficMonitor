@@ -16,6 +16,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/icon_select_dialog.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/main.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/options_dialog.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/skin_dialog.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/taskbar_window.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/taskbar_window.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/tray_controller.cpp" "CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o" "gcc" "CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o.d"
