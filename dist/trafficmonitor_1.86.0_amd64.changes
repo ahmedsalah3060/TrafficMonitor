@@ -1,0 +1,36 @@
+Format: 1.8
+Date: Mon, 14 Dec 2026 14:35:00 +0200
+Source: trafficmonitor
+Binary: trafficmonitor trafficmonitor-dbgsym
+Architecture: amd64
+Version: 1.86.0
+Distribution: unstable
+Urgency: medium
+Maintainer: TrafficMonitor Contributors <noreply@github.com>
+Changed-By: TrafficMonitor Contributors <noreply@github.com>
+Description:
+ trafficmonitor - Native Linux network speed and hardware monitor
+Changes:
+ trafficmonitor (1.86.0) unstable; urgency=medium
+ .
+   * Full Windows feature-parity Linux release (Phases P1-P5):
+     - Unified AppConfig INI model and 5-tab Qt 6 Options dialog.
+     - X11 fullscreen auto-hide and global hotkeys with Wayland fallback.
+     - Threshold alerts via org.freedesktop.Notifications, Connection Details,
+       tabbed Historical Traffic graph/table with CSV export, and HTTPS updater.
+     - Docked Taskbar/Panel bar, org.trafficmonitor.Daemon D-Bus service, and
+       XFCE/GNOME/KDE panel applets.
+     - Native C++17 dlopen plugin SDK (tm_plugin_api.h) and built-in battery,
+       local_ip, and demo plugins.
+Checksums-Sha1:
+ ae681b175d2b929a472679eda5c5ee26bb85af05 9549184 trafficmonitor-dbgsym_1.86.0_amd64.deb
+ c4ed248b1547dd1011d153b9de23a78cc420b7e8 10586 trafficmonitor_1.86.0_amd64.buildinfo
+ 1b23197dd15451167ef1828436c69ddf0fa18979 27302388 trafficmonitor_1.86.0_amd64.deb
+Checksums-Sha256:
+ fbcfbd727f1904f036af375ff4865ebe4e84793145e9a43074d5de2fbac08932 9549184 trafficmonitor-dbgsym_1.86.0_amd64.deb
+ d06ad0d98f62c81358bd6c2750d38b8b5fb144cbadf9904bc2b319f5bb818d87 10586 trafficmonitor_1.86.0_amd64.buildinfo
+ 84d7409166dd364f9a37b83a38b0d67f2d9d40c25b9717fc218082d1d6739841 27302388 trafficmonitor_1.86.0_amd64.deb
+Files:
+ 1d4667d4699a7c10b0fcfc267a37112b 9549184 debug optional trafficmonitor-dbgsym_1.86.0_amd64.deb
+ 65d3acc3a842372558474d63ee43253d 10586 utils optional trafficmonitor_1.86.0_amd64.buildinfo
+ aa5db077a5bacef16bdf8adb7715965d 27302388 utils optional trafficmonitor_1.86.0_amd64.deb
