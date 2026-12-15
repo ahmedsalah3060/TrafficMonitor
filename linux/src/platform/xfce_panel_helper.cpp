@@ -258,7 +258,8 @@ std::filesystem::path XfcePanelHelper::EnsureGenmonScript(
 
 bool XfcePanelHelper::EmbedInPanel(const std::filesystem::path& script_path,
                                    int update_period_ms,
-                                   bool single_row) {
+                                   bool single_row,
+                                   const std::string& font_desc) {
     if (!IsXfcePanelAvailable() || script_path.empty()) {
         return false;
     }
@@ -271,6 +272,11 @@ bool XfcePanelHelper::EmbedInPanel(const std::filesystem::path& script_path,
     }
 
     const int period = std::clamp(update_period_ms, 250, 5000);
+    const QString resolved_font =
+        font_desc.empty()
+            ? (single_row ? QStringLiteral("Monospace 9") : QStringLiteral("Monospace 8"))
+            : QString::fromStdString(font_desc);
+
     bool ok = true;
     ok &= SetPluginProp(plugin_id, {}, QStringLiteral("string"), QStringLiteral("genmon"));
     ok &= SetPluginProp(plugin_id, QStringLiteral("command"), QStringLiteral("string"),
@@ -281,8 +287,7 @@ bool XfcePanelHelper::EmbedInPanel(const std::filesystem::path& script_path,
                         single_row ? QStringLiteral("true") : QStringLiteral("false"));
     ok &= SetPluginProp(plugin_id, QStringLiteral("update-period"), QStringLiteral("int"),
                         QString::number(period));
-    ok &= SetPluginProp(plugin_id, QStringLiteral("font"), QStringLiteral("string"),
-                        QStringLiteral("Monospace 8"));
+    ok &= SetPluginProp(plugin_id, QStringLiteral("font"), QStringLiteral("string"), resolved_font);
     ok &= SetPluginProp(plugin_id, QStringLiteral("text"), QStringLiteral("string"),
                         QStringLiteral("(TrafficMonitor)"));
     if (!ok) {
@@ -308,17 +313,24 @@ bool XfcePanelHelper::EmbedInPanel(const std::filesystem::path& script_path,
     return true;
 }
 
-bool XfcePanelHelper::UpdatePanelSettings(int update_period_ms, bool single_row) {
+bool XfcePanelHelper::UpdatePanelSettings(int update_period_ms,
+                                          bool single_row,
+                                          const std::string& font_desc) {
     const int plugin_id = FindInstalledPluginId();
     if (plugin_id < 0) {
         return false;
     }
     const int period = std::clamp(update_period_ms, 250, 5000);
+    const QString resolved_font =
+        font_desc.empty()
+            ? (single_row ? QStringLiteral("Monospace 9") : QStringLiteral("Monospace 8"))
+            : QString::fromStdString(font_desc);
     bool ok = true;
     ok &= SetPluginProp(plugin_id, QStringLiteral("enable-single-row"), QStringLiteral("bool"),
                         single_row ? QStringLiteral("true") : QStringLiteral("false"));
     ok &= SetPluginProp(plugin_id, QStringLiteral("update-period"), QStringLiteral("int"),
                         QString::number(period));
+    ok &= SetPluginProp(plugin_id, QStringLiteral("font"), QStringLiteral("string"), resolved_font);
     return ok;
 }
 

@@ -5658,6 +5658,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: /home/mr_hacker/Down
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
@@ -7178,6 +7179,8 @@ trafficmonitor_autogen/YPKJ5OE7LN/moc_connection_details_dialog.cpp:
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QStandardPaths:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QLocale:
+
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLayout:
 

@@ -65,6 +65,8 @@ private:
 
     void PopulateDoubleClickCombo(QComboBox* combo, DoubleClickAction current) const;
     void PopulateTaskbarItemsList(const std::vector<std::string>& visible_items);
+    void SyncTaskbarListFlow();
+    void UpdateTaskbarPreview();
     void OpenDisplayTextDialog();
     void UpdateColorButton(QPushButton* btn, const RgbColor& color);
     void PickColor(RgbColor& target, QPushButton* btn);
@@ -126,6 +128,9 @@ private:
     QPushButton* taskbar_bg_btn_ = nullptr;
     QPushButton* taskbar_text_btn_ = nullptr;
     QListWidget* taskbar_items_list_ = nullptr;
+    QPushButton* taskbar_move_prev_btn_ = nullptr;
+    QPushButton* taskbar_move_next_btn_ = nullptr;
+    QLabel* taskbar_preview_label_ = nullptr;
 
     // Alerts
     QCheckBox* alert_traffic_cb_ = nullptr;

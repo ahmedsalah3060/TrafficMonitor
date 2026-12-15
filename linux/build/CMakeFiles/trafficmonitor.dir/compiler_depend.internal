@@ -5768,6 +5768,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/dbus_service.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/fullscreen_detector.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/hotkey_manager.h
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/platform/xfce_panel_helper.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h

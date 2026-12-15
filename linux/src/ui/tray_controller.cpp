@@ -222,13 +222,20 @@ void TrayController::SyncTaskbarIntegration() {
         // Native Kali / XFCE panel embedding via xfce4-genmon-plugin
         taskbar_window_.hide();
         if (config_.show_taskbar_window) {
+            std::string font_desc;
+            if (config_.use_custom_font && !config_.font_family.empty()) {
+                const int pt = config_.taskbar_horizontal_arrange
+                                   ? std::clamp(config_.font_size, 8, 13)
+                                   : std::clamp(config_.font_size - 1, 7, 10);
+                font_desc = config_.font_family + " " + std::to_string(pt);
+            }
             const std::string exe_path = QCoreApplication::applicationFilePath().toStdString();
             const auto script = XfcePanelHelper::EnsureGenmonScript(paths_.data_dir, exe_path);
             if (!script.empty() &&
                 XfcePanelHelper::EmbedInPanel(script, config_.monitoring_interval_ms,
-                                              config_.taskbar_horizontal_arrange)) {
+                                              config_.taskbar_horizontal_arrange, font_desc)) {
                 XfcePanelHelper::UpdatePanelSettings(config_.monitoring_interval_ms,
-                                                     config_.taskbar_horizontal_arrange);
+                                                     config_.taskbar_horizontal_arrange, font_desc);
                 return;
             }
             // Fallback to overlay bar if XFCE panel embedding fails

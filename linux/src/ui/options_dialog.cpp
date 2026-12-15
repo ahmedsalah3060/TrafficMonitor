@@ -595,51 +595,179 @@ QWidget* OptionsDialog::BuildTaskbarTab() {
     ggrid->addWidget(taskbar_net_max_spin_, 2, 1);
     vbox->addWidget(graph_box);
 
-    // Visible Items & Order (Windows Display Settings parity)
+    // Visible Items & Order (Windows Display Settings parity + Horizontal Flex Drag-and-Drop)
     auto* items_box = new QGroupBox(
         QString::fromStdString(lang_.GetClean("TXT_DISPLAY_SETTINGS", "Display Settings")), tab);
-    auto* ihbox = new QHBoxLayout(items_box);
+    auto* ivbox = new QVBoxLayout(items_box);
+
+    auto* ihbox = new QHBoxLayout();
     taskbar_items_list_ = new QListWidget(items_box);
     taskbar_items_list_->setMinimumHeight(140);
+    taskbar_items_list_->setDragEnabled(true);
+    taskbar_items_list_->setAcceptDrops(true);
+    taskbar_items_list_->setDropIndicatorShown(true);
+    taskbar_items_list_->setDragDropMode(QAbstractItemView::InternalMove);
+    taskbar_items_list_->setDefaultDropAction(Qt::MoveAction);
+    taskbar_items_list_->setResizeMode(QListView::Adjust);
     PopulateTaskbarItemsList(working_config_.visible_items);
     ihbox->addWidget(taskbar_items_list_, 1);
 
     auto* ibtns = new QVBoxLayout();
-    auto* up_btn = new QPushButton(
+    taskbar_move_prev_btn_ = new QPushButton(
         QString::fromStdString(lang_.GetClean("TXT_MOVE_UP_BUTTON", "Move Up")), items_box);
-    auto* down_btn = new QPushButton(
+    taskbar_move_next_btn_ = new QPushButton(
         QString::fromStdString(lang_.GetClean("TXT_MOVE_DOWN_BUTTON", "Move Down")), items_box);
     auto* def_btn = new QPushButton(
         QString::fromStdString(lang_.GetClean("TXT_RESTORE_DEFAULT_BUTTON", "Restore Default")),
         items_box);
-    connect(up_btn, &QPushButton::clicked, this, [this]() {
+    connect(taskbar_move_prev_btn_, &QPushButton::clicked, this, [this]() {
         const int row = taskbar_items_list_->currentRow();
         if (row > 0) {
             auto* it = taskbar_items_list_->takeItem(row);
             taskbar_items_list_->insertItem(row - 1, it);
             taskbar_items_list_->setCurrentRow(row - 1);
+            UpdateTaskbarPreview();
         }
     });
-    connect(down_btn, &QPushButton::clicked, this, [this]() {
+    connect(taskbar_move_next_btn_, &QPushButton::clicked, this, [this]() {
         const int row = taskbar_items_list_->currentRow();
         if (row >= 0 && row + 1 < taskbar_items_list_->count()) {
             auto* it = taskbar_items_list_->takeItem(row);
             taskbar_items_list_->insertItem(row + 1, it);
             taskbar_items_list_->setCurrentRow(row + 1);
+            UpdateTaskbarPreview();
         }
     });
     connect(def_btn, &QPushButton::clicked, this, [this]() {
         PopulateTaskbarItemsList({"up", "down", "cpu", "memory"});
+        UpdateTaskbarPreview();
     });
-    ibtns->addWidget(up_btn);
-    ibtns->addWidget(down_btn);
+    ibtns->addWidget(taskbar_move_prev_btn_);
+    ibtns->addWidget(taskbar_move_next_btn_);
     ibtns->addWidget(def_btn);
     ibtns->addStretch();
     ihbox->addLayout(ibtns);
+    ivbox->addLayout(ihbox);
+
+    taskbar_preview_label_ = new QLabel(items_box);
+    taskbar_preview_label_->setTextFormat(Qt::PlainText);
+    taskbar_preview_label_->setAlignment(Qt::AlignCenter);
+    taskbar_preview_label_->setMinimumHeight(40);
+    taskbar_preview_label_->setStyleSheet(
+        QStringLiteral("background-color: #1e2430; color: #ebf0f8; border: 1px solid #3c4658; "
+                       "border-radius: 4px; padding: 4px 8px; font-family: monospace;"));
+    ivbox->addWidget(taskbar_preview_label_);
     vbox->addWidget(items_box);
+
+    connect(taskbar_horiz_cb_, &QCheckBox::toggled, this, [this](bool) {
+        SyncTaskbarListFlow();
+        UpdateTaskbarPreview();
+    });
+    connect(taskbar_right_align_cb_, &QCheckBox::toggled, this,
+            [this](bool) { UpdateTaskbarPreview(); });
+    connect(taskbar_spacing_spin_, qOverload<int>(&QSpinBox::valueChanged), this,
+            [this](int) { UpdateTaskbarPreview(); });
+    connect(taskbar_items_list_, &QListWidget::itemChanged, this,
+            [this](QListWidgetItem*) { UpdateTaskbarPreview(); });
+    connect(taskbar_items_list_->model(), &QAbstractItemModel::rowsMoved, this,
+            [this]() { UpdateTaskbarPreview(); });
+
+    SyncTaskbarListFlow();
+    UpdateTaskbarPreview();
 
     scroll->setWidget(tab);
     return scroll;
+}
+
+void OptionsDialog::SyncTaskbarListFlow() {
+    if (!taskbar_items_list_ || !taskbar_horiz_cb_) {
+        return;
+    }
+    const bool horiz = taskbar_horiz_cb_->isChecked();
+    if (horiz) {
+        taskbar_items_list_->setFlow(QListView::LeftToRight);
+        taskbar_items_list_->setWrapping(true);
+        taskbar_items_list_->setSpacing(4);
+        taskbar_items_list_->setMovement(QListView::Snap);
+        if (taskbar_move_prev_btn_) {
+            taskbar_move_prev_btn_->setText(QStringLiteral("Move Left"));
+        }
+        if (taskbar_move_next_btn_) {
+            taskbar_move_next_btn_->setText(QStringLiteral("Move Right"));
+        }
+    } else {
+        taskbar_items_list_->setFlow(QListView::TopToBottom);
+        taskbar_items_list_->setWrapping(false);
+        taskbar_items_list_->setSpacing(1);
+        if (taskbar_move_prev_btn_) {
+            taskbar_move_prev_btn_->setText(
+                QString::fromStdString(lang_.GetClean("TXT_MOVE_UP_BUTTON", "Move Up")));
+        }
+        if (taskbar_move_next_btn_) {
+            taskbar_move_next_btn_->setText(
+                QString::fromStdString(lang_.GetClean("TXT_MOVE_DOWN_BUTTON", "Move Down")));
+        }
+    }
+}
+
+void OptionsDialog::UpdateTaskbarPreview() {
+    if (!taskbar_preview_label_ || !taskbar_items_list_) {
+        return;
+    }
+    auto sample_for = [](const std::string& key) -> std::pair<QString, QString> {
+        if (key == "up") return {QStringLiteral("↑"), QStringLiteral("128.5 KB/s")};
+        if (key == "down") return {QStringLiteral("↓"), QStringLiteral("1.42 MB/s")};
+        if (key == "total_speed") return {QStringLiteral("↑↓"), QStringLiteral("1.55 MB/s")};
+        if (key == "cpu") return {QStringLiteral("CPU"), QStringLiteral("24%")};
+        if (key == "memory") return {QStringLiteral("MEM"), QStringLiteral("56%")};
+        if (key == "gpu_usage") return {QStringLiteral("GPU"), QStringLiteral("18%")};
+        if (key == "hdd_usage") return {QStringLiteral("HDD"), QStringLiteral("4%")};
+        if (key == "cpu_temperature") return {QStringLiteral("CPU"), QStringLiteral("52°C")};
+        if (key == "gpu_temperature") return {QStringLiteral("GPU"), QStringLiteral("48°C")};
+        if (key == "hdd_temperature") return {QStringLiteral("HDD"), QStringLiteral("38°C")};
+        if (key == "main_board_temperature") return {QStringLiteral("MBD"), QStringLiteral("40°C")};
+        if (key == "cpu_freq") return {QStringLiteral("Freq"), QStringLiteral("3.60 GHz")};
+        if (key == "today_traffic") return {QStringLiteral("Today"), QStringLiteral("28.4 MB")};
+        return {QString::fromStdString(key), QStringLiteral("--")};
+    };
+
+    std::vector<std::pair<QString, QString>> items;
+    for (int i = 0; i < taskbar_items_list_->count(); ++i) {
+        const auto* it = taskbar_items_list_->item(i);
+        if (it->checkState() == Qt::Checked) {
+            items.push_back(sample_for(it->data(Qt::UserRole).toString().toStdString()));
+        }
+    }
+    if (items.empty()) {
+        taskbar_preview_label_->setText(QStringLiteral("(Select at least one item)"));
+        return;
+    }
+
+    const int spacing_px = taskbar_spacing_spin_ ? taskbar_spacing_spin_->value() : 6;
+    const QString sep(std::max(1, (spacing_px + 2) / 3), QLatin1Char(' '));
+    const bool horiz = taskbar_horiz_cb_ && taskbar_horiz_cb_->isChecked();
+    if (horiz) {
+        QStringList parts;
+        for (const auto& [lbl, val] : items) {
+            parts << (lbl + " " + val);
+        }
+        taskbar_preview_label_->setText(parts.join(sep));
+    } else {
+        const std::size_t cols = (items.size() + 1) / 2;
+        QStringList r0;
+        QStringList r1;
+        for (std::size_t c = 0; c < cols; ++c) {
+            const std::size_t i0 = c * 2;
+            const std::size_t i1 = i0 + 1;
+            const QString s0 = items[i0].first + " " + items[i0].second;
+            const QString s1 =
+                (i1 < items.size()) ? (items[i1].first + " " + items[i1].second) : QString();
+            const int w = std::max(static_cast<int>(s0.size()), static_cast<int>(s1.size()));
+            r0 << s0.leftJustified(w, QLatin1Char(' '));
+            r1 << s1.leftJustified(w, QLatin1Char(' '));
+        }
+        taskbar_preview_label_->setText(r0.join(sep) + QLatin1Char('\n') + r1.join(sep));
+    }
 }
 
 QWidget* OptionsDialog::BuildGeneralTab(bool autostart_enabled,

@@ -381,13 +381,45 @@ QString TaskbarWindow::BuildPanelMarkup(const MonitorSnapshot& snapshot,
         return esc;
     };
 
+    auto min_value_chars = [](const std::string& key) -> int {
+        if (key == "up" || key == "down" || key == "total_speed") {
+            return 10;
+        }
+        if (key == "today_traffic" || key == "cpu_freq") {
+            return 8;
+        }
+        if (key == "cpu" || key == "memory" || key == "gpu_usage" || key == "hdd_usage" ||
+            key == "cpu_temperature" || key == "gpu_temperature" || key == "hdd_temperature" ||
+            key == "main_board_temperature") {
+            return 4;
+        }
+        return 0;
+    };
+
+    const int gap_spaces = std::max(1, (config.taskbar_item_spacing + 2) / 3);
+    const QString sep(gap_spaces, QLatin1Char(' '));
+
+    QString span_attrs;
+    if (config.use_custom_font && !config.font_family.empty()) {
+        const int pt = config.taskbar_horizontal_arrange
+                           ? std::clamp(config.font_size, 8, 13)
+                           : std::clamp(config.font_size - 1, 7, 10);
+        const QString desc =
+            QString("%1 %2").arg(QString::fromStdString(config.font_family)).arg(pt);
+        span_attrs = QString("font_desc=\"%1\"").arg(desc.toHtmlEscaped());
+    } else if (config.taskbar_horizontal_arrange) {
+        span_attrs = QStringLiteral("font_family=\"monospace\" size=\"medium\"");
+    } else {
+        span_attrs = QStringLiteral("font_family=\"monospace\" size=\"small\"");
+    }
+
     if (config.taskbar_horizontal_arrange) {
         QStringList parts;
         for (const auto& c : cells) {
-            parts << format_cell_html(c, 0);
+            const int pad_w = config.taskbar_value_right_align ? min_value_chars(c.key) : 0;
+            parts << format_cell_html(c, pad_w);
         }
-        return QStringLiteral("<span font_family=\"monospace\" size=\"small\"> ") +
-               parts.join(QStringLiteral("  ")) + QStringLiteral(" </span>");
+        return QString("<span %1> %2 </span>").arg(span_attrs, parts.join(sep));
     }
 
     // Classic Windows TrafficMonitor 2-row stacked layout for native XFCE/Kali taskbar panel
@@ -397,17 +429,13 @@ QString TaskbarWindow::BuildPanelMarkup(const MonitorSnapshot& snapshot,
     for (std::size_t col = 0; col < num_cols; ++col) {
         const std::size_t i0 = col * 2;
         const std::size_t i1 = i0 + 1;
-        int val_w = static_cast<int>(cells[i0].value.size());
+        int val_w = std::max(static_cast<int>(cells[i0].value.size()), min_value_chars(cells[i0].key));
         int lbl_w = static_cast<int>(cells[i0].label.size());
         if (i1 < cells.size()) {
-            val_w = std::max(val_w, static_cast<int>(cells[i1].value.size()));
+            val_w = std::max(
+                val_w,
+                std::max(static_cast<int>(cells[i1].value.size()), min_value_chars(cells[i1].key)));
             lbl_w = std::max(lbl_w, static_cast<int>(cells[i1].label.size()));
-        }
-        // Keep network speed column width stable so panel doesn't jitter
-        if (cells[i0].key == "up" || cells[i0].key == "down") {
-            val_w = std::max(val_w, 10);
-        } else if (cells[i0].key == "cpu" || cells[i0].key == "memory") {
-            val_w = std::max(val_w, 4);
         }
 
         TaskbarCell c0 = cells[i0];
@@ -423,9 +451,8 @@ QString TaskbarWindow::BuildPanelMarkup(const MonitorSnapshot& snapshot,
         }
     }
 
-    return QStringLiteral("<span font_family=\"monospace\" size=\"small\"> ") +
-           row0.join(QStringLiteral("  ")) + QStringLiteral(" \n ") +
-           row1.join(QStringLiteral("  ")) + QStringLiteral(" </span>");
+    return QString("<span %1> %2 \n %3 </span>")
+        .arg(span_attrs, row0.join(sep), row1.join(sep));
 }
 
 void TaskbarWindow::Reposition() {
@@ -445,10 +472,15 @@ void TaskbarWindow::Reposition() {
     int desired_h = 28;
 
     if (config_.taskbar_horizontal_arrange) {
-        desired_h = std::max(24, fm.height() + 10);
+        desired_h = std::max(28, fm.height() + 12);
         int total_w = pad_x * 2;
         for (std::size_t i = 0; i < cells.size(); ++i) {
-            const int cw = fm.horizontalAdvance(cells[i].label + " " + cells[i].value) + 8;
+            int cw = fm.horizontalAdvance(cells[i].label + " " + cells[i].value) + 8;
+            if (config_.taskbar_value_right_align &&
+                (cells[i].key == "up" || cells[i].key == "down" ||
+                 cells[i].key == "total_speed")) {
+                cw = std::max(cw, fm.horizontalAdvance(cells[i].label + " 999.9 KB/s") + 8);
+            }
             total_w += cw;
             if (i + 1 < cells.size()) {
                 total_w += spacing;
@@ -602,7 +634,11 @@ void TaskbarWindow::paintEvent(QPaintEvent* /*event*/) {
     if (config_.taskbar_horizontal_arrange) {
         int x = pad_x;
         for (const auto& cell : cells) {
-            const int cw = fm.horizontalAdvance(cell.label + " " + cell.value) + 8;
+            int cw = fm.horizontalAdvance(cell.label + " " + cell.value) + 8;
+            if (config_.taskbar_value_right_align &&
+                (cell.key == "up" || cell.key == "down" || cell.key == "total_speed")) {
+                cw = std::max(cw, fm.horizontalAdvance(cell.label + " 999.9 KB/s") + 8);
+            }
             draw_cell(cell, QRect(x, 2, cw, height() - 4));
             x += cw + spacing;
         }

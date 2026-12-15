@@ -1,4 +1,4 @@
-6625a7d87904af8e4e2324ef329862bb  usr/bin/trafficmonitor
+dec3a3c2ff86436020c79811e99ff508  usr/bin/trafficmonitor
 6b7f92629666c03f516d5d7df7eab175  usr/include/trafficmonitor/tm_plugin_api.h
 8c757cec723658634121b7601a5b4d29  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_battery.so
 0532d379fdcfa24500c142fe36a22814  usr/lib/x86_64-linux-gnu/trafficmonitor/plugins/libtm_plugin_demo.so

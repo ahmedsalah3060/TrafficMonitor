@@ -16,9 +16,12 @@ public:
 
     static bool EmbedInPanel(const std::filesystem::path& script_path,
                              int update_period_ms = 1000,
-                             bool single_row = false);
+                             bool single_row = false,
+                             const std::string& font_desc = {});
 
-    static bool UpdatePanelSettings(int update_period_ms, bool single_row);
+    static bool UpdatePanelSettings(int update_period_ms,
+                                    bool single_row,
+                                    const std::string& font_desc = {});
     static bool RemoveFromPanel();
 };
 
