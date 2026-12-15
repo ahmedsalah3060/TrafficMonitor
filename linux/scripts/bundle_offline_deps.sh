@@ -10,7 +10,6 @@ STAGE_DIR="$(realpath "$1")"
 BUNDLE_ROOT="${STAGE_DIR}/usr/lib/trafficmonitor"
 BUNDLE_BIN="${BUNDLE_ROOT}/bin"
 BUNDLE_LIB="${BUNDLE_ROOT}/lib"
-BUNDLE_RUNTIME="${BUNDLE_ROOT}/runtime"
 BUNDLE_QT_PLUGINS="${BUNDLE_ROOT}/qt6/plugins"
 REAL_BIN="${BUNDLE_BIN}/trafficmonitor"
 LAUNCHER="${STAGE_DIR}/usr/bin/trafficmonitor"
@@ -20,7 +19,7 @@ if [[ ! -f "${LAUNCHER}" ]]; then
     exit 1
 fi
 
-mkdir -p "${BUNDLE_BIN}" "${BUNDLE_LIB}" "${BUNDLE_RUNTIME}" "${BUNDLE_QT_PLUGINS}"
+mkdir -p "${BUNDLE_BIN}" "${BUNDLE_LIB}" "${BUNDLE_QT_PLUGINS}"
 
 # Move the real ELF binary into the private bundle directory.
 mv "${LAUNCHER}" "${REAL_BIN}"
@@ -45,7 +44,7 @@ fi
 
 # Copy essential Qt6 plugins for X11, Wayland, images, icons, TLS, and input.
 mkdir -p "${BUNDLE_QT_PLUGINS}/platforms"
-for p in libqxcb.so libqwayland.so libqoffscreen.so libqminimal.so; do
+for p in libqxcb.so libqwayland.so libqwayland-generic.so libqwayland-egl.so libqoffscreen.so libqminimal.so; do
     if [[ -f "${QT6_PLUGIN_SRC}/platforms/${p}" ]]; then
         cp -L "${QT6_PLUGIN_SRC}/platforms/${p}" "${BUNDLE_QT_PLUGINS}/platforms/"
     fi
@@ -66,27 +65,29 @@ for subdir in \
     fi
 done
 
-# Write qt.conf next to the real binary so Qt always resolves bundled plugins.
+# Write qt.conf next to the real binary so Qt always resolves bundled plugins
+# without needing QT_PLUGIN_PATH in the environment.
 cat > "${BUNDLE_BIN}/qt.conf" <<'EOF'
 [Paths]
 Plugins = ../qt6/plugins
 EOF
 
 # Universal base/driver libraries that MUST come from the target host OS.
+# Never bundle glibc, ld-linux, libstdc++, or GPU/X11/system-bus libraries.
+# Every library excluded here MUST have a stable SONAME across Ubuntu 22.04/24.04,
+# Linux Mint 21/22, Debian 12/13, and Kali, and be covered by debian/control Depends.
 is_system_lib() {
     local soname="$1"
     case "${soname}" in
         linux-vdso.so.*|ld-linux-*.so.*) return 0 ;;
-        libc.so.*|libm.so.*|libdl.so.*|librt.so.*|libpthread.so.*|libresolv.so.*|libnsl.so.*|libutil.so.*) return 0 ;;
+        libc.so.*|libm.so.*|libmvec.so.*|libdl.so.*|librt.so.*|libpthread.so.*|libresolv.so.*|libnsl.so.*|libutil.so.*) return 0 ;;
         libgcc_s.so.*|libstdc++.so.*) return 0 ;;
         libGL.so.*|libGLX.so.*|libGLdispatch.so.*|libEGL.so.*|libOpenGL.so.*|libdrm.so.*|libgbm.so.*|libvulkan.so.*) return 0 ;;
         libX11.so.*|libX11-xcb.so.*|libxcb.so.*|libXext.so.*|libXau.so.*|libXdmcp.so.*) return 0 ;;
         libfontconfig.so.*|libfreetype.so.*|libdbus-1.so.*) return 0 ;;
         libglib-2.0.so.*|libgobject-2.0.so.*|libgio-2.0.so.*|libgmodule-2.0.so.*) return 0 ;;
-        libz.so.*|libexpat.so.*|libuuid.so.*|libsystemd.so.*|libselinux.so.*|libmount.so.*|libblkid.so.*) return 0 ;;
-        libffi.so.*|libpcre2-8.so.*|libgmp.so.*|libgpg-error.so.*|libgcrypt.so.*|liblzma.so.*|libbz2.so.*|libcap.so.*) return 0 ;;
-        libssl.so.*|libcrypto.so.*|libgnutls.so.*|libp11-kit.so.*|libtasn1.so.*|libhogweed.so.*|libnettle.so.*) return 0 ;;
-        libidn2.so.*|libunistring.so.*|libcom_err.so.*|libkeyutils.so.*|libkrb5*.so.*|libk5crypto.so.*|libgssapi_krb5.so.*) return 0 ;;
+        libz.so.*|libexpat.so.*|libuuid.so.*|libffi.so.*) return 0 ;;
+        libssl.so.*|libcrypto.so.*) return 0 ;;
         *) return 1 ;;
     esac
 }
@@ -129,45 +130,80 @@ while (( idx < ${#QUEUE[@]} )); do
     done < <(ldd "${target}" 2>/dev/null || true)
 done
 
-# Bundle matching glibc + dynamic loader + C++ runtime so binaries built on
-# newer rolling distros (e.g. Kali glibc 2.43) run cleanly on older LTS distros
-# (e.g. Ubuntu 24.04 / Linux Mint 22 glibc 2.39) without GLIBC version errors.
-LOADER_SRC="$(readlink -f /lib64/ld-linux-x86-64.so.2 || readlink -f /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2)"
-cp -L "${LOADER_SRC}" "${BUNDLE_RUNTIME}/ld-linux-x86-64.so.2"
-chmod 0755 "${BUNDLE_RUNTIME}/ld-linux-x86-64.so.2"
+# Remove any foreign RUNPATH/RPATH on bundled shared libraries (for example
+# libproxy's /usr/lib/x86_64-linux-gnu/libproxy). Leaving a foreign DT_RUNPATH
+# causes ld.so to ignore the executable's DT_RPATH=$ORIGIN/../lib and resolve
+# transitive dependencies from host paths instead of our private bundle.
+strip_bundled_rpaths() {
+    if command -v patchelf >/dev/null 2>&1; then
+        for lib_file in "${BUNDLE_LIB}"/*.so*; do
+            [[ -f "${lib_file}" ]] || continue
+            if patchelf --print-rpath "${lib_file}" 2>/dev/null | grep -q '.'; then
+                patchelf --remove-rpath "${lib_file}"
+            fi
+        done
+    elif command -v python3 >/dev/null 2>&1; then
+        python3 - "${BUNDLE_LIB}" <<'PYEOF'
+import glob, os, struct, sys
 
-for rt_lib in \
-    libc.so.6 \
-    libm.so.6 \
-    libmvec.so.1 \
-    libdl.so.2 \
-    librt.so.1 \
-    libpthread.so.0 \
-    libresolv.so.2 \
-    libstdc++.so.6 \
-    libgcc_s.so.1; do
-    for search_dir in /usr/lib/x86_64-linux-gnu /lib/x86_64-linux-gnu /usr/lib64 /lib64; do
-        if [[ -f "${search_dir}/${rt_lib}" ]]; then
-            cp -L "${search_dir}/${rt_lib}" "${BUNDLE_RUNTIME}/${rt_lib}"
-            chmod 0644 "${BUNDLE_RUNTIME}/${rt_lib}"
-            break
-        fi
-    done
-done
+DT_NULL = 0
+DT_RPATH = 15
+DT_RUNPATH = 29
+PT_DYNAMIC = 2
 
-# Create wrapper script at /usr/bin/trafficmonitor using the bundled loader.
-# Using --library-path avoids exporting LD_LIBRARY_PATH into child processes.
-cat > "${LAUNCHER}" <<'EOF'
-#!/bin/sh
-set -eu
-BASE="/usr/lib/trafficmonitor"
-export QT_PLUGIN_PATH="${BASE}/qt6/plugins"
-export QT_QPA_PLATFORM_PLUGIN_PATH="${BASE}/qt6/plugins/platforms"
-exec "${BASE}/runtime/ld-linux-x86-64.so.2" \
-    --library-path "${BASE}/lib:${BASE}/runtime" \
-    "${BASE}/bin/trafficmonitor" "$@"
-EOF
-chmod 0755 "${LAUNCHER}"
+def strip_rpath_elf64(path):
+    with open(path, "r+b") as f:
+        hdr = f.read(64)
+        if len(hdr) < 64 or hdr[:4] != b"\x7fELF" or hdr[4] != 2 or hdr[5] != 1:
+            return
+        e_phoff, e_phentsize, e_phnum = struct.unpack_from("<Q14xHH", hdr, 32)
+        if e_phoff == 0 or e_phnum == 0 or e_phentsize < 56:
+            return
+        dyn_off = dyn_sz = 0
+        for i in range(e_phnum):
+            f.seek(e_phoff + i * e_phentsize)
+            ph = f.read(56)
+            p_type, _p_flags, p_offset, _p_vaddr, _p_paddr, p_filesz = struct.unpack("<IIQQQQ", ph[:40])
+            if p_type == PT_DYNAMIC:
+                dyn_off, dyn_sz = p_offset, p_filesz
+                break
+        if dyn_sz < 16:
+            return
+        f.seek(dyn_off)
+        raw = f.read(dyn_sz)
+        entries = []
+        removed = False
+        for off in range(0, len(raw) - 15, 16):
+            tag, val = struct.unpack_from("<qQ", raw, off)
+            if tag == DT_NULL:
+                break
+            if tag in (DT_RPATH, DT_RUNPATH):
+                removed = True
+                continue
+            entries.append((tag, val))
+        if not removed:
+            return
+        out = bytearray()
+        for tag, val in entries:
+            out += struct.pack("<qQ", tag, val)
+        out += b"\x00" * (len(raw) - len(out))
+        f.seek(dyn_off)
+        f.write(out)
+
+for p in glob.glob(os.path.join(sys.argv[1], "*.so*")):
+    if os.path.isfile(p) and not os.path.islink(p):
+        strip_rpath_elf64(p)
+PYEOF
+    fi
+}
+
+strip_bundled_rpaths
+
+# Expose /usr/bin/trafficmonitor as a relative symlink to the real binary.
+# The binary has DT_RPATH=$ORIGIN/../lib and qt.conf next to it, so it resolves
+# bundled libraries and Qt plugins cleanly without polluting LD_LIBRARY_PATH
+# or QT_PLUGIN_PATH in child processes, and uses the host OS's native glibc/Mesa.
+ln -s ../lib/trafficmonitor/bin/trafficmonitor "${LAUNCHER}"
 
 BUNDLED_COUNT=$(find "${BUNDLE_LIB}" -maxdepth 1 -type f | wc -l)
 BUNDLE_SIZE=$(du -sh "${BUNDLE_ROOT}" | awk '{print $1}')

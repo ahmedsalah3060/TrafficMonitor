@@ -23,7 +23,7 @@ jobs:
       matrix:
         include:
           - arch: amd64
-            runner: ubuntu-24.04
+            runner: ubuntu-22.04
           - arch: arm64
             runner: ubuntu-24.04-arm
 
@@ -40,12 +40,16 @@ jobs:
             pkg-config \
             debhelper \
             dpkg-dev \
+            patchelf \
             qt6-base-dev \
             libx11-dev \
             libtinyxml2-dev \
             lintian \
             xvfb \
             checksec
+          for opt_pkg in qt6-wayland libqt6svg6; do
+            sudo apt-get install -y --no-install-recommends "$opt_pkg" || true
+          done
 
       - name: Run sanitizer unit tests (ASan + UBSan)
         run: |
@@ -68,6 +72,8 @@ jobs:
         run: |
           DEB_FILE=$(ls ../trafficmonitor_*_${{ matrix.arch }}.deb)
           dpkg-deb -I "$DEB_FILE"
+          dpkg-deb --ctrl-tarfile "$DEB_FILE" | tar -tf - | tee /tmp/ctrl.out
+          ! grep -qE '(^|\./)(shlibs|triggers)$' /tmp/ctrl.out
           dpkg-deb -c "$DEB_FILE"
           lintian --fail-on error "$DEB_FILE"
 
@@ -75,12 +81,21 @@ jobs:
         run: |
           DEB_FILE=$(ls ../trafficmonitor_*_${{ matrix.arch }}.deb)
           sudo apt-get install -y "$DEB_FILE"
-          checksec --file=/usr/bin/trafficmonitor
+          checksec --file=/usr/lib/trafficmonitor/bin/trafficmonitor
+          ldd /usr/lib/trafficmonitor/bin/trafficmonitor | tee /tmp/ldd.out
+          ! grep -q "not found" /tmp/ldd.out
+          LD_LIBRARY_PATH=/usr/lib/trafficmonitor/lib ldd \
+            /usr/lib/trafficmonitor/qt6/plugins/*/*.so \
+            /usr/lib/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
+          ! grep -q "not found" /tmp/ldd-plugins.out
           set +e
+          timeout -s TERM 2 env QT_QPA_PLATFORM=offscreen /usr/bin/trafficmonitor
+          RC_OFFSCREEN=$?
           timeout -s TERM 2 xvfb-run -a /usr/bin/trafficmonitor
-          RC=$?
+          RC_XVFB=$?
           set -e
-          test "$RC" -eq 0 -o "$RC" -eq 124
+          test "$RC_OFFSCREEN" -eq 0 -o "$RC_OFFSCREEN" -eq 124
+          test "$RC_XVFB" -eq 0 -o "$RC_XVFB" -eq 124
           sudo apt-get purge -y trafficmonitor
 
       - name: Stage release artifacts and checksums
@@ -95,9 +110,45 @@ jobs:
           name: trafficmonitor-deb-${{ matrix.arch }}
           path: dist/
 
+  verify-cross-distro:
+    name: Verify amd64 .deb on Ubuntu 24.04 (t64)
+    needs: build-deb
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download amd64 .deb artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: trafficmonitor-deb-amd64
+          path: dist
+
+      - name: Install and smoke-test ubuntu-22.04 .deb on ubuntu-24.04
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb
+          DEB_FILE=$(ls dist/trafficmonitor_*_amd64.deb)
+          sudo apt-get install -y "./$DEB_FILE"
+          ldd /usr/lib/trafficmonitor/bin/trafficmonitor | tee /tmp/ldd.out
+          ! grep -q "not found" /tmp/ldd.out
+          LD_LIBRARY_PATH=/usr/lib/trafficmonitor/lib ldd \
+            /usr/lib/trafficmonitor/qt6/plugins/*/*.so \
+            /usr/lib/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
+          ! grep -q "not found" /tmp/ldd-plugins.out
+          set +e
+          timeout -s TERM 2 env QT_QPA_PLATFORM=offscreen /usr/bin/trafficmonitor
+          RC_OFFSCREEN=$?
+          timeout -s TERM 2 xvfb-run -a /usr/bin/trafficmonitor
+          RC_XVFB=$?
+          set -e
+          test "$RC_OFFSCREEN" -eq 0 -o "$RC_OFFSCREEN" -eq 124
+          test "$RC_XVFB" -eq 0 -o "$RC_XVFB" -eq 124
+          sudo apt-get purge -y trafficmonitor
+
   release:
     name: Publish GitHub Release
-    needs: build-deb
+    needs:
+      - build-deb
+      - verify-cross-distro
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     permissions:

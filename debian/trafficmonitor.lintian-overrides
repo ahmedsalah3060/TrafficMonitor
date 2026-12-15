@@ -1,0 +1,5 @@
+# TrafficMonitor ships a self-contained private Qt6/tinyxml2 runtime under
+# /usr/lib/trafficmonitor/lib so a single .deb works across Debian, Ubuntu,
+# Linux Mint, and Kali without requiring matching distro Qt6/tinyxml2 versions.
+trafficmonitor: embedded-library *usr/lib/trafficmonitor/lib/*
+trafficmonitor: shared-library-lacks-prerequisites *usr/lib/trafficmonitor/lib/libicudata.so.*

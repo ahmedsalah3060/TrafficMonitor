@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(TM_ENABLE_HARDENING "Enable ELF hardening compiler/linker flags" ON)
 option(TM_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(TM_BUNDLE_RPATH "Embed private bundle RPATH for self-contained packaging" OFF)
 
 add_library(tm_build_options INTERFACE)
 target_compile_options(tm_build_options INTERFACE
@@ -150,6 +151,12 @@ if(TM_BUILD_UI)
         Qt6::Network
         tm_build_options
     )
+    if(TM_BUNDLE_RPATH)
+        target_link_options(trafficmonitor PRIVATE
+            "-Wl,--disable-new-dtags"
+            "-Wl,-rpath,\$ORIGIN/../lib"
+        )
+    endif()
 
     include(GNUInstallDirs)
     install(TARGETS trafficmonitor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
