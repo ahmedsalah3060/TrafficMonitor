@@ -4,17 +4,17 @@ Binary: trafficmonitor trafficmonitor-dbgsym
 Architecture: amd64
 Version: 1.86.0
 Checksums-Md5:
- 1d4667d4699a7c10b0fcfc267a37112b 9549184 trafficmonitor-dbgsym_1.86.0_amd64.deb
- aa5db077a5bacef16bdf8adb7715965d 27302388 trafficmonitor_1.86.0_amd64.deb
+ cb6c2d8f0969adbcc1b4be7eeaceab1d 10033640 trafficmonitor-dbgsym_1.86.0_amd64.deb
+ 81d80cae91f7df1661810ddc63d60fc3 27320696 trafficmonitor_1.86.0_amd64.deb
 Checksums-Sha1:
- ae681b175d2b929a472679eda5c5ee26bb85af05 9549184 trafficmonitor-dbgsym_1.86.0_amd64.deb
- 1b23197dd15451167ef1828436c69ddf0fa18979 27302388 trafficmonitor_1.86.0_amd64.deb
+ aa9e694524693c4d1dcf894190292d11ac1bb27c 10033640 trafficmonitor-dbgsym_1.86.0_amd64.deb
+ 18de7270578750519b3fa5b64dc48b1367ef7712 27320696 trafficmonitor_1.86.0_amd64.deb
 Checksums-Sha256:
- fbcfbd727f1904f036af375ff4865ebe4e84793145e9a43074d5de2fbac08932 9549184 trafficmonitor-dbgsym_1.86.0_amd64.deb
- 84d7409166dd364f9a37b83a38b0d67f2d9d40c25b9717fc218082d1d6739841 27302388 trafficmonitor_1.86.0_amd64.deb
+ 1158bdb020010c922e5efaa604d27b83558f4f701906a18783bc1331eb296756 10033640 trafficmonitor-dbgsym_1.86.0_amd64.deb
+ d7f24524a7204a3c214b3c0927c33d55e24ef2c45886a9989dc40b3ba2c66c9f 27320696 trafficmonitor_1.86.0_amd64.deb
 Build-Origin: Kali
 Build-Architecture: amd64
-Build-Date: Tue, 15 Dec 2026 15:33:26 +0200
+Build-Date: Wed, 16 Dec 2026 14:46:40 +0200
 Build-Tainted-By:
  usr-local-has-configs
  usr-local-has-libraries

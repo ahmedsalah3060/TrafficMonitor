@@ -354,9 +354,9 @@ CMakeFiles/tm_platform.dir/clean:
 # Target rules for target CMakeFiles/trafficmonitor.dir
 
 # All Build rule for target.
-CMakeFiles/trafficmonitor.dir/all: CMakeFiles/tm_platform.dir/all
 CMakeFiles/trafficmonitor.dir/all: CMakeFiles/tm_telemetry.dir/all
 CMakeFiles/trafficmonitor.dir/all: CMakeFiles/tm_core.dir/all
+CMakeFiles/trafficmonitor.dir/all: CMakeFiles/tm_platform.dir/all
 CMakeFiles/trafficmonitor.dir/all: CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/all
 CMakeFiles/trafficmonitor.dir/all: CMakeFiles/trafficmonitor_autogen.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor.dir/build.make CMakeFiles/trafficmonitor.dir/depend
@@ -1354,8 +1354,8 @@ CMakeFiles/test_core.dir/clean:
 # Target rules for target CMakeFiles/test_platform.dir
 
 # All Build rule for target.
-CMakeFiles/test_platform.dir/all: CMakeFiles/tm_platform.dir/all
 CMakeFiles/test_platform.dir/all: CMakeFiles/tm_core.dir/all
+CMakeFiles/test_platform.dir/all: CMakeFiles/tm_platform.dir/all
 CMakeFiles/test_platform.dir/all: CMakeFiles/test_platform_autogen_timestamp_deps.dir/all
 CMakeFiles/test_platform.dir/all: CMakeFiles/test_platform_autogen.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_platform.dir/build.make CMakeFiles/test_platform.dir/depend
@@ -1422,10 +1422,10 @@ CMakeFiles/tm_plugin_bad_abi.dir/clean:
 # Target rules for target CMakeFiles/test_plugins.dir
 
 # All Build rule for target.
+CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_core.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_plugin_battery.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_plugin_local_ip.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_plugin_demo.dir/all
-CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_core.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/tm_plugin_bad_abi.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all
 CMakeFiles/test_plugins.dir/all: CMakeFiles/test_plugins_autogen.dir/all
@@ -1528,9 +1528,9 @@ CMakeFiles/tm_platform_autogen.dir/clean:
 # Target rules for target CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir
 
 # All Build rule for target.
-CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/all: CMakeFiles/tm_platform.dir/all
 CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/all: CMakeFiles/tm_telemetry.dir/all
 CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/all: CMakeFiles/tm_core.dir/all
+CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/all: CMakeFiles/tm_platform.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/build.make CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/build.make CMakeFiles/trafficmonitor_autogen_timestamp_deps.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/mr_hacker/Downloads/TrafficMonitor/obj-x86_64-linux-gnu/CMakeFiles --progress-num= "Built target trafficmonitor_autogen_timestamp_deps"
@@ -1850,10 +1850,10 @@ CMakeFiles/tm_plugin_bad_abi_autogen.dir/clean:
 # Target rules for target CMakeFiles/test_plugins_autogen_timestamp_deps.dir
 
 # All Build rule for target.
+CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_core.dir/all
 CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_plugin_battery.dir/all
 CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_plugin_local_ip.dir/all
 CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_plugin_demo.dir/all
-CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_core.dir/all
 CMakeFiles/test_plugins_autogen_timestamp_deps.dir/all: CMakeFiles/tm_plugin_bad_abi.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins_autogen_timestamp_deps.dir/build.make CMakeFiles/test_plugins_autogen_timestamp_deps.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_plugins_autogen_timestamp_deps.dir/build.make CMakeFiles/test_plugins_autogen_timestamp_deps.dir/build

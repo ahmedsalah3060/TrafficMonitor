@@ -130,21 +130,22 @@ while (( idx < ${#QUEUE[@]} )); do
     done < <(ldd "${target}" 2>/dev/null || true)
 done
 
-# Remove any foreign RUNPATH/RPATH on bundled shared libraries (for example
-# libproxy's /usr/lib/x86_64-linux-gnu/libproxy). Leaving a foreign DT_RUNPATH
-# causes ld.so to ignore the executable's DT_RPATH=$ORIGIN/../lib and resolve
-# transitive dependencies from host paths instead of our private bundle.
+# Remove any foreign RUNPATH/RPATH on bundled shared libraries and Qt plugins
+# (for example libproxy's /usr/lib/x86_64-linux-gnu/libproxy or Qt6 plugins'
+# $ORIGIN/../../../). Leaving a foreign DT_RUNPATH causes ld.so to ignore the
+# executable's DT_RPATH=$ORIGIN/../lib and resolve transitive dependencies
+# (like libQt6XcbQpa.so.6) from incompatible host Qt paths instead of our
+# private bundle.
 strip_bundled_rpaths() {
     if command -v patchelf >/dev/null 2>&1; then
-        for lib_file in "${BUNDLE_LIB}"/*.so*; do
-            [[ -f "${lib_file}" ]] || continue
+        while IFS= read -r -d '' lib_file; do
             if patchelf --print-rpath "${lib_file}" 2>/dev/null | grep -q '.'; then
                 patchelf --remove-rpath "${lib_file}"
             fi
-        done
+        done < <(find "${BUNDLE_ROOT}" -type f -name '*.so*' -print0 2>/dev/null)
     elif command -v python3 >/dev/null 2>&1; then
-        python3 - "${BUNDLE_LIB}" <<'PYEOF'
-import glob, os, struct, sys
+        python3 - "${BUNDLE_ROOT}" <<'PYEOF'
+import os, struct, sys
 
 DT_NULL = 0
 DT_RPATH = 15
@@ -190,14 +191,27 @@ def strip_rpath_elf64(path):
         f.seek(dyn_off)
         f.write(out)
 
-for p in glob.glob(os.path.join(sys.argv[1], "*.so*")):
-    if os.path.isfile(p) and not os.path.islink(p):
-        strip_rpath_elf64(p)
+for root, _dirs, files in os.walk(sys.argv[1]):
+    for fn in files:
+        if ".so" in fn:
+            p = os.path.join(root, fn)
+            if os.path.isfile(p) and not os.path.islink(p):
+                strip_rpath_elf64(p)
 PYEOF
     fi
 }
 
 strip_bundled_rpaths
+
+# Verify no bundled shared library or Qt plugin still has an RPATH/RUNPATH.
+if command -v readelf >/dev/null 2>&1; then
+    while IFS= read -r -d '' lib_file; do
+        if readelf -d "${lib_file}" 2>/dev/null | grep -qE '\((RPATH|RUNPATH)\)'; then
+            echo "ERROR: Foreign RPATH/RUNPATH remains on bundled file: ${lib_file}" >&2
+            exit 1
+        fi
+    done < <(find "${BUNDLE_ROOT}" -type f -name '*.so*' -print0 2>/dev/null)
+fi
 
 # Ensure the real binary has literal DT_RPATH='$ORIGIN/../lib' (single '$', not '$$ORIGIN').
 if command -v patchelf >/dev/null 2>&1; then
