@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o.d"
   "CMakeFiles/tm_core.dir/src/core/app_config.cpp.o"
   "CMakeFiles/tm_core.dir/src/core/app_config.cpp.o.d"
+  "CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.o"
+  "CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.o.d"
   "CMakeFiles/tm_core.dir/src/core/history_store.cpp.o"
   "CMakeFiles/tm_core.dir/src/core/history_store.cpp.o.d"
   "CMakeFiles/tm_core.dir/src/core/lang_loader.cpp.o"

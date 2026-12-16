@@ -54,12 +54,14 @@ TrayController::TrayController(const AppPaths& paths,
       config_path_(paths.config_dir / "settings.ini"),
       update_checker_("1.86.0"),
       history_path_(paths.data_dir / "history_traffic.dat"),
+      app_history_path_(paths.data_dir / "app_history_traffic.json"),
       start_epoch_sec_(QDateTime::currentSecsSinceEpoch()) {
     EnsureUserDirectories(paths_);
 
     config_.LoadFromFile(config_path_);
     config_.Clamp();
     history_store_.LoadFromFile(history_path_);
+    app_history_store_.LoadFromFile(app_history_path_);
 
     std::vector<std::filesystem::path> plugin_dirs = {
         paths_.data_dir / "plugins",
@@ -266,6 +268,7 @@ void TrayController::SaveState() {
         history_store_.AddTraffic(today.year(), today.month(), today.day(), up_kib, down_kib);
     }
     history_store_.SaveToFile(history_path_);
+    app_history_store_.SaveToFile(app_history_path_);
     config_.SaveToFile(config_path_);
 }
 
@@ -446,6 +449,12 @@ void TrayController::OnTick() {
         pending_rx_bytes_ %= 1024;
         history_store_.AddTraffic(today.year(), today.month(), today.day(), up_kib, down_kib);
     }
+    for (const auto& app : snap.process_net.apps) {
+        if (app.delta_tx_bytes > 0 || app.delta_rx_bytes > 0) {
+            app_history_store_.AddAppTraffic(today.year(), today.month(), today.day(),
+                                             app.app_name, app.delta_tx_bytes, app.delta_rx_bytes);
+        }
+    }
 
     const DailyTrafficRecord today_rec =
         history_store_.GetForDate(today.year(), today.month(), today.day());
@@ -547,6 +556,7 @@ void TrayController::OnTick() {
     if (++ticks_since_save_ >= 60) {
         ticks_since_save_ = 0;
         history_store_.SaveToFile(history_path_);
+        app_history_store_.SaveToFile(app_history_path_);
     }
 }
 
@@ -759,7 +769,7 @@ void TrayController::RebuildMenu() {
 
     auto* history_action = other_menu->addAction(
         tr("TXT_HISTORY_TRAFFIC_STATISTICS", "&Historical Traffic Statistics"));
-    connect(history_action, &QAction::triggered, this, &TrayController::ShowHistoryDialog);
+    connect(history_action, &QAction::triggered, this, [this]() { ShowHistoryDialog(0); });
 
     auto* plugin_mgr_action = other_menu->addAction(tr("TXT_PLUGIN_MANAGE", "Plug-in Manage..."));
     connect(plugin_mgr_action, &QAction::triggered, this, [this]() { ShowOptionsDialog(4); });
@@ -932,7 +942,8 @@ void TrayController::ShowConnectionDetailsDialog() {
 void TrayController::ShowProcessTrafficDialog() {
     if (!process_dialog_) {
         process_dialog_ = new ProcessTrafficDialog(
-            config_, current_lang_, process_net_monitor_.IncludeLoopback(), nullptr);
+            config_, current_lang_, process_net_monitor_.IncludeLoopback(), &app_history_store_,
+            nullptr);
         process_dialog_->setAttribute(Qt::WA_DeleteOnClose);
         connect(process_dialog_, &ProcessTrafficDialog::resetTotalsRequested, this, [this]() {
             process_net_monitor_.ResetTotals();
@@ -949,6 +960,8 @@ void TrayController::ShowProcessTrafficDialog() {
                         process_dialog_->UpdateSnapshot(last_process_snap_);
                     }
                 });
+        connect(process_dialog_, &ProcessTrafficDialog::openDailyHistoryRequested, this,
+                [this]() { ShowHistoryDialog(2); });
     }
     process_dialog_->UpdateConfig(config_);
     process_dialog_->UpdateSnapshot(last_process_snap_);
@@ -962,10 +975,14 @@ void TrayController::CheckForUpdates(bool user_initiated) {
     update_checker_.CheckForUpdates();
 }
 
-void TrayController::ShowHistoryDialog() {
-    HistoryDialog dlg(history_store_, current_lang_, &window_);
-    connect(&dlg, &HistoryDialog::historyCleared, this,
-            [this]() { history_store_.SaveToFile(history_path_); });
+void TrayController::ShowHistoryDialog(int initial_tab) {
+    HistoryDialog dlg(history_store_, app_history_store_, current_lang_, initial_tab, &window_);
+    connect(&dlg, &HistoryDialog::historyCleared, this, [this]() {
+        history_store_.SaveToFile(history_path_);
+        app_history_store_.SaveToFile(app_history_path_);
+    });
+    connect(&dlg, &HistoryDialog::openLiveAppMonitorRequested, this,
+            &TrayController::ShowProcessTrafficDialog);
     dlg.exec();
 }
 

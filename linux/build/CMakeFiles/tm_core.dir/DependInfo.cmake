@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.cpp" "CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/alert_engine.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.cpp" "CMakeFiles/tm_core.dir/src/core/app_config.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/app_config.cpp.o.d"
+  "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.cpp" "CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.cpp" "CMakeFiles/tm_core.dir/src/core/history_store.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/history_store.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.cpp" "CMakeFiles/tm_core.dir/src/core/lang_loader.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/lang_loader.cpp.o.d"
   "/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.cpp" "CMakeFiles/tm_core.dir/src/core/paths.cpp.o" "gcc" "CMakeFiles/tm_core.dir/src/core/paths.cpp.o.d"

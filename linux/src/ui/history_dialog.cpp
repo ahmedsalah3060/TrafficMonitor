@@ -12,16 +12,68 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPushButton>
-#include <QTabWidget>
+#include <QSplitter>
 #include <QToolTip>
 #include <QVBoxLayout>
 
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <iomanip>
 #include <map>
+#include <set>
 
 namespace tm_linux {
+
+namespace {
+
+class NumericSortItem : public QTableWidgetItem {
+public:
+    NumericSortItem(const QString& text, double sort_val) : QTableWidgetItem(text) {
+        setData(Qt::UserRole, sort_val);
+        setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    }
+
+    bool operator<(const QTableWidgetItem& other) const override {
+        return data(Qt::UserRole).toDouble() < other.data(Qt::UserRole).toDouble();
+    }
+};
+
+QString FormatBytesHuman(uint64_t bytes) {
+    constexpr double kKiB = 1024.0;
+    constexpr double kMiB = 1024.0 * 1024.0;
+    constexpr double kGiB = 1024.0 * 1024.0 * 1024.0;
+
+    const double v = static_cast<double>(bytes);
+    if (v >= kGiB) {
+        return QString::number(v / kGiB, 'f', 2) + QStringLiteral(" GB");
+    }
+    if (v >= kMiB) {
+        return QString::number(v / kMiB, 'f', 2) + QStringLiteral(" MB");
+    }
+    if (v >= kKiB) {
+        return QString::number(v / kKiB, 'f', 1) + QStringLiteral(" KB");
+    }
+    return QString::number(bytes) + QStringLiteral(" B");
+}
+
+std::string EscapeCsvField(const std::string& field) {
+    if (field.find_first_of(",\"\n\r") == std::string::npos) {
+        return field;
+    }
+    std::string out = "\"";
+    for (char c : field) {
+        if (c == '"') {
+            out += "\"\"";
+        } else {
+            out.push_back(c);
+        }
+    }
+    out.push_back('"');
+    return out;
+}
+
+}  // namespace
 
 TrafficChartWidget::TrafficChartWidget(QWidget* parent) : QWidget(parent) {
     setMinimumHeight(240);
@@ -109,10 +161,12 @@ void TrafficChartWidget::paintEvent(QPaintEvent* /*event*/) {
         const int x = cx - bar_w / 2;
 
         const double total_frac = scale_ratio(b.TotalKib());
-        const int total_h = (b.TotalKib() > 0) ? std::max(2, static_cast<int>(total_frac * plot.height())) : 0;
-        const double down_share = (b.TotalKib() > 0)
-                                      ? (static_cast<double>(b.down_kib) / static_cast<double>(b.TotalKib()))
-                                      : 0.0;
+        const int total_h =
+            (b.TotalKib() > 0) ? std::max(2, static_cast<int>(total_frac * plot.height())) : 0;
+        const double down_share =
+            (b.TotalKib() > 0)
+                ? (static_cast<double>(b.down_kib) / static_cast<double>(b.TotalKib()))
+                : 0.0;
         const int down_h = static_cast<int>(total_h * down_share);
         const int up_h = std::max(0, total_h - down_h);
 
@@ -162,6 +216,7 @@ void TrafficChartWidget::mouseMoveEvent(QMouseEvent* event) {
 
 HistoryCalendarWidget::HistoryCalendarWidget(QWidget* parent) : QWidget(parent) {
     setMinimumSize(460, 270);
+    setCursor(Qt::PointingHandCursor);
 }
 
 void HistoryCalendarWidget::SetMonthData(int year,
@@ -172,6 +227,7 @@ void HistoryCalendarWidget::SetMonthData(int year,
     month_ = month;
     lang_ = lang;
     day_totals_kib_.assign(32, 0);
+    day_rects_.assign(32, QRect());
     max_day_kib_ = 1;
 
     for (const auto& rec : store.Records()) {
@@ -217,6 +273,8 @@ void HistoryCalendarWidget::paintEvent(QPaintEvent* /*event*/) {
     const int days_in_month = first.daysInMonth();
     const QDate today = QDate::currentDate();
 
+    day_rects_.assign(32, QRect());
+
     QFont small_font = p.font();
     small_font.setPointSize(std::max(7, small_font.pointSize() - 1));
 
@@ -225,14 +283,16 @@ void HistoryCalendarWidget::paintEvent(QPaintEvent* /*event*/) {
         const int r = idx / 7;
         const int c = idx % 7;
         const QRect cell(c * cell_w + 1, header_h + r * cell_h + 1, cell_w - 2, cell_h - 2);
+        day_rects_[static_cast<std::size_t>(d)] = cell;
 
-        const bool is_today = (year_ == today.year() && month_ == today.month() && d == today.day());
+        const bool is_today =
+            (year_ == today.year() && month_ == today.month() && d == today.day());
         p.fillRect(cell, is_today ? QColor(42, 62, 92) : QColor(36, 42, 54));
 
         const uint64_t kib = day_totals_kib_[static_cast<std::size_t>(d)];
         if (kib > 0) {
-            const double frac = std::clamp(static_cast<double>(kib) / static_cast<double>(max_day_kib_),
-                                           0.05, 1.0);
+            const double frac =
+                std::clamp(static_cast<double>(kib) / static_cast<double>(max_day_kib_), 0.05, 1.0);
             const int bar_h = std::max(3, static_cast<int>(frac * (cell.height() / 3)));
             p.fillRect(QRect(cell.left() + 2, cell.bottom() - bar_h - 1, cell.width() - 4, bar_h),
                        QColor(56, 189, 248, 170));
@@ -256,17 +316,34 @@ void HistoryCalendarWidget::paintEvent(QPaintEvent* /*event*/) {
     }
 }
 
-HistoryDialog::HistoryDialog(HistoryStore& store, const LanguagePack& lang, QWidget* parent)
-    : QDialog(parent), store_(store), lang_(lang) {
+void HistoryCalendarWidget::mousePressEvent(QMouseEvent* event) {
+    if (event->button() == Qt::LeftButton) {
+        const QPoint pos = event->position().toPoint();
+        for (int d = 1; d <= 31; ++d) {
+            if (day_rects_[static_cast<std::size_t>(d)].contains(pos)) {
+                emit dayClicked(year_, month_, d);
+                return;
+            }
+        }
+    }
+    QWidget::mousePressEvent(event);
+}
+
+HistoryDialog::HistoryDialog(HistoryStore& store,
+                             AppHistoryStore& app_store,
+                             const LanguagePack& lang,
+                             int initial_tab,
+                             QWidget* parent)
+    : QDialog(parent), store_(store), app_store_(app_store), lang_(lang) {
     setWindowTitle(
         QString::fromStdString(lang_.GetClean("TXT_TITLE_HISTORY_TRAFFIC",
                                               "Historical Traffic Statistics")));
-    resize(680, 470);
+    resize(780, 580);
 
     auto* vbox = new QVBoxLayout(this);
-    auto* tabs = new QTabWidget(this);
+    tabs_ = new QTabWidget(this);
 
-    // Tab 1: Graph + List View
+    // Tab 1: Graph View
     auto* graph_tab = new QWidget(this);
     auto* gbox = new QVBoxLayout(graph_tab);
     auto* grow = new QHBoxLayout();
@@ -300,9 +377,9 @@ HistoryDialog::HistoryDialog(HistoryStore& store, const LanguagePack& lang, QWid
 
     chart_ = new TrafficChartWidget(graph_tab);
     gbox->addWidget(chart_, 1);
-    tabs->addTab(graph_tab, QString::fromStdString(lang_.GetClean("IDS_FIGURE", "Figure")));
+    tabs_->addTab(graph_tab, QString::fromStdString(lang_.GetClean("IDS_FIGURE", "Figure")));
 
-    // Tab 2: Calendar View (Windows CHistoryTrafficCalendarDlg parity)
+    // Tab 2: Calendar View (click any day to inspect its per-app breakdown)
     auto* cal_tab = new QWidget(this);
     auto* cbox = new QVBoxLayout(cal_tab);
     auto* crow = new QHBoxLayout();
@@ -339,13 +416,20 @@ HistoryDialog::HistoryDialog(HistoryStore& store, const LanguagePack& lang, QWid
 
     calendar_ = new HistoryCalendarWidget(cal_tab);
     cbox->addWidget(calendar_, 1);
-    tabs->addTab(cal_tab,
-                 QString::fromStdString(lang_.GetClean("IDS_CALENDAR_VIEW", "Calendar View")));
+    auto* cal_hint = new QLabel(
+        QStringLiteral("Tip: Click any day in the calendar to view its per-application usage."),
+        cal_tab);
+    cal_hint->setStyleSheet(QStringLiteral("QLabel { color: gray; font-size: 11px; }"));
+    cbox->addWidget(cal_hint);
+    tabs_->addTab(cal_tab,
+                  QString::fromStdString(lang_.GetClean("IDS_CALENDAR_VIEW", "Calendar View")));
 
-    // Tab 3: List View
+    // Tab 3: List View + Daily Per-App Breakdown
     auto* table_tab = new QWidget(this);
     auto* tbox = new QVBoxLayout(table_tab);
-    table_ = new QTableWidget(table_tab);
+    auto* splitter = new QSplitter(Qt::Vertical, table_tab);
+
+    table_ = new QTableWidget(splitter);
     table_->setColumnCount(4);
     table_->setHorizontalHeaderLabels({
         QString::fromStdString(lang_.GetClean("IDS_DATE", "Date")),
@@ -356,17 +440,62 @@ HistoryDialog::HistoryDialog(HistoryStore& store, const LanguagePack& lang, QWid
     table_->horizontalHeader()->setStretchLastSection(true);
     table_->verticalHeader()->setVisible(false);
     table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    tbox->addWidget(table_);
-    tabs->addTab(table_tab, QString::fromStdString(lang_.GetClean("IDS_LIST_VIEW", "List View")));
+    table_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table_->setSelectionMode(QAbstractItemView::SingleSelection);
+    table_->setAlternatingRowColors(true);
+    splitter->addWidget(table_);
 
-    vbox->addWidget(tabs, 1);
+    auto* detail_container = new QWidget(splitter);
+    auto* detail_layout = new QVBoxLayout(detail_container);
+    detail_layout->setContentsMargins(0, 4, 0, 0);
+
+    day_detail_label_ = new QLabel(
+        QStringLiteral("Select a day above to inspect per-application traffic."), detail_container);
+    day_detail_label_->setStyleSheet(
+        QStringLiteral("QLabel { font-weight: bold; padding: 4px 2px; }"));
+    detail_layout->addWidget(day_detail_label_);
+
+    app_table_ = new QTableWidget(detail_container);
+    app_table_->setColumnCount(5);
+    app_table_->setHorizontalHeaderLabels({
+        QStringLiteral("Application"),
+        QStringLiteral("↑ Upload"),
+        QStringLiteral("↓ Download"),
+        QStringLiteral("Total"),
+        QStringLiteral("Share %"),
+    });
+    app_table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
+    for (int c = 1; c < 5; ++c) {
+        app_table_->horizontalHeader()->setSectionResizeMode(c, QHeaderView::ResizeToContents);
+    }
+    app_table_->verticalHeader()->setVisible(false);
+    app_table_->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    app_table_->setSelectionBehavior(QAbstractItemView::SelectRows);
+    app_table_->setAlternatingRowColors(true);
+    app_table_->setSortingEnabled(true);
+    detail_layout->addWidget(app_table_, 1);
+
+    splitter->addWidget(detail_container);
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 1);
+    tbox->addWidget(splitter, 1);
+    tabs_->addTab(table_tab, QString::fromStdString(lang_.GetClean("IDS_LIST_VIEW", "List View")));
+
+    vbox->addWidget(tabs_, 1);
 
     auto* bottom_row = new QHBoxLayout();
     auto* export_btn = new QPushButton(QStringLiteral("Export CSV..."), this);
+    auto* export_apps_btn = new QPushButton(QStringLiteral("Export App CSV..."), this);
+    auto* live_apps_btn = new QPushButton(QStringLiteral("Live App Monitor..."), this);
     auto* clear_btn = new QPushButton(QStringLiteral("Clear History..."), this);
     connect(export_btn, &QPushButton::clicked, this, &HistoryDialog::ExportCsv);
+    connect(export_apps_btn, &QPushButton::clicked, this, &HistoryDialog::ExportDetailedCsv);
+    connect(live_apps_btn, &QPushButton::clicked, this,
+            [this]() { emit openLiveAppMonitorRequested(); });
     connect(clear_btn, &QPushButton::clicked, this, &HistoryDialog::ClearHistory);
     bottom_row->addWidget(export_btn);
+    bottom_row->addWidget(export_apps_btn);
+    bottom_row->addWidget(live_apps_btn);
     bottom_row->addWidget(clear_btn);
     bottom_row->addStretch();
 
@@ -376,16 +505,40 @@ HistoryDialog::HistoryDialog(HistoryStore& store, const LanguagePack& lang, QWid
     vbox->addLayout(bottom_row);
 
     connect(range_combo_, &QComboBox::currentIndexChanged, this, &HistoryDialog::RebuildViews);
-    connect(scale_combo_, &QComboBox::currentIndexChanged, this, [this](int idx) {
-        chart_->SetLogScale(idx == 1);
-    });
+    connect(scale_combo_, &QComboBox::currentIndexChanged, this,
+            [this](int idx) { chart_->SetLogScale(idx == 1); });
     connect(cal_year_spin_, qOverload<int>(&QSpinBox::valueChanged), this,
             &HistoryDialog::RebuildCalendar);
     connect(cal_month_combo_, &QComboBox::currentIndexChanged, this,
             &HistoryDialog::RebuildCalendar);
+    connect(table_, &QTableWidget::itemSelectionChanged, this,
+            &HistoryDialog::OnDayRowSelectionChanged);
+    connect(calendar_, &HistoryCalendarWidget::dayClicked, this,
+            [this](int year, int month, int day) { SelectDate(year, month, day); });
 
     RebuildViews();
     RebuildCalendar();
+
+    if (initial_tab >= 0 && initial_tab < tabs_->count()) {
+        tabs_->setCurrentIndex(initial_tab);
+    }
+}
+
+void HistoryDialog::SelectDate(int year, int month, int day) {
+    tabs_->setCurrentIndex(2);
+    const QString target = QString("%1-%2-%3")
+                               .arg(year, 4, 10, QLatin1Char('0'))
+                               .arg(month, 2, 10, QLatin1Char('0'))
+                               .arg(day, 2, 10, QLatin1Char('0'));
+    for (int r = 0; r < table_->rowCount(); ++r) {
+        if (auto* item = table_->item(r, 0); item && item->text() == target) {
+            table_->selectRow(r);
+            table_->scrollToItem(item);
+            PopulateAppBreakdown(year, month, day);
+            return;
+        }
+    }
+    PopulateAppBreakdown(year, month, day);
 }
 
 std::vector<TrafficBarBucket> HistoryDialog::AggregateBuckets(int mode) const {
@@ -419,7 +572,8 @@ std::vector<TrafficBarBucket> HistoryDialog::AggregateBuckets(int mode) const {
             const QDate d(r.year, r.month, r.day);
             int week_year = r.year;
             const int week = d.isValid() ? d.weekNumber(&week_year) : 1;
-            key = QString("%1-W%2").arg(week_year).arg(week, 2, 10, QLatin1Char('0')).toStdString();
+            key =
+                QString("%1-W%2").arg(week_year).arg(week, 2, 10, QLatin1Char('0')).toStdString();
         } else if (mode == 2) {
             key = QString("%1-%2").arg(r.year).arg(r.month, 2, 10, QLatin1Char('0')).toStdString();
         } else if (mode == 3) {
@@ -449,21 +603,118 @@ void HistoryDialog::RebuildViews() {
     const int mode = range_combo_->currentData().toInt();
     chart_->SetBuckets(AggregateBuckets(mode));
 
-    const auto& records = store_.Records();
-    table_->setRowCount(static_cast<int>(records.size()));
-    for (int i = 0; i < static_cast<int>(records.size()); ++i) {
-        const auto& r = records[static_cast<std::size_t>(i)];
-        const QString date_str = QString("%1-%2-%3")
-                                     .arg(r.year, 4, 10, QLatin1Char('0'))
-                                     .arg(r.month, 2, 10, QLatin1Char('0'))
-                                     .arg(r.day, 2, 10, QLatin1Char('0'));
-        table_->setItem(i, 0, new QTableWidgetItem(date_str));
-        table_->setItem(i, 1, new QTableWidgetItem(FloatingWindow::FormatTrafficKib(r.up_kib)));
-        table_->setItem(i, 2, new QTableWidgetItem(FloatingWindow::FormatTrafficKib(r.down_kib)));
-        table_->setItem(i, 3,
+    // Merge dates from daily history store and per-app history store, newest first.
+    std::set<std::string, std::greater<std::string>> all_dates;
+    for (const auto& r : store_.Records()) {
+        all_dates.insert(AppHistoryStore::FormatDateKey(r.year, r.month, r.day));
+    }
+    for (const auto& d : app_store_.GetDates()) {
+        all_dates.insert(AppHistoryStore::FormatDateKey(d.year, d.month, d.day));
+    }
+
+    table_->setRowCount(static_cast<int>(all_dates.size()));
+    int row = 0;
+    for (const auto& date_key : all_dates) {
+        int y = 0;
+        int m = 0;
+        int d = 0;
+        AppHistoryStore::ParseDateKey(date_key, y, m, d);
+        const DailyTrafficRecord r = store_.GetForDate(y, m, d);
+
+        auto* date_item = new QTableWidgetItem(QString::fromStdString(date_key));
+        date_item->setData(Qt::UserRole, y * 10000 + m * 100 + d);
+        table_->setItem(row, 0, date_item);
+        table_->setItem(row, 1, new QTableWidgetItem(FloatingWindow::FormatTrafficKib(r.up_kib)));
+        table_->setItem(row, 2, new QTableWidgetItem(FloatingWindow::FormatTrafficKib(r.down_kib)));
+        table_->setItem(row, 3,
                         new QTableWidgetItem(FloatingWindow::FormatTrafficKib(r.TotalKib())));
+        ++row;
     }
     table_->resizeColumnsToContents();
+
+    if (table_->rowCount() > 0) {
+        table_->selectRow(0);
+        OnDayRowSelectionChanged();
+    } else {
+        day_detail_label_->setText(
+            QStringLiteral("No historical traffic recorded yet."));
+        app_table_->setRowCount(0);
+    }
+}
+
+void HistoryDialog::OnDayRowSelectionChanged() {
+    const int row = table_->currentRow();
+    if (row < 0) {
+        return;
+    }
+    auto* item = table_->item(row, 0);
+    if (!item) {
+        return;
+    }
+    const int encoded = item->data(Qt::UserRole).toInt();
+    const int y = encoded / 10000;
+    const int m = (encoded / 100) % 100;
+    const int d = encoded % 100;
+    PopulateAppBreakdown(y, m, d);
+}
+
+void HistoryDialog::PopulateAppBreakdown(int year, int month, int day) {
+    const QString date_str = QString("%1-%2-%3")
+                                 .arg(year, 4, 10, QLatin1Char('0'))
+                                 .arg(month, 2, 10, QLatin1Char('0'))
+                                 .arg(day, 2, 10, QLatin1Char('0'));
+    const DailyTrafficRecord day_rec = store_.GetForDate(year, month, day);
+    const auto apps = app_store_.GetAppsForDate(year, month, day);
+    const auto [tracked_up, tracked_down] = app_store_.GetTrackedTotalsForDate(year, month, day);
+    const uint64_t tracked_total = tracked_up + tracked_down;
+
+    if (apps.empty()) {
+        day_detail_label_->setText(
+            QString("%1 — Day Total: %2 (↑ %3 | ↓ %4)  •  No per-app traffic recorded for this day")
+                .arg(date_str, FloatingWindow::FormatTrafficKib(day_rec.TotalKib()),
+                     FloatingWindow::FormatTrafficKib(day_rec.up_kib),
+                     FloatingWindow::FormatTrafficKib(day_rec.down_kib)));
+        app_table_->setRowCount(0);
+        return;
+    }
+
+    day_detail_label_->setText(
+        QString("%1 — Day Total: %2 (↑ %3 | ↓ %4)  •  Apps Tracked: %5 (%6 apps)")
+            .arg(date_str, FloatingWindow::FormatTrafficKib(day_rec.TotalKib()),
+                 FloatingWindow::FormatTrafficKib(day_rec.up_kib),
+                 FloatingWindow::FormatTrafficKib(day_rec.down_kib),
+                 FormatBytesHuman(tracked_total), QString::number(apps.size())));
+
+    app_table_->setSortingEnabled(false);
+    app_table_->setRowCount(static_cast<int>(apps.size()));
+
+    for (int i = 0; i < static_cast<int>(apps.size()); ++i) {
+        const auto& entry = apps[static_cast<std::size_t>(i)];
+        const double pct =
+            (tracked_total > 0)
+                ? (100.0 * static_cast<double>(entry.TotalBytes()) /
+                   static_cast<double>(tracked_total))
+                : 0.0;
+
+        app_table_->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(entry.app_name)));
+        app_table_->setItem(
+            i, 1,
+            new NumericSortItem(FormatBytesHuman(entry.up_bytes),
+                                static_cast<double>(entry.up_bytes)));
+        app_table_->setItem(
+            i, 2,
+            new NumericSortItem(FormatBytesHuman(entry.down_bytes),
+                                static_cast<double>(entry.down_bytes)));
+        app_table_->setItem(
+            i, 3,
+            new NumericSortItem(FormatBytesHuman(entry.TotalBytes()),
+                                static_cast<double>(entry.TotalBytes())));
+        app_table_->setItem(
+            i, 4, new NumericSortItem(QString::number(pct, 'f', 1) + QStringLiteral("%"), pct));
+    }
+
+    app_table_->setSortingEnabled(true);
+    app_table_->sortByColumn(3, Qt::DescendingOrder);
 }
 
 void HistoryDialog::RebuildCalendar() {
@@ -503,13 +754,48 @@ void HistoryDialog::ExportCsv() {
     }
 }
 
+void HistoryDialog::ExportDetailedCsv() {
+    const QString path = QFileDialog::getSaveFileName(
+        this, QStringLiteral("Export Daily Per-App Traffic"),
+        QStringLiteral("traffic_history_by_app.csv"), QStringLiteral("CSV Files (*.csv)"));
+    if (path.isEmpty()) {
+        return;
+    }
+    std::ofstream ofs(path.toStdString(), std::ios::trunc);
+    if (!ofs.is_open()) {
+        QMessageBox::warning(this, QStringLiteral("Export Failed"),
+                             QStringLiteral("Could not open the selected file for writing."));
+        return;
+    }
+    ofs << "Date,Application,Upload_Bytes,Download_Bytes,Total_Bytes,Share_Percent\n";
+    for (const auto& d : app_store_.GetDates()) {
+        const auto apps = app_store_.GetAppsForDate(d.year, d.month, d.day);
+        const auto [up_sum, down_sum] = app_store_.GetTrackedTotalsForDate(d.year, d.month, d.day);
+        const uint64_t total_sum = up_sum + down_sum;
+        const std::string date_str = AppHistoryStore::FormatDateKey(d.year, d.month, d.day);
+        for (const auto& entry : apps) {
+            const double pct =
+                (total_sum > 0)
+                    ? (100.0 * static_cast<double>(entry.TotalBytes()) /
+                       static_cast<double>(total_sum))
+                    : 0.0;
+            ofs << date_str << ',' << EscapeCsvField(entry.app_name) << ',' << entry.up_bytes
+                << ',' << entry.down_bytes << ',' << entry.TotalBytes() << ','
+                << std::fixed << std::setprecision(2) << pct << '\n';
+        }
+    }
+}
+
 void HistoryDialog::ClearHistory() {
     const auto ans = QMessageBox::question(
         this, QStringLiteral("Clear Historical Traffic"),
-        QStringLiteral("Delete all recorded historical traffic data? This cannot be undone."),
+        QStringLiteral(
+            "Delete all recorded daily and per-application historical traffic data? This cannot be "
+            "undone."),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (ans == QMessageBox::Yes) {
         store_.Clear();
+        app_store_.Clear();
         RebuildViews();
         RebuildCalendar();
         emit historyCleared();

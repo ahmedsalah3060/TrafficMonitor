@@ -78,7 +78,11 @@ template <> constexpr inline auto tm_linux::TrayController::qt_create_metaobject
         // Slot 'ShowProcessTrafficDialog'
         QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'ShowHistoryDialog'
-        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::SlotData<void(int)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 3 },
+        }}),
+        // Slot 'ShowHistoryDialog'
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPublic | QMC::MethodCloned, QMetaType::Void),
         // Slot 'OpenTaskManager'
         QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'CheckForUpdates'
@@ -128,14 +132,15 @@ void tm_linux::TrayController::qt_static_metacall(QObject *_o, QMetaObject::Call
         case 3: _t->ShowIconSelectDialog(); break;
         case 4: _t->ShowConnectionDetailsDialog(); break;
         case 5: _t->ShowProcessTrafficDialog(); break;
-        case 6: _t->ShowHistoryDialog(); break;
-        case 7: _t->OpenTaskManager(); break;
-        case 8: _t->CheckForUpdates((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
-        case 9: _t->CheckForUpdates(); break;
-        case 10: _t->ShowAboutDialog(); break;
-        case 11: _t->OnTick(); break;
-        case 12: _t->OnHotkeyTriggered((*reinterpret_cast<std::add_pointer_t<HotkeyAction>>(_a[1]))); break;
-        case 13: _t->ShowContextMenu((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
+        case 6: _t->ShowHistoryDialog((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 7: _t->ShowHistoryDialog(); break;
+        case 8: _t->OpenTaskManager(); break;
+        case 9: _t->CheckForUpdates((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 10: _t->CheckForUpdates(); break;
+        case 11: _t->ShowAboutDialog(); break;
+        case 12: _t->OnTick(); break;
+        case 13: _t->OnHotkeyTriggered((*reinterpret_cast<std::add_pointer_t<HotkeyAction>>(_a[1]))); break;
+        case 14: _t->ShowContextMenu((*reinterpret_cast<std::add_pointer_t<QPoint>>(_a[1]))); break;
         default: ;
         }
     }
@@ -160,14 +165,14 @@ int tm_linux::TrayController::qt_metacall(QMetaObject::Call _c, int _id, void **
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 14)
+        if (_id < 15)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 14;
+        _id -= 15;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 14)
+        if (_id < 15)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 14;
+        _id -= 15;
     }
     return _id;
 }

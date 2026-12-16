@@ -1,4 +1,4 @@
-﻿
+
 // TrafficMonitorDlg.cpp : 实现文件
 //
 
@@ -694,17 +694,20 @@ void CTrafficMonitorDlg::SaveHistoryTraffic()
 {
     // 使用增量保存，只更新第一行和今天的记录，减少I/O操作
     m_history_traffic.SaveTodayOnly();
+    m_app_history_traffic.Save();
 }
 
 void CTrafficMonitorDlg::SaveHistoryTrafficFull()
 {
     // 完整保存，用于程序退出时确保所有数据都保存
     m_history_traffic.Save();
+    m_app_history_traffic.Save();
 }
 
 void CTrafficMonitorDlg::LoadHistoryTraffic()
 {
     m_history_traffic.Load();
+    m_app_history_traffic.Load();
     CHistoryTrafficFile backup_file(theApp.m_history_traffic_path + L".bak");
     backup_file.LoadSize();     //读取备份文件中流量记录的数量
     
@@ -1314,6 +1317,23 @@ void CTrafficMonitorDlg::DoMonitorAcquisition()
     theApp.m_today_down_traffic += cur_in_speed;
     m_history_traffic.GetTodayTraffic().up_kBytes = theApp.m_today_up_traffic / 1024u;
     m_history_traffic.GetTodayTraffic().down_kBytes = theApp.m_today_down_traffic / 1024u;
+
+    // 统计每个应用程序的每日流量
+    {
+        const double dt_sec = (theApp.m_general_data.monitor_time_span > 0)
+            ? (static_cast<double>(theApp.m_general_data.monitor_time_span) / 1000.0)
+            : 1.0;
+        const WinProcessTrafficSnapshot proc_snap = m_process_net_monitor.Sample(dt_sec);
+        for (const auto& app : proc_snap.apps)
+        {
+            if (app.delta_tx_bytes > 0 || app.delta_rx_bytes > 0)
+            {
+                m_app_history_traffic.AddAppTraffic(current_time.wYear, current_time.wMonth,
+                                                    current_time.wDay, app.app_name,
+                                                    app.delta_tx_bytes, app.delta_rx_bytes);
+            }
+        }
+    }
     //每隔30秒保存一次流量历史记录
     if (m_monitor_time_cnt % GetMonitorTimerCount(30) == GetMonitorTimerCount(30) - 1)
     {
@@ -2651,7 +2671,7 @@ void CTrafficMonitorDlg::OnChangeSkin()
 void CTrafficMonitorDlg::OnTrafficHistory()
 {
     // TODO: 在此添加命令处理程序代码
-    CHistoryTrafficDlg historyDlg(m_history_traffic.GetTraffics());
+    CHistoryTrafficDlg historyDlg(m_history_traffic.GetTraffics(), &m_app_history_traffic);
     historyDlg.DoModal();
 }
 

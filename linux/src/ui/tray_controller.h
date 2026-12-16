@@ -2,6 +2,7 @@
 
 #include "core/alert_engine.h"
 #include "core/app_config.h"
+#include "core/app_history_store.h"
 #include "core/history_store.h"
 #include "core/lang_loader.h"
 #include "core/paths.h"
@@ -54,7 +55,7 @@ public slots:
     void ShowIconSelectDialog();
     void ShowConnectionDetailsDialog();
     void ShowProcessTrafficDialog();
-    void ShowHistoryDialog();
+    void ShowHistoryDialog(int initial_tab = 0);
     void OpenTaskManager();
     void CheckForUpdates(bool user_initiated = true);
     void ShowAboutDialog();
@@ -88,11 +89,13 @@ private:
     SysMonitor sys_monitor_;
     HwmonMonitor hwmon_monitor_;
     HistoryStore history_store_;
+    AppHistoryStore app_history_store_;
     PluginManager plugin_manager_;
     AlertEngine alert_engine_;
     UpdateChecker update_checker_;
     bool update_check_user_initiated_ = false;
     std::filesystem::path history_path_;
+    std::filesystem::path app_history_path_;
 
     std::vector<std::filesystem::path> available_skins_;
     std::vector<std::filesystem::path> available_langs_;

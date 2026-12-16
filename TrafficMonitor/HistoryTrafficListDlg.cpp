@@ -1,4 +1,4 @@
-﻿// HistoryTrafficList.cpp: 实现文件
+// HistoryTrafficList.cpp: 实现文件
 //
 
 #include "stdafx.h"
@@ -10,10 +10,51 @@
 
 // CHistoryTrafficListDlgDlg 对话框
 
+namespace
+{
+constexpr UINT IDC_EXPORT_APP_CSV_BTN = 45001;
+constexpr UINT IDC_APP_DETAIL_LIST = 45002;
+constexpr UINT IDC_APP_DETAIL_LABEL = 45003;
+
+CString FormatBytesWin(uint64_t bytes)
+{
+    CString out;
+    constexpr double kKiB = 1024.0;
+    constexpr double kMiB = 1024.0 * 1024.0;
+    constexpr double kGiB = 1024.0 * 1024.0 * 1024.0;
+    const double v = static_cast<double>(bytes);
+    if (v >= kGiB)
+        out.Format(_T("%.2f GB"), v / kGiB);
+    else if (v >= kMiB)
+        out.Format(_T("%.2f MB"), v / kMiB);
+    else if (v >= kKiB)
+        out.Format(_T("%.1f KB"), v / kKiB);
+    else
+        out.Format(_T("%llu B"), static_cast<unsigned long long>(bytes));
+    return out;
+}
+
+CString Utf8ToCString(const std::string& s)
+{
+    if (s.empty())
+        return CString();
+    const int len = MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), nullptr, 0);
+    if (len <= 0)
+        return CString(s.c_str());
+    std::wstring ws(static_cast<std::size_t>(len), L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, s.data(), static_cast<int>(s.size()), &ws[0], len);
+    return CString(ws.c_str());
+}
+}  // namespace
+
 IMPLEMENT_DYNAMIC(CHistoryTrafficListDlg, CTabDlg)
 
-CHistoryTrafficListDlg::CHistoryTrafficListDlg(deque<HistoryTraffic>& history_traffics, CWnd* pParent /*=nullptr*/)
-	: CTabDlg(IDD_HISTORY_TRAFFIC_LIST_DIALOG, pParent), m_history_traffics(history_traffics)
+CHistoryTrafficListDlg::CHistoryTrafficListDlg(deque<HistoryTraffic>& history_traffics,
+                                               CAppHistoryTrafficFile* app_history /*=nullptr*/,
+                                               CWnd* pParent /*=nullptr*/)
+	: CTabDlg(IDD_HISTORY_TRAFFIC_LIST_DIALOG, pParent),
+	  m_history_traffics(history_traffics),
+	  m_app_history(app_history)
 {
 
 }
@@ -199,6 +240,103 @@ void CHistoryTrafficListDlg::ShowListData()
             AddListRow(data, max_traffic);
         }
     }
+
+    if (theApp.m_cfg_data.m_view_type == HistoryTrafficViewType::HV_DAY &&
+        !m_history_traffics.empty())
+    {
+        m_history_list.SetItemState(0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+        PopulateAppDetails(m_history_traffics[0].year, m_history_traffics[0].month,
+                           m_history_traffics[0].day);
+    }
+    else if (IsWindow(m_app_detail_list.GetSafeHwnd()))
+    {
+        m_app_detail_list.DeleteAllItems();
+        if (IsWindow(m_app_detail_label.GetSafeHwnd()))
+        {
+            m_app_detail_label.SetWindowText(_T("Switch to Day view and select a date to view per-application traffic."));
+        }
+    }
+}
+
+void CHistoryTrafficListDlg::LayoutControls()
+{
+    if (!IsWindow(m_history_list.GetSafeHwnd()) || !IsWindow(m_app_detail_list.GetSafeHwnd()))
+        return;
+
+    CRect client_rc;
+    GetClientRect(&client_rc);
+    CRect list_rc;
+    m_history_list.GetWindowRect(&list_rc);
+    ScreenToClient(&list_rc);
+
+    const int top_y = list_rc.top;
+    const int margin = list_rc.left;
+    const int avail_h = max(theApp.DPI(160), client_rc.Height() - top_y - margin);
+    const int avail_w = max(theApp.DPI(200), client_rc.Width() - margin * 2);
+    const int label_h = theApp.DPI(22);
+    const int gap = theApp.DPI(6);
+    const int btn_w = theApp.DPI(120);
+
+    const int top_list_h = max(theApp.DPI(80), (avail_h - label_h - gap * 2) * 55 / 100);
+    const int detail_y = top_y + top_list_h + gap;
+    const int detail_list_y = detail_y + label_h + theApp.DPI(4);
+    const int detail_list_h = max(theApp.DPI(60), client_rc.Height() - detail_list_y - margin);
+
+    m_history_list.MoveWindow(margin, top_y, avail_w, top_list_h);
+    m_app_detail_label.MoveWindow(margin, detail_y, max(theApp.DPI(80), avail_w - btn_w - gap), label_h);
+    m_export_app_csv_btn.MoveWindow(margin + avail_w - btn_w, detail_y - theApp.DPI(2), btn_w, label_h + theApp.DPI(2));
+    m_app_detail_list.MoveWindow(margin, detail_list_y, avail_w, detail_list_h);
+
+    const int col_app = max(theApp.DPI(120), avail_w * 34 / 100);
+    const int col_num = max(theApp.DPI(70), avail_w * 16 / 100);
+    const int col_pct = max(theApp.DPI(55), avail_w - col_app - col_num * 3 - theApp.DPI(22));
+    m_app_detail_list.SetColumnWidth(0, col_app);
+    m_app_detail_list.SetColumnWidth(1, col_num);
+    m_app_detail_list.SetColumnWidth(2, col_num);
+    m_app_detail_list.SetColumnWidth(3, col_num);
+    m_app_detail_list.SetColumnWidth(4, col_pct);
+}
+
+void CHistoryTrafficListDlg::PopulateAppDetails(int year, int month, int day)
+{
+    if (!IsWindow(m_app_detail_list.GetSafeHwnd()))
+        return;
+
+    m_app_detail_list.DeleteAllItems();
+    if (m_app_history == nullptr)
+        return;
+
+    const auto apps = m_app_history->GetAppsForDate(year, month, day);
+    const auto totals = m_app_history->GetTrackedTotalsForDate(year, month, day);
+    const uint64_t tracked_total = totals.first + totals.second;
+
+    CString header;
+    if (apps.empty())
+    {
+        header.Format(_T("%.4d-%.2d-%.2d  |  No per-application traffic recorded for this day"),
+                      year, month, day);
+        m_app_detail_label.SetWindowText(header);
+        return;
+    }
+
+    header.Format(_T("%.4d-%.2d-%.2d  |  Tracked Apps: %s (%zu apps)"),
+                  year, month, day, FormatBytesWin(tracked_total).GetString(), apps.size());
+    m_app_detail_label.SetWindowText(header);
+
+    for (size_t i = 0; i < apps.size(); ++i)
+    {
+        const auto& e = apps[i];
+        const double pct = (tracked_total > 0)
+            ? (100.0 * static_cast<double>(e.TotalBytes()) / static_cast<double>(tracked_total))
+            : 0.0;
+        const int row = m_app_detail_list.InsertItem(static_cast<int>(i), Utf8ToCString(e.app_name));
+        m_app_detail_list.SetItemText(row, 1, FormatBytesWin(e.up_bytes));
+        m_app_detail_list.SetItemText(row, 2, FormatBytesWin(e.down_bytes));
+        m_app_detail_list.SetItemText(row, 3, FormatBytesWin(e.TotalBytes()));
+        CString pct_str;
+        pct_str.Format(_T("%.1f%%"), pct);
+        m_app_detail_list.SetItemText(row, 4, pct_str);
+    }
 }
 
 void CHistoryTrafficListDlg::DoDataExchange(CDataExchange* pDX)
@@ -217,6 +355,8 @@ BEGIN_MESSAGE_MAP(CHistoryTrafficListDlg, CTabDlg)
     ON_WM_SIZE()
     ON_CBN_SELCHANGE(IDC_VIEW_TYPE_COMBO, &CHistoryTrafficListDlg::OnCbnSelchangeViewTypeCombo)
     ON_CBN_SELCHANGE(IDC_VIEW_SCALE_COMBO, &CHistoryTrafficListDlg::OnCbnSelchangeViewScaleCombo)
+    ON_NOTIFY(LVN_ITEMCHANGED, IDC_HISTORY_INFO_LIST, &CHistoryTrafficListDlg::OnLvnItemchangedHistoryInfoList)
+    ON_BN_CLICKED(IDC_EXPORT_APP_CSV_BTN, &CHistoryTrafficListDlg::OnBnClickedExportAppCsv)
 END_MESSAGE_MAP()
 
 
@@ -255,6 +395,27 @@ BOOL CHistoryTrafficListDlg::OnInitDialog()
     m_view_scale_combo.AddString(CCommon::LoadText(IDS_LINEAR_SCALE));
     m_view_scale_combo.AddString(CCommon::LoadText(IDS_LOG_SCALE));
     m_view_scale_combo.SetCurSel(theApp.m_cfg_data.m_use_log_scale ? 1 : 0);
+
+    // Create per-application daily breakdown controls dynamically
+    m_app_detail_label.Create(_T("Per-Application Traffic"), WS_CHILD | WS_VISIBLE | SS_LEFT | SS_ENDELLIPSIS,
+                              CRect(0, 0, 100, 20), this, IDC_APP_DETAIL_LABEL);
+    m_app_detail_label.SetFont(GetFont());
+
+    m_export_app_csv_btn.Create(_T("Export App CSV..."), WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+                                CRect(0, 0, 100, 22), this, IDC_EXPORT_APP_CSV_BTN);
+    m_export_app_csv_btn.SetFont(GetFont());
+
+    m_app_detail_list.Create(WS_CHILD | WS_VISIBLE | WS_BORDER | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS,
+                             CRect(0, 0, 100, 100), this, IDC_APP_DETAIL_LIST);
+    m_app_detail_list.SetFont(GetFont());
+    m_app_detail_list.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES | LVS_EX_LABELTIP);
+    m_app_detail_list.InsertColumn(0, _T("Application"), LVCFMT_LEFT, theApp.DPI(160));
+    m_app_detail_list.InsertColumn(1, CCommon::LoadText(IDS_UPLOAD), LVCFMT_RIGHT, theApp.DPI(85));
+    m_app_detail_list.InsertColumn(2, CCommon::LoadText(IDS_DOWNLOAD), LVCFMT_RIGHT, theApp.DPI(85));
+    m_app_detail_list.InsertColumn(3, CCommon::LoadText(IDS_TRAFFIC_USED), LVCFMT_RIGHT, theApp.DPI(85));
+    m_app_detail_list.InsertColumn(4, _T("Share %"), LVCFMT_RIGHT, theApp.DPI(65));
+
+    LayoutControls();
 
     //显示列表数据
     ShowListData();
@@ -329,6 +490,7 @@ void CHistoryTrafficListDlg::OnSize(UINT nType, int cx, int cy)
     // TODO: 在此处添加消息处理程序代码
     if (nType != SIZE_MINIMIZED)
     {
+        LayoutControls();
         std::vector<int> widths;
         if(CalculateColumeWidth(widths))
         {
@@ -354,4 +516,37 @@ void CHistoryTrafficListDlg::OnCbnSelchangeViewScaleCombo()
     // TODO: 在此添加控件通知处理程序代码
     theApp.m_cfg_data.m_use_log_scale = (m_view_scale_combo.GetCurSel() != 0);
     m_history_list.SetDrawItemRangInLogScale(theApp.m_cfg_data.m_use_log_scale);
+}
+
+void CHistoryTrafficListDlg::OnLvnItemchangedHistoryInfoList(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMLISTVIEW pNMLV = reinterpret_cast<LPNMLISTVIEW>(pNMHDR);
+    if ((pNMLV->uChanged & LVIF_STATE) && (pNMLV->uNewState & LVIS_SELECTED))
+    {
+        if (theApp.m_cfg_data.m_view_type == HistoryTrafficViewType::HV_DAY &&
+            pNMLV->iItem >= 0 && static_cast<size_t>(pNMLV->iItem) < m_history_traffics.size())
+        {
+            const auto& rec = m_history_traffics[static_cast<size_t>(pNMLV->iItem)];
+            PopulateAppDetails(rec.year, rec.month, rec.day);
+        }
+    }
+    *pResult = 0;
+}
+
+void CHistoryTrafficListDlg::OnBnClickedExportAppCsv()
+{
+    if (m_app_history == nullptr)
+        return;
+
+    CFileDialog dlg(FALSE, _T("csv"), _T("traffic_history_by_app.csv"),
+                    OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
+                    _T("CSV Files (*.csv)|*.csv|All Files (*.*)|*.*||"), this);
+    if (dlg.DoModal() == IDOK)
+    {
+        const std::wstring path = dlg.GetPathName().GetString();
+        if (!m_app_history->ExportDetailedCsv(path))
+        {
+            MessageBox(_T("Failed to export per-application traffic CSV."), APP_NAME, MB_OK | MB_ICONWARNING);
+        }
+    }
 }

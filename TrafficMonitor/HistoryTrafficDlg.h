@@ -1,8 +1,9 @@
-﻿#pragma once
+#pragma once
 #include "afxcmn.h"
 #include "Common.h"
 #include "HistoryTrafficListDlg.h"
 #include "HistoryTrafficCalendarDlg.h"
+#include "AppHistoryTrafficFile.h"
 #include "BaseDialog.h"
 
 // CHistoryTrafficDlg 对话框
@@ -12,7 +13,9 @@ class CHistoryTrafficDlg : public CBaseDialog
     DECLARE_DYNAMIC(CHistoryTrafficDlg)
 
 public:
-    CHistoryTrafficDlg(deque<HistoryTraffic>& history_traffics, CWnd* pParent = NULL);   // 标准构造函数
+    CHistoryTrafficDlg(deque<HistoryTraffic>& history_traffics,
+                       CAppHistoryTrafficFile* app_history = nullptr,
+                       CWnd* pParent = NULL);   // 标准构造函数
     virtual ~CHistoryTrafficDlg();
 
     // 对话框数据

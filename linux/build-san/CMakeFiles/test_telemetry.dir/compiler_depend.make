@@ -205,6 +205,7 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downlo
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/hwmon_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_details.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/net_monitor.h \
+  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h \
   /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -243,6 +244,8 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downlo
   /usr/include/c++/16/bits/functexcept.h \
   /usr/include/c++/16/bits/functional_hash.h \
   /usr/include/c++/16/bits/hash_bytes.h \
+  /usr/include/c++/16/bits/hashtable.h \
+  /usr/include/c++/16/bits/hashtable_policy.h \
   /usr/include/c++/16/bits/invoke.h \
   /usr/include/c++/16/bits/ios_base.h \
   /usr/include/c++/16/bits/istream.tcc \
@@ -300,6 +303,7 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downlo
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
   /usr/include/c++/16/bits/unique_ptr.h \
+  /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
   /usr/include/c++/16/bits/utility.h \
@@ -365,6 +369,7 @@ CMakeFiles/test_telemetry.dir/tests/test_telemetry.cpp.o: /home/mr_hacker/Downlo
   /usr/include/c++/16/tuple \
   /usr/include/c++/16/type_traits \
   /usr/include/c++/16/typeinfo \
+  /usr/include/c++/16/unordered_map \
   /usr/include/c++/16/vector \
   /usr/include/ctype.h \
   /usr/include/endian.h \
@@ -818,13 +823,25 @@ CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 
 /usr/include/c++/16/bits/predefined_ops.h:
 
-/usr/include/c++/16/bits/ostream_print.h:
-
 /usr/include/c++/16/bits/ostream_insert.h:
 
 /usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h:
 
 /usr/include/c++/16/bits/ostream.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
+/usr/include/c++/16/ext/atomicity.h:
+
+/usr/include/c++/16/bits/new_throw.h:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
+
+/usr/include/c++/16/bits/new_except.h:
+
+/usr/include/c++/16/map:
+
+/usr/include/c++/16/bits/new_allocator.h:
 
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/sys_monitor.h:
 
@@ -872,13 +889,11 @@ CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiVersionlessAliasTargets.cmake:
 
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-/usr/include/c++/16/bits/new_except.h:
-
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Gui/Qt6GuiTargets-none.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake:
+
+/usr/include/c++/16/unordered_map:
 
 /usr/include/c++/16/bits/localefwd.h:
 
@@ -901,6 +916,10 @@ CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 /usr/lib/x86_64-linux-gnu/cmake/Qt6Core/Qt6CoreAdditionalTargetInfo.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake:
+
+/usr/include/c++/16/bits/ostream_print.h:
+
+/usr/include/c++/16/bits/hashtable_policy.h:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6DBusTools/Qt6DBusToolsConfig.cmake:
 
@@ -1096,6 +1115,8 @@ CMakeFiles/test_telemetry.dir/test_telemetry_autogen/mocs_compilation.cpp.o:
 
 /usr/include/c++/16/ext/alloc_traits.h:
 
+/usr/include/c++/16/bits/unordered_map.h:
+
 /usr/share/cmake-4.3/Modules/FindFreetype.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6/QtFeatureCommon.cmake:
@@ -1264,6 +1285,8 @@ CMakeFiles/4.3.4/CMakeCXXCompiler.cmake:
 
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfig.cmake:
 
+/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h:
+
 /usr/lib/x86_64-linux-gnu/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets-none.cmake:
 
 /usr/include/c++/16/iosfwd:
@@ -1420,6 +1443,8 @@ test_telemetry_autogen/mocs_compilation.cpp:
 
 /usr/include/alloca.h:
 
+/usr/include/c++/16/bits/hashtable.h:
+
 /usr/include/c++/16/clocale:
 
 /usr/include/asm-generic/errno-base.h:
@@ -1508,12 +1533,6 @@ test_telemetry_autogen/mocs_compilation.cpp:
 
 /usr/include/c++/16/bits/locale_classes.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/c++/16/ext/atomicity.h:
-
-/usr/include/c++/16/bits/new_throw.h:
-
 /usr/include/c++/16/bits/locale_classes.tcc:
 
 /usr/include/c++/16/bits/locale_conv.h:
@@ -1527,7 +1546,3 @@ test_telemetry_autogen/mocs_compilation.cpp:
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 
 /usr/include/c++/16/bits/memoryfwd.h:
-
-/usr/include/c++/16/map:
-
-/usr/include/c++/16/bits/new_allocator.h:

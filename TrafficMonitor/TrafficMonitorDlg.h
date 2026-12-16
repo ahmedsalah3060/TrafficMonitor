@@ -1,4 +1,4 @@
-﻿
+
 // TrafficMonitorDlg.h : 头文件
 //
 
@@ -25,6 +25,8 @@
 #include "PdhHardwareQuery/GpuUsage.h"
 #include "PdhHardwareQuery/DiskUsage.h"
 #include "HistoryTrafficFile.h"
+#include "AppHistoryTrafficFile.h"
+#include "ProcessNetMonitor.h"
 
 // CTrafficMonitorDlg 对话框
 class CTrafficMonitorDlg : public CDialog
@@ -118,6 +120,8 @@ protected:
 
     SYSTEMTIME m_start_time;    //程序启动时的时间
     CHistoryTrafficFile m_history_traffic{ theApp.m_history_traffic_path }; //储存历史流量
+    CAppHistoryTrafficFile m_app_history_traffic{ theApp.m_app_history_traffic_path };
+    CProcessNetMonitor m_process_net_monitor;
 
     CToolTipCtrl m_tool_tips;
 

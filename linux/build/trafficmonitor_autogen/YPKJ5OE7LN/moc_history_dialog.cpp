@@ -96,10 +96,19 @@ template <> constexpr inline auto tm_linux::HistoryCalendarWidget::qt_create_met
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "tm_linux::HistoryCalendarWidget"
+        "tm_linux::HistoryCalendarWidget",
+        "dayClicked",
+        "",
+        "year",
+        "month",
+        "day"
     };
 
     QtMocHelpers::UintData qt_methods {
+        // Signal 'dayClicked'
+        QtMocHelpers::SignalData<void(int, int, int)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 3 }, { QMetaType::Int, 4 }, { QMetaType::Int, 5 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -121,10 +130,16 @@ Q_CONSTINIT const QMetaObject tm_linux::HistoryCalendarWidget::staticMetaObject 
 void tm_linux::HistoryCalendarWidget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<HistoryCalendarWidget *>(_o);
-    (void)_t;
-    (void)_c;
-    (void)_id;
-    (void)_a;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->dayClicked((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[3]))); break;
+        default: ;
+        }
+    }
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (HistoryCalendarWidget::*)(int , int , int )>(_a, &HistoryCalendarWidget::dayClicked, 0))
+            return;
+    }
 }
 
 const QMetaObject *tm_linux::HistoryCalendarWidget::metaObject() const
@@ -143,7 +158,25 @@ void *tm_linux::HistoryCalendarWidget::qt_metacast(const char *_clname)
 int tm_linux::HistoryCalendarWidget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
+    if (_id < 0)
+        return _id;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        if (_id < 1)
+            qt_static_metacall(this, _c, _id, _a);
+        _id -= 1;
+    }
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
+        if (_id < 1)
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
+        _id -= 1;
+    }
     return _id;
+}
+
+// SIGNAL 0
+void tm_linux::HistoryCalendarWidget::dayClicked(int _t1, int _t2, int _t3)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2, _t3);
 }
 namespace {
 struct qt_meta_tag_ZN8tm_linux13HistoryDialogE_t {};
@@ -156,23 +189,32 @@ template <> constexpr inline auto tm_linux::HistoryDialog::qt_create_metaobjectd
         "tm_linux::HistoryDialog",
         "historyCleared",
         "",
+        "openLiveAppMonitorRequested",
         "RebuildViews",
         "RebuildCalendar",
+        "OnDayRowSelectionChanged",
         "ExportCsv",
+        "ExportDetailedCsv",
         "ClearHistory"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'historyCleared'
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'openLiveAppMonitorRequested'
+        QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'RebuildViews'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'RebuildCalendar'
         QtMocHelpers::SlotData<void()>(4, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'ExportCsv'
+        // Slot 'RebuildCalendar'
         QtMocHelpers::SlotData<void()>(5, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'ClearHistory'
+        // Slot 'OnDayRowSelectionChanged'
         QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'ExportCsv'
+        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'ExportDetailedCsv'
+        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'ClearHistory'
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -197,15 +239,20 @@ void tm_linux::HistoryDialog::qt_static_metacall(QObject *_o, QMetaObject::Call 
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
         case 0: _t->historyCleared(); break;
-        case 1: _t->RebuildViews(); break;
-        case 2: _t->RebuildCalendar(); break;
-        case 3: _t->ExportCsv(); break;
-        case 4: _t->ClearHistory(); break;
+        case 1: _t->openLiveAppMonitorRequested(); break;
+        case 2: _t->RebuildViews(); break;
+        case 3: _t->RebuildCalendar(); break;
+        case 4: _t->OnDayRowSelectionChanged(); break;
+        case 5: _t->ExportCsv(); break;
+        case 6: _t->ExportDetailedCsv(); break;
+        case 7: _t->ClearHistory(); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
         if (QtMocHelpers::indexOfMethod<void (HistoryDialog::*)()>(_a, &HistoryDialog::historyCleared, 0))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (HistoryDialog::*)()>(_a, &HistoryDialog::openLiveAppMonitorRequested, 1))
             return;
     }
 }
@@ -229,14 +276,14 @@ int tm_linux::HistoryDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 5)
+        if (_id < 8)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 5;
+        _id -= 8;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 5)
+        if (_id < 8)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 5;
+        _id -= 8;
     }
     return _id;
 }
@@ -245,5 +292,11 @@ int tm_linux::HistoryDialog::qt_metacall(QMetaObject::Call _c, int _id, void **_
 void tm_linux::HistoryDialog::historyCleared()
 {
     QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
+}
+
+// SIGNAL 1
+void tm_linux::HistoryDialog::openLiveAppMonitorRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 1, nullptr);
 }
 QT_WARNING_POP

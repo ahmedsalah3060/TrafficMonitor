@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="资源文件">
@@ -394,6 +394,12 @@
     <ClInclude Include="HistoryTrafficFile.h">
       <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
     </ClInclude>
+    <ClInclude Include="AppHistoryTrafficFile.h">
+      <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
+    </ClInclude>
+    <ClInclude Include="ProcessNetMonitor.h">
+      <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
+    </ClInclude>
     <ClInclude Include="Test.h">
       <Filter>测试</Filter>
     </ClInclude>
@@ -691,6 +697,12 @@
       <Filter>源文件和头文件\对话框类\选项设置对话框\AutoAdaptSettingsDlg</Filter>
     </ClCompile>
     <ClCompile Include="HistoryTrafficFile.cpp">
+      <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
+    </ClCompile>
+    <ClCompile Include="AppHistoryTrafficFile.cpp">
+      <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
+    </ClCompile>
+    <ClCompile Include="ProcessNetMonitor.cpp">
       <Filter>源文件和头文件\公共的类\HistoryTrafficFile</Filter>
     </ClCompile>
     <ClCompile Include="Test.cpp">

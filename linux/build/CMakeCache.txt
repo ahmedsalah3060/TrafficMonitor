@@ -392,6 +392,9 @@ SITE:STRING=mr-hacker
 //Build Qt 6 desktop application
 TM_BUILD_UI:BOOL=ON
 
+//Embed private bundle RPATH for self-contained packaging
+TM_BUNDLE_RPATH:BOOL=OFF
+
 //Enable ELF hardening compiler/linker flags
 TM_ENABLE_HARDENING:BOOL=ON
 

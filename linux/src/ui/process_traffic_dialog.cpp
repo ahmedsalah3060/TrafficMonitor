@@ -4,12 +4,15 @@
 
 #include <QApplication>
 #include <QClipboard>
+#include <QDate>
 #include <QDialogButtonBox>
 #include <QHBoxLayout>
 #include <QHeaderView>
 #include <QMenu>
 #include <QPushButton>
 #include <QVBoxLayout>
+
+#include <unordered_map>
 
 namespace tm_linux {
 
@@ -62,10 +65,11 @@ QString FormatPidsTooltip(const std::vector<int>& pids) {
 ProcessTrafficDialog::ProcessTrafficDialog(const AppConfig& config,
                                            const LanguagePack& lang,
                                            bool include_loopback,
+                                           const AppHistoryStore* app_history,
                                            QWidget* parent)
-    : QDialog(parent), config_(config), lang_(lang) {
+    : QDialog(parent), config_(config), lang_(lang), app_history_(app_history) {
     setWindowTitle(QStringLiteral("App Network Usage Monitor"));
-    resize(780, 480);
+    resize(840, 500);
 
     auto* vbox = new QVBoxLayout(this);
 
@@ -88,23 +92,27 @@ ProcessTrafficDialog::ProcessTrafficDialog(const AppConfig& config,
     loopback_cb_->setChecked(include_loopback);
     controls->addWidget(loopback_cb_);
 
-    auto* reset_btn = new QPushButton(QStringLiteral("Reset Totals"), this);
+    auto* reset_btn = new QPushButton(QStringLiteral("Reset Session"), this);
     controls->addWidget(reset_btn);
+
+    auto* history_btn = new QPushButton(QStringLiteral("Daily History..."), this);
+    controls->addWidget(history_btn);
     vbox->addLayout(controls);
 
     table_ = new QTableWidget(this);
-    table_->setColumnCount(7);
+    table_->setColumnCount(8);
     table_->setHorizontalHeaderLabels({
         QStringLiteral("Application"),
         QStringLiteral("Conns"),
         QStringLiteral("↓ Download"),
         QStringLiteral("↑ Upload"),
-        QStringLiteral("Total ↓"),
-        QStringLiteral("Total ↑"),
-        QStringLiteral("Total Usage"),
+        QStringLiteral("Session ↓"),
+        QStringLiteral("Session ↑"),
+        QStringLiteral("Today Total"),
+        QStringLiteral("Today %"),
     });
     table_->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
-    for (int col = 1; col < 7; ++col) {
+    for (int col = 1; col < 8; ++col) {
         table_->horizontalHeader()->setSectionResizeMode(col, QHeaderView::ResizeToContents);
     }
     table_->verticalHeader()->setVisible(false);
@@ -156,6 +164,8 @@ ProcessTrafficDialog::ProcessTrafficDialog(const AppConfig& config,
             [this](bool checked) { emit includeLoopbackChanged(checked); });
     connect(reset_btn, &QPushButton::clicked, this,
             [this]() { emit resetTotalsRequested(); });
+    connect(history_btn, &QPushButton::clicked, this,
+            [this]() { emit openDailyHistoryRequested(); });
 }
 
 void ProcessTrafficDialog::UpdateConfig(const AppConfig& config) {
@@ -201,7 +211,31 @@ void ProcessTrafficDialog::RebuildTable() {
     table_->setSortingEnabled(false);
     table_->setRowCount(0);
 
+    // Load today's persisted per-app totals so closed apps and today's shares are visible.
+    std::unordered_map<std::string, DailyAppTrafficEntry> today_map;
+    uint64_t today_tracked_total = 0;
+    if (app_history_) {
+        const QDate today = QDate::currentDate();
+        for (const auto& entry : app_history_->GetAppsForDate(today.year(), today.month(), today.day())) {
+            today_tracked_total += entry.TotalBytes();
+            today_map[entry.app_name] = entry;
+        }
+    }
+
+    // Merge live apps with persisted today apps.
+    std::unordered_map<std::string, AppNetworkUsage> merged;
     for (const auto& app : latest_.apps) {
+        merged[app.app_name] = app;
+    }
+    for (const auto& [name, entry] : today_map) {
+        if (merged.find(name) == merged.end()) {
+            AppNetworkUsage offline;
+            offline.app_name = name;
+            merged[name] = std::move(offline);
+        }
+    }
+
+    for (const auto& [_, app] : merged) {
         const QString app_name = QString::fromStdString(app.app_name);
         if (!filter.isEmpty() && !app_name.contains(filter, Qt::CaseInsensitive)) {
             continue;
@@ -209,6 +243,16 @@ void ProcessTrafficDialog::RebuildTable() {
         if (active_only && app.TotalBytesPerSec() <= 0.0) {
             continue;
         }
+
+        uint64_t today_bytes = app.TotalBytes();
+        if (const auto it = today_map.find(app.app_name); it != today_map.end()) {
+            today_bytes = it->second.TotalBytes();
+        }
+        const double today_pct =
+            (today_tracked_total > 0)
+                ? (100.0 * static_cast<double>(today_bytes) /
+                   static_cast<double>(today_tracked_total))
+                : 0.0;
 
         const int row = table_->rowCount();
         table_->insertRow(row);
@@ -242,8 +286,12 @@ void ProcessTrafficDialog::RebuildTable() {
                         new NumericTableItem(FormatBytesHuman(app.total_tx_bytes),
                                              static_cast<double>(app.total_tx_bytes)));
         table_->setItem(row, 6,
-                        new NumericTableItem(FormatBytesHuman(app.TotalBytes()),
-                                             static_cast<double>(app.TotalBytes())));
+                        new NumericTableItem(FormatBytesHuman(today_bytes),
+                                             static_cast<double>(today_bytes)));
+        table_->setItem(row, 7,
+                        new NumericTableItem(QString::number(today_pct, 'f', 1) +
+                                                 QStringLiteral("%"),
+                                             today_pct));
     }
 
     table_->setSortingEnabled(true);

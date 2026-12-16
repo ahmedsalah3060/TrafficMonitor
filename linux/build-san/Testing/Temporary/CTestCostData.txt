@@ -1,5 +1,5 @@
-telemetry_unit_tests 12 0.00678033
-core_unit_tests 10 0.00447562
-platform_unit_tests 9 0.00348215
-plugin_unit_tests 6 0.00488917
+telemetry_unit_tests 13 0.00819112
+core_unit_tests 11 0.00421548
+platform_unit_tests 10 0.00504786
+plugin_unit_tests 7 0.00517305
 ---

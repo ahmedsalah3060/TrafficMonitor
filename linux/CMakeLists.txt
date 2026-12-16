@@ -74,6 +74,7 @@ add_library(tm_core STATIC
     src/core/skin_loader.cpp
     src/core/lang_loader.cpp
     src/core/history_store.cpp
+    src/core/app_history_store.cpp
     src/core/url_guard.cpp
     src/core/app_config.cpp
     src/core/alert_engine.cpp

@@ -1,4 +1,4 @@
-﻿// HistoryTrafficDlg.cpp : 实现文件
+// HistoryTrafficDlg.cpp : 实现文件
 //
 
 #include "stdafx.h"
@@ -11,8 +11,13 @@
 
 IMPLEMENT_DYNAMIC(CHistoryTrafficDlg, CBaseDialog)
 
-CHistoryTrafficDlg::CHistoryTrafficDlg(deque<HistoryTraffic>& history_traffics, CWnd* pParent /*=NULL*/)
-    : CBaseDialog(IDD_HISTORY_TRAFFIC_DIALOG, pParent), m_history_traffics(history_traffics), m_tab1_dlg(history_traffics, this), m_tab2_dlg(history_traffics, this)
+CHistoryTrafficDlg::CHistoryTrafficDlg(deque<HistoryTraffic>& history_traffics,
+                                       CAppHistoryTrafficFile* app_history /*=nullptr*/,
+                                       CWnd* pParent /*=NULL*/)
+    : CBaseDialog(IDD_HISTORY_TRAFFIC_DIALOG, pParent),
+      m_history_traffics(history_traffics),
+      m_tab1_dlg(history_traffics, app_history, this),
+      m_tab2_dlg(history_traffics, this)
 {
 
 }

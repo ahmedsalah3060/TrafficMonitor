@@ -1,4 +1,4 @@
-﻿
+
 // TrafficMonitor.cpp : 定义应用程序的类行为。
 //
 
@@ -956,6 +956,7 @@ BOOL CTrafficMonitorApp::InitInstance()
     //AppData里面的程序配置文件路径
     m_config_path = m_config_dir + L"config.ini";
     m_history_traffic_path = m_config_dir + L"history_traffic.dat";
+    m_app_history_traffic_path = m_config_dir + L"app_history_traffic.json";
     m_log_path = m_config_dir + L"error.log";
 
     //#ifndef _DEBUG

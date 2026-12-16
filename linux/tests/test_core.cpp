@@ -1,5 +1,6 @@
 #include "core/alert_engine.h"
 #include "core/app_config.h"
+#include "core/app_history_store.h"
 #include "core/history_store.h"
 #include "core/lang_loader.h"
 #include "core/paths.h"
@@ -337,6 +338,55 @@ void TestAlertEngine() {
     Expect(ev3.size() == 3, "AlertEngine should fire again after cooldown");
 }
 
+void TestAppHistoryStore() {
+    tm_linux::AppHistoryStore store;
+    store.AddAppTraffic(2026, 12, 16, "firefox", 1024, 9000);
+    store.AddAppTraffic(2026, 12, 16, "firefox", 500, 1000);
+    store.AddAppTraffic(2026, 12, 16, "chrome \"beta\"", 2048, 20000);
+    store.AddAppTraffic(2026, 12, 15, "curl", 100, 500);
+    store.AddAppTraffic(2026, 12, 15, "", 100, 500);  // ignored
+
+    const auto dates = store.GetDates();
+    Expect(dates.size() == 2, "AppHistoryStore should have 2 dates");
+    Expect(dates[0].year == 2026 && dates[0].month == 12 && dates[0].day == 16,
+           "AppHistoryStore newest date should be 2026-12-16");
+
+    const auto apps16 = store.GetAppsForDate(2026, 12, 16);
+    Expect(apps16.size() == 2, "2026-12-16 should have 2 apps");
+    Expect(apps16[0].app_name == "chrome \"beta\"" && apps16[0].up_bytes == 2048 &&
+               apps16[0].down_bytes == 20000,
+           "Top app on 2026-12-16 should be chrome beta sorted by total");
+    Expect(apps16[1].app_name == "firefox" && apps16[1].up_bytes == 1524 &&
+               apps16[1].down_bytes == 10000,
+           "Firefox accumulation mismatch");
+
+    const auto totals16 = store.GetTrackedTotalsForDate(2026, 12, 16);
+    Expect(totals16.first == 3572 && totals16.second == 30000,
+           "Tracked totals for 2026-12-16 mismatch");
+
+    const std::filesystem::path tmp_file =
+        std::filesystem::temp_directory_path() / "tm_test_app_history.json";
+    Expect(store.SaveToFile(tmp_file), "AppHistoryStore::SaveToFile failed");
+
+    tm_linux::AppHistoryStore reloaded;
+    Expect(reloaded.LoadFromFile(tmp_file), "AppHistoryStore::LoadFromFile failed");
+    const auto reloaded_apps16 = reloaded.GetAppsForDate(2026, 12, 16);
+    Expect(reloaded_apps16.size() == 2, "Reloaded app count mismatch");
+    Expect(reloaded_apps16[0].app_name == "chrome \"beta\"" &&
+               reloaded_apps16[0].TotalBytes() == 22048,
+           "Reloaded escaped app name mismatch");
+    Expect(reloaded_apps16[1].app_name == "firefox" && reloaded_apps16[1].up_bytes == 1524 &&
+               reloaded_apps16[1].down_bytes == 10000,
+           "Reloaded firefox counters mismatch");
+
+    reloaded.ClearDate(2026, 12, 15);
+    Expect(!reloaded.HasDate(2026, 12, 15), "ClearDate failed");
+    Expect(reloaded.HasDate(2026, 12, 16), "ClearDate removed wrong date");
+
+    std::error_code ec;
+    std::filesystem::remove(tmp_file, ec);
+}
+
 }  // namespace
 
 int main() {
@@ -347,6 +397,7 @@ int main() {
     TestPaths();
     TestAppConfig();
     TestAlertEngine();
+    TestAppHistoryStore();
 
     if (g_failures == 0) {
         std::cout << "All core unit tests passed.\n";

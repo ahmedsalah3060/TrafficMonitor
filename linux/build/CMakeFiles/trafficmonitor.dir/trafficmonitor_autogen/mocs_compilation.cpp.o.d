@@ -490,6 +490,7 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/YPKJ5OE7LN/moc_history_dialog.cpp \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/YPKJ5OE7LN/../../../src/ui/history_dialog.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlabel.h \
@@ -499,6 +500,7 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qspinbox.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextcursor.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpen.h \
@@ -522,7 +524,6 @@ CMakeFiles/trafficmonitor.dir/trafficmonitor_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
- /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/YPKJ5OE7LN/moc_process_traffic_dialog.cpp \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/build/trafficmonitor_autogen/YPKJ5OE7LN/../../../src/ui/process_traffic_dialog.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLineEdit \
