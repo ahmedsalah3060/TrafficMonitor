@@ -210,6 +210,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o: \
  /usr/include/c++/16/bits/stl_vector.h \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h \
  /usr/include/c++/16/unordered_map \
@@ -504,6 +505,9 @@ CMakeFiles/trafficmonitor.dir/src/ui/process_traffic_dialog.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication_platform.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/QClipboard \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qclipboard.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDate \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDialogButtonBox \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qdialogbuttonbox.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QHBoxLayout \

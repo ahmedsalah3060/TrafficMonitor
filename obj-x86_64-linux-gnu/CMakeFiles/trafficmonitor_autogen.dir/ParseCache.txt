@@ -9,6 +9,7 @@
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/autostart.h
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h
  mmc:Q_OBJECT
+ mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h
@@ -34,14 +35,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -51,10 +49,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -62,15 +56,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -80,15 +68,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -96,7 +80,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -145,7 +128,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -155,7 +137,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -166,29 +147,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -220,7 +194,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -239,7 +212,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -303,7 +275,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -311,14 +282,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
@@ -487,6 +454,7 @@
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDialog
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox
+ mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTableWidget
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractitemdelegate.h
@@ -550,14 +518,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -567,10 +532,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -578,15 +539,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -596,15 +551,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -612,7 +563,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -661,7 +611,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -671,7 +620,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -682,29 +630,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -736,7 +677,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -755,7 +695,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -819,7 +758,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -827,14 +765,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
@@ -1060,14 +994,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -1077,10 +1008,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -1088,15 +1015,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -1106,15 +1027,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -1122,7 +1039,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -1171,7 +1087,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -1181,7 +1096,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -1192,29 +1106,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -1246,7 +1153,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -1265,7 +1171,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -1329,7 +1234,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -1337,14 +1241,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
@@ -1588,14 +1488,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -1605,10 +1502,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -1616,15 +1509,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -1634,15 +1521,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -1650,7 +1533,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -1699,7 +1581,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -1709,7 +1590,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -1720,29 +1600,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -1774,7 +1647,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -1793,7 +1665,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -1857,7 +1728,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -1865,14 +1735,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
@@ -2074,6 +1940,7 @@
 /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/process_traffic_dialog.h
  mmc:Q_OBJECT
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h
+ mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/skin_loader.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/telemetry/process_net_monitor.h
@@ -2100,14 +1967,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -2117,10 +1981,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -2128,15 +1988,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -2146,15 +2000,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -2162,7 +2012,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -2211,7 +2060,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -2221,7 +2069,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -2232,29 +2079,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -2286,7 +2126,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -2305,7 +2144,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -2369,7 +2207,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -2377,14 +2214,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
@@ -2626,14 +2459,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -2643,10 +2473,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -2654,15 +2480,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -2672,15 +2492,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -2688,7 +2504,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -2737,7 +2552,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -2747,7 +2561,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -2758,29 +2571,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -2812,7 +2618,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -2831,7 +2636,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -2895,7 +2699,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -2903,14 +2706,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint
@@ -3122,14 +2921,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -3140,10 +2936,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -3151,15 +2943,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -3169,15 +2955,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -3185,7 +2967,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -3235,7 +3016,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -3245,7 +3025,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/deque
@@ -3257,29 +3036,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -3311,7 +3083,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -3330,7 +3101,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -3394,7 +3164,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -3402,14 +3171,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/QPoint
@@ -3591,6 +3356,7 @@
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/include/tm_plugin_api.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/alert_engine.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_config.h
+ mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h
  mdp:/home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h
@@ -3631,14 +3397,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -3649,10 +3412,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -3660,15 +3419,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -3678,15 +3431,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -3694,7 +3443,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -3744,7 +3492,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -3754,7 +3501,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/deque
@@ -3766,29 +3512,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -3820,7 +3559,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -3839,7 +3577,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -3903,7 +3640,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -3911,14 +3647,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/QElapsedTimer
@@ -4207,14 +3939,11 @@
  mdp:/usr/include/c++/16/bits/allocator.h
  mdp:/usr/include/c++/16/bits/atomic_base.h
  mdp:/usr/include/c++/16/bits/atomic_lockfree_defines.h
- mdp:/usr/include/c++/16/bits/basic_ios.h
- mdp:/usr/include/c++/16/bits/basic_ios.tcc
  mdp:/usr/include/c++/16/bits/basic_string.h
  mdp:/usr/include/c++/16/bits/basic_string.tcc
  mdp:/usr/include/c++/16/bits/char_traits.h
  mdp:/usr/include/c++/16/bits/charconv.h
  mdp:/usr/include/c++/16/bits/chrono.h
- mdp:/usr/include/c++/16/bits/codecvt.h
  mdp:/usr/include/c++/16/bits/concept_check.h
  mdp:/usr/include/c++/16/bits/cpp_type_traits.h
  mdp:/usr/include/c++/16/bits/cxxabi_forced.h
@@ -4224,10 +3953,6 @@
  mdp:/usr/include/c++/16/bits/exception.h
  mdp:/usr/include/c++/16/bits/exception_defines.h
  mdp:/usr/include/c++/16/bits/exception_ptr.h
- mdp:/usr/include/c++/16/bits/fs_dir.h
- mdp:/usr/include/c++/16/bits/fs_fwd.h
- mdp:/usr/include/c++/16/bits/fs_ops.h
- mdp:/usr/include/c++/16/bits/fs_path.h
  mdp:/usr/include/c++/16/bits/functexcept.h
  mdp:/usr/include/c++/16/bits/functional_hash.h
  mdp:/usr/include/c++/16/bits/hash_bytes.h
@@ -4235,15 +3960,9 @@
  mdp:/usr/include/c++/16/bits/hashtable_policy.h
  mdp:/usr/include/c++/16/bits/invoke.h
  mdp:/usr/include/c++/16/bits/ios_base.h
- mdp:/usr/include/c++/16/bits/istream.tcc
  mdp:/usr/include/c++/16/bits/list.tcc
  mdp:/usr/include/c++/16/bits/locale_classes.h
  mdp:/usr/include/c++/16/bits/locale_classes.tcc
- mdp:/usr/include/c++/16/bits/locale_conv.h
- mdp:/usr/include/c++/16/bits/locale_facets.h
- mdp:/usr/include/c++/16/bits/locale_facets.tcc
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.h
- mdp:/usr/include/c++/16/bits/locale_facets_nonio.tcc
  mdp:/usr/include/c++/16/bits/localefwd.h
  mdp:/usr/include/c++/16/bits/memory_resource.h
  mdp:/usr/include/c++/16/bits/memoryfwd.h
@@ -4253,15 +3972,11 @@
  mdp:/usr/include/c++/16/bits/new_except.h
  mdp:/usr/include/c++/16/bits/new_throw.h
  mdp:/usr/include/c++/16/bits/node_handle.h
- mdp:/usr/include/c++/16/bits/ostream.h
- mdp:/usr/include/c++/16/bits/ostream.tcc
  mdp:/usr/include/c++/16/bits/ostream_insert.h
- mdp:/usr/include/c++/16/bits/ostream_print.h
  mdp:/usr/include/c++/16/bits/parse_numbers.h
  mdp:/usr/include/c++/16/bits/postypes.h
  mdp:/usr/include/c++/16/bits/predefined_ops.h
  mdp:/usr/include/c++/16/bits/ptr_traits.h
- mdp:/usr/include/c++/16/bits/quoted_string.h
  mdp:/usr/include/c++/16/bits/range_access.h
  mdp:/usr/include/c++/16/bits/refwrap.h
  mdp:/usr/include/c++/16/bits/requires_hosted.h
@@ -4269,7 +3984,6 @@
  mdp:/usr/include/c++/16/bits/shared_ptr_atomic.h
  mdp:/usr/include/c++/16/bits/shared_ptr_base.h
  mdp:/usr/include/c++/16/bits/specfun.h
- mdp:/usr/include/c++/16/bits/sstream.tcc
  mdp:/usr/include/c++/16/bits/std_abs.h
  mdp:/usr/include/c++/16/bits/std_function.h
  mdp:/usr/include/c++/16/bits/stdexcept_except.h
@@ -4318,7 +4032,6 @@
  mdp:/usr/include/c++/16/climits
  mdp:/usr/include/c++/16/clocale
  mdp:/usr/include/c++/16/cmath
- mdp:/usr/include/c++/16/codecvt
  mdp:/usr/include/c++/16/compare
  mdp:/usr/include/c++/16/concepts
  mdp:/usr/include/c++/16/cstddef
@@ -4328,7 +4041,6 @@
  mdp:/usr/include/c++/16/cstring
  mdp:/usr/include/c++/16/ctime
  mdp:/usr/include/c++/16/cwchar
- mdp:/usr/include/c++/16/cwctype
  mdp:/usr/include/c++/16/debug/assertions.h
  mdp:/usr/include/c++/16/debug/debug.h
  mdp:/usr/include/c++/16/exception
@@ -4339,29 +4051,22 @@
  mdp:/usr/include/c++/16/ext/numeric_traits.h
  mdp:/usr/include/c++/16/ext/string_conversions.h
  mdp:/usr/include/c++/16/ext/type_traits.h
- mdp:/usr/include/c++/16/filesystem
  mdp:/usr/include/c++/16/functional
  mdp:/usr/include/c++/16/initializer_list
- mdp:/usr/include/c++/16/iomanip
- mdp:/usr/include/c++/16/ios
  mdp:/usr/include/c++/16/iosfwd
- mdp:/usr/include/c++/16/istream
  mdp:/usr/include/c++/16/iterator
  mdp:/usr/include/c++/16/limits
  mdp:/usr/include/c++/16/list
- mdp:/usr/include/c++/16/locale
  mdp:/usr/include/c++/16/map
  mdp:/usr/include/c++/16/memory
  mdp:/usr/include/c++/16/new
  mdp:/usr/include/c++/16/numeric
  mdp:/usr/include/c++/16/optional
- mdp:/usr/include/c++/16/ostream
  mdp:/usr/include/c++/16/pstl/execution_defs.h
  mdp:/usr/include/c++/16/pstl/glue_numeric_defs.h
  mdp:/usr/include/c++/16/pstl/pstl_config.h
  mdp:/usr/include/c++/16/ratio
  mdp:/usr/include/c++/16/set
- mdp:/usr/include/c++/16/sstream
  mdp:/usr/include/c++/16/stdexcept
  mdp:/usr/include/c++/16/streambuf
  mdp:/usr/include/c++/16/string
@@ -4393,7 +4098,6 @@
  mdp:/usr/include/errno.h
  mdp:/usr/include/features-time64.h
  mdp:/usr/include/features.h
- mdp:/usr/include/libintl.h
  mdp:/usr/include/limits.h
  mdp:/usr/include/linux/errno.h
  mdp:/usr/include/linux/limits.h
@@ -4412,7 +4116,6 @@
  mdp:/usr/include/strings.h
  mdp:/usr/include/time.h
  mdp:/usr/include/wchar.h
- mdp:/usr/include/wctype.h
  mdp:/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
  mdp:/usr/include/x86_64-linux-gnu/bits/byteswap.h
  mdp:/usr/include/x86_64-linux-gnu/bits/cpu-set.h
@@ -4476,7 +4179,6 @@
  mdp:/usr/include/x86_64-linux-gnu/bits/waitflags.h
  mdp:/usr/include/x86_64-linux-gnu/bits/waitstatus.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wchar.h
- mdp:/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h
  mdp:/usr/include/x86_64-linux-gnu/bits/wordsize.h
  mdp:/usr/include/x86_64-linux-gnu/bits/xopen_lim.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/atomic_word.h
@@ -4484,14 +4186,10 @@
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++config.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/c++locale.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/cpu_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_base.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/ctype_inline.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/error_constants.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr-default.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/gthr.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/messages_members.h
  mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/os_defines.h
- mdp:/usr/include/x86_64-linux-gnu/c++/16/bits/time_members.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  mdp:/usr/include/x86_64-linux-gnu/gnu/stubs.h
  mdp:/usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer

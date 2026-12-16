@@ -212,6 +212,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/main.cpp.o: \
  /usr/include/c++/16/bits/stl_map.h \
  /usr/include/c++/16/bits/stl_multimap.h /usr/include/c++/16/optional \
  /usr/include/c++/16/bits/enable_special_members.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/plugin_manager.h \

@@ -996,6 +996,30 @@ src/core/app_config.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_config.cpp.s
 .PHONY : src/core/app_config.cpp.s
 
+src/core/app_history_store.o: src/core/app_history_store.cpp.o
+.PHONY : src/core/app_history_store.o
+
+# target to build an object file
+src/core/app_history_store.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.o
+.PHONY : src/core/app_history_store.cpp.o
+
+src/core/app_history_store.i: src/core/app_history_store.cpp.i
+.PHONY : src/core/app_history_store.i
+
+# target to preprocess a source file
+src/core/app_history_store.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.i
+.PHONY : src/core/app_history_store.cpp.i
+
+src/core/app_history_store.s: src/core/app_history_store.cpp.s
+.PHONY : src/core/app_history_store.s
+
+# target to generate assembly for a file
+src/core/app_history_store.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tm_core.dir/build.make CMakeFiles/tm_core.dir/src/core/app_history_store.cpp.s
+.PHONY : src/core/app_history_store.cpp.s
+
 src/core/history_store.o: src/core/history_store.cpp.o
 .PHONY : src/core/history_store.o
 
@@ -2014,6 +2038,9 @@ help:
 	@echo "... src/core/app_config.o"
 	@echo "... src/core/app_config.i"
 	@echo "... src/core/app_config.s"
+	@echo "... src/core/app_history_store.o"
+	@echo "... src/core/app_history_store.i"
+	@echo "... src/core/app_history_store.s"
 	@echo "... src/core/history_store.o"
 	@echo "... src/core/history_store.i"
 	@echo "... src/core/history_store.s"

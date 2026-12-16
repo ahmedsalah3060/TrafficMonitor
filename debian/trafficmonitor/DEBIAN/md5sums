@@ -1,6 +1,6 @@
 6b7f92629666c03f516d5d7df7eab175  usr/include/trafficmonitor/tm_plugin_api.h
 1d9437b95d5055378b124528b699a3c7  usr/lib/trafficmonitor/bin/qt.conf
-76d4e189e5cfc45506ca851eb67693cc  usr/lib/trafficmonitor/bin/trafficmonitor
+63afb6314ed516bb7fbbfc9bcd37f7d1  usr/lib/trafficmonitor/bin/trafficmonitor
 a25251af52f182733863ac29f16d4a0e  usr/lib/trafficmonitor/lib/libICE.so.6
 7d325889162b4f16cee3c242995aa715  usr/lib/trafficmonitor/lib/libLayerShellQtInterface.so.6
 f0a4f9b63d4ac1a26d4eda37c3c74238  usr/lib/trafficmonitor/lib/libQt6Core.so.6

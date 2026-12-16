@@ -1,2 +1,3 @@
+tm:LibcDep=libc6 (>= 2.43)
 misc:Depends=
 misc:Pre-Depends=

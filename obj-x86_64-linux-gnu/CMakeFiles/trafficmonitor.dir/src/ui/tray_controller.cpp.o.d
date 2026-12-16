@@ -212,6 +212,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/optional \
  /usr/include/c++/16/bits/enable_special_members.h \
+ /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/app_history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/history_store.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/lang_loader.h \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/core/paths.h \
@@ -561,6 +562,7 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/history_dialog.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qspinbox.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/icon_select_dialog.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/QIcon \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/options_dialog.h \
@@ -575,7 +577,6 @@ CMakeFiles/trafficmonitor.dir/src/ui/tray_controller.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h \
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
- /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabWidget \
  /home/mr_hacker/Downloads/TrafficMonitor/linux/src/ui/skin_dialog.h \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/QAction \
  /usr/include/x86_64-linux-gnu/qt6/QtGui/QActionGroup \

@@ -43,7 +43,8 @@ template <> constexpr inline auto tm_linux::ProcessTrafficDialog::qt_create_meta
         "resetTotalsRequested",
         "",
         "includeLoopbackChanged",
-        "include_loopback"
+        "include_loopback",
+        "openDailyHistoryRequested"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -53,6 +54,8 @@ template <> constexpr inline auto tm_linux::ProcessTrafficDialog::qt_create_meta
         QtMocHelpers::SignalData<void(bool)>(3, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Bool, 4 },
         }}),
+        // Signal 'openDailyHistoryRequested'
+        QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -78,6 +81,7 @@ void tm_linux::ProcessTrafficDialog::qt_static_metacall(QObject *_o, QMetaObject
         switch (_id) {
         case 0: _t->resetTotalsRequested(); break;
         case 1: _t->includeLoopbackChanged((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 2: _t->openDailyHistoryRequested(); break;
         default: ;
         }
     }
@@ -85,6 +89,8 @@ void tm_linux::ProcessTrafficDialog::qt_static_metacall(QObject *_o, QMetaObject
         if (QtMocHelpers::indexOfMethod<void (ProcessTrafficDialog::*)()>(_a, &ProcessTrafficDialog::resetTotalsRequested, 0))
             return;
         if (QtMocHelpers::indexOfMethod<void (ProcessTrafficDialog::*)(bool )>(_a, &ProcessTrafficDialog::includeLoopbackChanged, 1))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (ProcessTrafficDialog::*)()>(_a, &ProcessTrafficDialog::openDailyHistoryRequested, 2))
             return;
     }
 }
@@ -108,14 +114,14 @@ int tm_linux::ProcessTrafficDialog::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 3;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 3)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 3;
     }
     return _id;
 }
@@ -130,5 +136,11 @@ void tm_linux::ProcessTrafficDialog::resetTotalsRequested()
 void tm_linux::ProcessTrafficDialog::includeLoopbackChanged(bool _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 1, nullptr, _t1);
+}
+
+// SIGNAL 2
+void tm_linux::ProcessTrafficDialog::openDailyHistoryRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
 }
 QT_WARNING_POP

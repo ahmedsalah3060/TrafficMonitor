@@ -1,1 +1,1 @@
-93bab3a3f3c9a80c38aa9992bcded2145c2f9a35e6b495b416dd98ac9b353536  trafficmonitor_1.86.0_amd64.deb
+d7f24524a7204a3c214b3c0927c33d55e24ef2c45886a9989dc40b3ba2c66c9f  trafficmonitor_1.86.0_amd64.deb
