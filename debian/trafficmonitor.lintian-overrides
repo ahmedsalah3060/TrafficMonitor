@@ -3,3 +3,4 @@
 # Linux Mint, and Kali without requiring matching distro Qt6/tinyxml2 versions.
 trafficmonitor: embedded-library *usr/lib/trafficmonitor/lib/*
 trafficmonitor: shared-library-lacks-prerequisites *usr/lib/trafficmonitor/lib/libicudata.so.*
+trafficmonitor: library-not-linked-against-libc *usr/lib/trafficmonitor/lib/*
