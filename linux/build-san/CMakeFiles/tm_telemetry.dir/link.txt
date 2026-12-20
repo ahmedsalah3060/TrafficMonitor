@@ -1,2 +1,0 @@
-/usr/bin/ar qc libtm_telemetry.a CMakeFiles/tm_telemetry.dir/src/telemetry/net_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/net_details.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/process_net_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/sys_monitor.cpp.o CMakeFiles/tm_telemetry.dir/src/telemetry/hwmon_monitor.cpp.o
-/usr/bin/ranlib libtm_telemetry.a

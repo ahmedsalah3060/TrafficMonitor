@@ -54,6 +54,7 @@ jobs:
 
       - name: Run sanitizer unit tests (ASan + UBSan)
         run: |
+          rm -rf linux/build-san
           cmake -S linux -B linux/build-san \
             -DCMAKE_BUILD_TYPE=Debug \
             -DTM_ENABLE_HARDENING=OFF \
@@ -95,7 +96,7 @@ jobs:
           ! grep -q "not found" /tmp/ldd.out
           LD_LIBRARY_PATH=/usr/lib/trafficmonitor/lib ldd \
             /usr/lib/trafficmonitor/qt6/plugins/*/*.so \
-            /usr/lib/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
+            /usr/lib/*/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
           ! grep -q "not found" /tmp/ldd-plugins.out
           set +e
           timeout -s TERM 2 env QT_QPA_PLATFORM=offscreen /usr/bin/trafficmonitor
@@ -142,7 +143,7 @@ jobs:
           ! grep -q "not found" /tmp/ldd.out
           LD_LIBRARY_PATH=/usr/lib/trafficmonitor/lib ldd \
             /usr/lib/trafficmonitor/qt6/plugins/*/*.so \
-            /usr/lib/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
+            /usr/lib/*/trafficmonitor/plugins/*.so | tee /tmp/ldd-plugins.out
           ! grep -q "not found" /tmp/ldd-plugins.out
           set +e
           timeout -s TERM 2 env QT_QPA_PLATFORM=offscreen /usr/bin/trafficmonitor

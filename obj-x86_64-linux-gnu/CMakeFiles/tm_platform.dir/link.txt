@@ -1,2 +1,0 @@
-/usr/bin/x86_64-linux-gnu-ar qc libtm_platform.a CMakeFiles/tm_platform.dir/tm_platform_autogen/mocs_compilation.cpp.o CMakeFiles/tm_platform.dir/src/platform/fullscreen_detector.cpp.o CMakeFiles/tm_platform.dir/src/platform/hotkey_manager.cpp.o CMakeFiles/tm_platform.dir/src/platform/dbus_service.cpp.o CMakeFiles/tm_platform.dir/src/platform/xfce_panel_helper.cpp.o CMakeFiles/tm_platform.dir/src/core/update_checker.cpp.o
-/usr/bin/x86_64-linux-gnu-ranlib libtm_platform.a

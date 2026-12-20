@@ -1,8 +1,0 @@
-{
-  "uuid": "trafficmonitor@linux",
-  "name": "TrafficMonitor Panel Indicator",
-  "description": "Displays live network speed and hardware telemetry from TrafficMonitor via D-Bus.",
-  "shell-version": ["45", "46", "47", "48"],
-  "version": 1,
-  "url": "https://github.com/zhongyang219/TrafficMonitor"
-}

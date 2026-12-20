@@ -300,3 +300,15 @@ __pycache__/
 !/TrafficMonitor/language/*.ini
 *.diagsession
 enc_temp*
+
+# Linux CMake and Debian packaging build outputs
+/linux/build/
+/linux/build-san/
+/obj-*/
+/debian/trafficmonitor/
+/debian/.debhelper/
+/debian/files
+/debian/debhelper-build-stamp
+/debian/*.substvars
+/debian/*.debhelper.log
+/dist/
