@@ -131,6 +131,18 @@ void TestDbusTelemetryService() {
            "DbusTelemetryService GetGenmonOutput mismatch");
     svc.TriggerPanelClick();
     Expect(clicked, "DbusTelemetryService TriggerPanelClick should emit PanelClicked");
+#ifdef __APPLE__
+    Expect(!svc.RegisterOnSessionBus(),
+           "DbusTelemetryService RegisterOnSessionBus should return false on macOS");
+    Expect(!svc.IsRegistered(), "DbusTelemetryService should not be registered on macOS");
+
+    tm_linux::HotkeyManager hk_mgr;
+    Expect(!hk_mgr.IsX11Active(), "HotkeyManager IsX11Active should be false on macOS");
+    Expect(!hk_mgr.IsWaylandPortalAvailable(),
+           "HotkeyManager IsWaylandPortalAvailable should be false on macOS");
+    Expect(!hk_mgr.RegisterAction(tm_linux::HotkeyAction::ToggleFloating, "Ctrl+Alt+T"),
+           "HotkeyManager RegisterAction stub should return false on macOS");
+#endif
 }
 
 }  // namespace

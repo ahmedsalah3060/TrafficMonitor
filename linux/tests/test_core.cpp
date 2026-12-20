@@ -168,7 +168,12 @@ void TestPaths() {
     const auto paths = tm_linux::ResolveAppPaths();
     Expect(!paths.config_dir.empty(), "config_dir should not be empty");
     Expect(!paths.data_dir.empty(), "data_dir should not be empty");
+#ifdef __APPLE__
+    Expect(!paths.system_data.empty(), "system_data should not be empty");
+    Expect(!paths.autostart_dir.empty(), "autostart_dir should not be empty");
+#else
     Expect(paths.system_data == "/usr/share/trafficmonitor", "system_data mismatch");
+#endif
 }
 
 void TestAppConfig() {

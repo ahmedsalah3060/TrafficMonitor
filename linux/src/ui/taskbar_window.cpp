@@ -24,7 +24,11 @@ constexpr std::size_t kMaxHistorySamples = 28;
 TaskbarWindow::TaskbarWindow(QWidget* parent)
     : QWidget(parent,
               Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::Tool |
-                  Qt::WindowDoesNotAcceptFocus | Qt::X11BypassWindowManagerHint) {
+                  Qt::WindowDoesNotAcceptFocus
+#ifndef __APPLE__
+                  | Qt::X11BypassWindowManagerHint
+#endif
+      ) {
     setAttribute(Qt::WA_TranslucentBackground, true);
     setAttribute(Qt::WA_ShowWithoutActivating, true);
     setFixedHeight(34);

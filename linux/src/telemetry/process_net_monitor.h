@@ -77,18 +77,24 @@ private:
         uint64_t total_tx_bytes = 0;
     };
 
+#ifdef __linux__
     std::vector<SocketTrafficRecord> QueryKernelTcpSockets() const;
     void QueryFamilySockets(int fd, int family, uint32_t seq,
                             std::vector<SocketTrafficRecord>& out) const;
     void RefreshInodeCache(const std::vector<SocketTrafficRecord>& sockets);
     std::unordered_map<uint64_t, SocketOwner> ScanProcInodes() const;
     std::string ReadProcessName(int pid) const;
+#endif
 
     bool include_loopback_ = false;
+#ifdef __linux__
     std::string proc_root_;
+#endif
     bool has_previous_ = false;
     std::unordered_map<uint64_t, PrevSocketCounters> prev_sockets_;
+#ifdef __linux__
     std::unordered_map<uint64_t, SocketOwner> inode_cache_;
+#endif
     std::unordered_map<std::string, AppTotals> app_totals_;
 };
 

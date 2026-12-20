@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
+if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin" AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
+endif()
 project(trafficmonitor VERSION 1.86.0 LANGUAGES CXX)
+if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,22 +29,26 @@ target_compile_options(tm_plugin_build_options INTERFACE
 if(TM_ENABLE_HARDENING)
     target_compile_options(tm_build_options INTERFACE
         -fstack-protector-strong
-        -fPIE
         $<$<NOT:$<CONFIG:Debug>>:-D_FORTIFY_SOURCE=2>
-    )
-    target_link_options(tm_build_options INTERFACE
-        -pie
-        -Wl,-z,relro
-        -Wl,-z,now
     )
     target_compile_options(tm_plugin_build_options INTERFACE
         -fstack-protector-strong
         $<$<NOT:$<CONFIG:Debug>>:-D_FORTIFY_SOURCE=2>
     )
-    target_link_options(tm_plugin_build_options INTERFACE
-        -Wl,-z,relro
-        -Wl,-z,now
-    )
+    if(UNIX AND NOT APPLE)
+        target_compile_options(tm_build_options INTERFACE
+            -fPIE
+        )
+        target_link_options(tm_build_options INTERFACE
+            -pie
+            -Wl,-z,relro
+            -Wl,-z,now
+        )
+        target_link_options(tm_plugin_build_options INTERFACE
+            -Wl,-z,relro
+            -Wl,-z,now
+        )
+    endif()
 endif()
 
 if(TM_ENABLE_SANITIZERS)
@@ -58,6 +68,13 @@ add_library(tm_telemetry STATIC
 )
 target_include_directories(tm_telemetry PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(tm_telemetry PUBLIC tm_build_options ${CMAKE_DL_LIBS})
+if(APPLE)
+    target_link_libraries(tm_telemetry PUBLIC
+        "-framework CoreFoundation"
+        "-framework IOKit"
+        "-framework SystemConfiguration"
+    )
+endif()
 
 # Phase 2: Core Library (XDG Paths, Skins, Languages, History, URL Guard)
 find_package(tinyxml2 CONFIG QUIET)
@@ -103,21 +120,34 @@ function(tm_add_plugin target_name src_file)
 endfunction()
 
 tm_add_plugin(tm_plugin_battery plugins/battery/battery_plugin.cpp)
+if(APPLE)
+    target_link_libraries(tm_plugin_battery PRIVATE
+        "-framework CoreFoundation"
+        "-framework IOKit"
+    )
+endif()
 tm_add_plugin(tm_plugin_local_ip plugins/local_ip/local_ip_plugin.cpp)
 tm_add_plugin(tm_plugin_demo plugins/demo/demo_plugin.cpp)
 
 install(FILES include/tm_plugin_api.h
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/trafficmonitor)
-install(DIRECTORY applets
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor
-        USE_SOURCE_PERMISSIONS)
+if(NOT APPLE)
+    install(DIRECTORY applets
+            DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor
+            USE_SOURCE_PERMISSIONS)
+endif()
 
 # Phase 3: Qt 6 Desktop Application + Platform Integration
 option(TM_BUILD_UI "Build Qt 6 desktop application" ON)
+set(TM_MACOS_ICON_PATH "" CACHE FILEPATH "Optional path to TrafficMonitor.icns for macOS bundle")
 if(TM_BUILD_UI)
     set(CMAKE_AUTOMOC ON)
-    find_package(Qt6 REQUIRED COMPONENTS Widgets DBus Network)
-    find_package(X11 REQUIRED)
+    if(APPLE)
+        find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
+    else()
+        find_package(Qt6 REQUIRED COMPONENTS Widgets DBus Network)
+        find_package(X11 REQUIRED)
+    endif()
 
     add_library(tm_platform STATIC
         src/platform/fullscreen_detector.cpp
@@ -127,14 +157,27 @@ if(TM_BUILD_UI)
         src/core/update_checker.cpp
     )
     target_include_directories(tm_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(tm_platform PUBLIC
-        tm_core
-        Qt6::Core
-        Qt6::DBus
-        Qt6::Network
-        X11::X11
-        tm_build_options
-    )
+    if(APPLE)
+        target_link_libraries(tm_platform PUBLIC
+            tm_core
+            Qt6::Core
+            Qt6::Network
+            "-framework Cocoa"
+            "-framework CoreFoundation"
+            "-framework CoreGraphics"
+            "-framework Carbon"
+            tm_build_options
+        )
+    else()
+        target_link_libraries(tm_platform PUBLIC
+            tm_core
+            Qt6::Core
+            Qt6::DBus
+            Qt6::Network
+            X11::X11
+            tm_build_options
+        )
+    endif()
 
     add_executable(trafficmonitor
         src/ui/autostart.cpp
@@ -150,16 +193,45 @@ if(TM_BUILD_UI)
         src/ui/main.cpp
     )
     target_include_directories(trafficmonitor PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(trafficmonitor PRIVATE
-        tm_telemetry
-        tm_core
-        tm_platform
-        Qt6::Widgets
-        Qt6::DBus
-        Qt6::Network
-        tm_build_options
-    )
-    if(TM_BUNDLE_RPATH)
+    if(APPLE)
+        set(TM_RESOLVED_ICON_PATH "")
+        if(TM_MACOS_ICON_PATH AND EXISTS "${TM_MACOS_ICON_PATH}")
+            set(TM_RESOLVED_ICON_PATH "${TM_MACOS_ICON_PATH}")
+        elseif(EXISTS "${CMAKE_CURRENT_BINARY_DIR}/TrafficMonitor.icns")
+            set(TM_RESOLVED_ICON_PATH "${CMAKE_CURRENT_BINARY_DIR}/TrafficMonitor.icns")
+        endif()
+        if(TM_RESOLVED_ICON_PATH)
+            set_source_files_properties("${TM_RESOLVED_ICON_PATH}" PROPERTIES
+                MACOSX_PACKAGE_LOCATION "Resources"
+            )
+            target_sources(trafficmonitor PRIVATE "${TM_RESOLVED_ICON_PATH}")
+        endif()
+        set_target_properties(trafficmonitor PROPERTIES
+            MACOSX_BUNDLE TRUE
+            OUTPUT_NAME "TrafficMonitor"
+            MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/../macos/Info.plist.in"
+        )
+        target_link_libraries(trafficmonitor PRIVATE
+            tm_telemetry
+            tm_core
+            tm_platform
+            Qt6::Widgets
+            Qt6::Network
+            "-framework Cocoa"
+            tm_build_options
+        )
+    else()
+        target_link_libraries(trafficmonitor PRIVATE
+            tm_telemetry
+            tm_core
+            tm_platform
+            Qt6::Widgets
+            Qt6::DBus
+            Qt6::Network
+            tm_build_options
+        )
+    endif()
+    if(TM_BUNDLE_RPATH AND UNIX AND NOT APPLE)
         set_target_properties(trafficmonitor PROPERTIES
             INSTALL_RPATH "\$ORIGIN/../lib"
             BUILD_WITH_INSTALL_RPATH TRUE
@@ -168,22 +240,26 @@ if(TM_BUILD_UI)
     endif()
 
     include(GNUInstallDirs)
-    install(TARGETS trafficmonitor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-    install(FILES assets/trafficmonitor.desktop
-            DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-    install(FILES assets/trafficmonitor.1
-            DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
-    install(DIRECTORY assets/icons/hicolor
-            DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
+    if(NOT APPLE)
+        install(TARGETS trafficmonitor RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+        install(FILES assets/trafficmonitor.desktop
+                DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+        install(FILES assets/trafficmonitor.1
+                DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+        install(DIRECTORY assets/icons/hicolor
+                DESTINATION ${CMAKE_INSTALL_DATADIR}/icons)
 
-    get_filename_component(TM_ASSET_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../TrafficMonitor" ABSOLUTE)
-    if(EXISTS "${TM_ASSET_ROOT}/skins")
-        install(DIRECTORY "${TM_ASSET_ROOT}/skins"
-                DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor)
-    endif()
-    if(EXISTS "${TM_ASSET_ROOT}/language")
-        install(DIRECTORY "${TM_ASSET_ROOT}/language"
-                DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor)
+        get_filename_component(TM_ASSET_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../TrafficMonitor" ABSOLUTE)
+        if(EXISTS "${TM_ASSET_ROOT}/skins")
+            install(DIRECTORY "${TM_ASSET_ROOT}/skins"
+                    DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor)
+        endif()
+        if(EXISTS "${TM_ASSET_ROOT}/language")
+            install(DIRECTORY "${TM_ASSET_ROOT}/language"
+                    DESTINATION ${CMAKE_INSTALL_DATADIR}/trafficmonitor)
+        endif()
+    else()
+        install(TARGETS trafficmonitor BUNDLE DESTINATION .)
     endif()
 endif()
 

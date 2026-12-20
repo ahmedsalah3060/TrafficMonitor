@@ -3,6 +3,12 @@
 #include <algorithm>
 #include <cstdlib>
 #include <set>
+#include <vector>
+
+#ifdef __APPLE__
+#include <cstdint>
+#include <mach-o/dyld.h>
+#endif
 
 namespace tm_linux {
 namespace {
@@ -20,18 +26,50 @@ std::filesystem::path HomeDir() {
     return std::filesystem::path("/tmp");
 }
 
+#ifdef __APPLE__
+std::filesystem::path BundleResourcesDir() {
+    uint32_t size = 0;
+    _NSGetExecutablePath(nullptr, &size);
+    if (size > 0) {
+        std::vector<char> buf(size);
+        if (_NSGetExecutablePath(buf.data(), &size) == 0) {
+            std::error_code ec;
+            std::filesystem::path exe_path = std::filesystem::weakly_canonical(buf.data(), ec);
+            if (ec || exe_path.empty()) {
+                exe_path = std::filesystem::path(buf.data());
+            }
+            return exe_path.parent_path().parent_path() / "Resources";
+        }
+    }
+    return std::filesystem::path("/Applications/TrafficMonitor.app/Contents/Resources");
+}
+#endif
+
 }  // namespace
 
 AppPaths ResolveAppPaths() {
     AppPaths paths;
     const std::filesystem::path home = HomeDir();
-
     const std::string xdg_config = GetEnvString("XDG_CONFIG_HOME");
+    const std::string xdg_data = GetEnvString("XDG_DATA_HOME");
+
+#ifdef __APPLE__
+    const std::filesystem::path app_support =
+        home / "Library" / "Application Support" / "TrafficMonitor";
+
+    paths.config_dir = (!xdg_config.empty() && xdg_config[0] == '/')
+                           ? (std::filesystem::path(xdg_config) / "trafficmonitor")
+                           : app_support;
+    paths.data_dir = (!xdg_data.empty() && xdg_data[0] == '/')
+                         ? (std::filesystem::path(xdg_data) / "trafficmonitor")
+                         : app_support;
+    paths.system_data = BundleResourcesDir();
+    paths.autostart_dir = home / "Library" / "LaunchAgents";
+#else
     const std::filesystem::path config_base =
         (!xdg_config.empty() && xdg_config[0] == '/') ? std::filesystem::path(xdg_config)
                                                       : (home / ".config");
 
-    const std::string xdg_data = GetEnvString("XDG_DATA_HOME");
     const std::filesystem::path data_base =
         (!xdg_data.empty() && xdg_data[0] == '/') ? std::filesystem::path(xdg_data)
                                                   : (home / ".local" / "share");
@@ -40,6 +78,7 @@ AppPaths ResolveAppPaths() {
     paths.data_dir = data_base / "trafficmonitor";
     paths.system_data = std::filesystem::path("/usr/share/trafficmonitor");
     paths.autostart_dir = config_base / "autostart";
+#endif
     return paths;
 }
 

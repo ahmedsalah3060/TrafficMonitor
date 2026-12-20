@@ -1,7 +1,13 @@
 #include "platform/fullscreen_detector.h"
 
+#ifdef __APPLE__
+#include <CoreFoundation/CoreFoundation.h>
+#include <CoreGraphics/CoreGraphics.h>
+#include <unistd.h>
+#else
 #include <X11/Xatom.h>
 #include <X11/Xlib.h>
+#endif
 
 #include <cstdlib>
 #include <cstring>
@@ -9,6 +15,128 @@
 #include <string>
 
 namespace tm_linux {
+
+#ifdef __APPLE__
+
+struct X11FullscreenBackend::Impl {
+    bool available = false;
+};
+
+X11FullscreenBackend::X11FullscreenBackend() : impl_(std::make_unique<Impl>()) {
+    const CGDirectDisplayID main_display = CGMainDisplayID();
+    if (main_display != kCGNullDirectDisplay) {
+        const CGRect bounds = CGDisplayBounds(main_display);
+        impl_->available = (bounds.size.width > 0.0 && bounds.size.height > 0.0);
+    }
+}
+
+X11FullscreenBackend::~X11FullscreenBackend() = default;
+
+bool X11FullscreenBackend::IsAvailable() const {
+    return impl_ && impl_->available;
+}
+
+ActiveWindowInfo X11FullscreenBackend::QueryActiveWindow() {
+    ActiveWindowInfo info;
+    if (!IsAvailable()) {
+        return info;
+    }
+
+    CFArrayRef window_list = CGWindowListCopyWindowInfo(
+        kCGWindowListOptionOnScreenOnly | kCGWindowListExcludeDesktopElements, kCGNullWindowID);
+    if (!window_list) {
+        return info;
+    }
+
+    const int64_t self_pid = static_cast<int64_t>(::getpid());
+    const CFIndex count = CFArrayGetCount(window_list);
+    for (CFIndex i = 0; i < count; ++i) {
+        const CFTypeRef item = CFArrayGetValueAtIndex(window_list, i);
+        if (!item || CFGetTypeID(item) != CFDictionaryGetTypeID()) {
+            continue;
+        }
+        const CFDictionaryRef dict = static_cast<CFDictionaryRef>(item);
+
+        // Skip our own process windows (floating/taskbar overlays).
+        const CFTypeRef pid_val = CFDictionaryGetValue(dict, kCGWindowOwnerPID);
+        if (pid_val && CFGetTypeID(pid_val) == CFNumberGetTypeID()) {
+            int64_t owner_pid = 0;
+            if (CFNumberGetValue(static_cast<CFNumberRef>(pid_val), kCFNumberSInt64Type,
+                                 &owner_pid) &&
+                owner_pid == self_pid) {
+                continue;
+            }
+        }
+
+        // Only inspect normal application window layer (layer 0).
+        int layer = -1;
+        const CFTypeRef layer_val = CFDictionaryGetValue(dict, kCGWindowLayer);
+        if (!layer_val || CFGetTypeID(layer_val) != CFNumberGetTypeID() ||
+            !CFNumberGetValue(static_cast<CFNumberRef>(layer_val), kCFNumberIntType, &layer) ||
+            layer != 0) {
+            continue;
+        }
+
+        // Skip fully transparent / invisible windows.
+        const CFTypeRef alpha_val = CFDictionaryGetValue(dict, kCGWindowAlpha);
+        if (alpha_val && CFGetTypeID(alpha_val) == CFNumberGetTypeID()) {
+            double alpha = 1.0;
+            if (CFNumberGetValue(static_cast<CFNumberRef>(alpha_val), kCFNumberDoubleType,
+                                 &alpha) &&
+                alpha <= 0.0) {
+                continue;
+            }
+        }
+
+        const CFTypeRef bounds_val = CFDictionaryGetValue(dict, kCGWindowBounds);
+        CGRect win_bounds = CGRectZero;
+        if (!bounds_val || CFGetTypeID(bounds_val) != CFDictionaryGetTypeID() ||
+            !CGRectMakeWithDictionaryRepresentation(static_cast<CFDictionaryRef>(bounds_val),
+                                                    &win_bounds)) {
+            continue;
+        }
+        if (win_bounds.size.width < 1.0 || win_bounds.size.height < 1.0) {
+            continue;
+        }
+
+        int64_t wid = 0;
+        const CFTypeRef id_val = CFDictionaryGetValue(dict, kCGWindowNumber);
+        if (id_val && CFGetTypeID(id_val) == CFNumberGetTypeID() &&
+            CFNumberGetValue(static_cast<CFNumberRef>(id_val), kCFNumberSInt64Type, &wid) &&
+            wid > 0) {
+            info.window_id = static_cast<uint64_t>(wid);
+        }
+
+        // Compare against the display containing this window.
+        CGDirectDisplayID target_display = kCGNullDirectDisplay;
+        uint32_t display_count = 0;
+        const CGPoint center =
+            CGPointMake(CGRectGetMidX(win_bounds), CGRectGetMidY(win_bounds));
+        if (CGGetDisplaysWithPoint(center, 1, &target_display, &display_count) !=
+                kCGErrorSuccess ||
+            display_count == 0) {
+            if (CGGetDisplaysWithRect(win_bounds, 1, &target_display, &display_count) !=
+                    kCGErrorSuccess ||
+                display_count == 0) {
+                target_display = kCGNullDirectDisplay;
+            }
+        }
+        if (target_display != kCGNullDirectDisplay) {
+            const CGRect display_bounds = CGDisplayBounds(target_display);
+            if (display_bounds.size.width > 0.0 && display_bounds.size.height > 0.0) {
+                info.is_fullscreen =
+                    (win_bounds.size.width >= display_bounds.size.width - 1.0 &&
+                     win_bounds.size.height >= display_bounds.size.height - 1.0);
+            }
+        }
+        break;
+    }
+
+    CFRelease(window_list);
+    return info;
+}
+
+#else
 
 struct X11FullscreenBackend::Impl {
     Display* display = nullptr;
@@ -111,6 +239,8 @@ ActiveWindowInfo X11FullscreenBackend::QueryActiveWindow() {
 
     return info;
 }
+
+#endif  // __APPLE__
 
 FullscreenDetector::FullscreenDetector(std::unique_ptr<IFullscreenBackend> backend)
     : backend_(backend ? std::move(backend) : std::make_unique<X11FullscreenBackend>()) {}

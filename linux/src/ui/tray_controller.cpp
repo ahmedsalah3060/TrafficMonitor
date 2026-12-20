@@ -13,9 +13,11 @@
 #include <QApplication>
 #include <QDate>
 #include <QDateTime>
+#ifndef __APPLE__
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusReply>
+#endif
 #include <QDesktopServices>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -65,14 +67,19 @@ TrayController::TrayController(const AppPaths& paths,
 
     std::vector<std::filesystem::path> plugin_dirs = {
         paths_.data_dir / "plugins",
+#ifndef __APPLE__
         "/usr/lib/x86_64-linux-gnu/trafficmonitor/plugins",
         "/usr/lib/aarch64-linux-gnu/trafficmonitor/plugins",
         "/usr/lib/trafficmonitor/plugins",
+#endif
     };
     const std::filesystem::path exe_dir =
         std::filesystem::path(QCoreApplication::applicationDirPath().toStdString());
     if (!exe_dir.empty()) {
         plugin_dirs.push_back(exe_dir / "plugins");
+#ifdef __APPLE__
+        plugin_dirs.push_back(exe_dir / ".." / "PlugIns" / "trafficmonitor");
+#endif
     }
     plugin_manager_.LoadFromDirectories(plugin_dirs);
     for (const auto& p : plugin_manager_.ListPlugins()) {
@@ -310,6 +317,10 @@ void TrayController::ExecuteDoubleClickAction(DoubleClickAction action) {
 }
 
 void TrayController::OpenTaskManager() {
+#ifdef __APPLE__
+    QProcess::startDetached(QStringLiteral("open"),
+                            {QStringLiteral("-a"), QStringLiteral("Activity Monitor")});
+#else
     const char* candidates[] = {
         "plasma-systemmonitor", "gnome-system-monitor", "xfce4-taskmanager",
         "mate-system-monitor",  "lxtask",               "qps",
@@ -322,6 +333,7 @@ void TrayController::OpenTaskManager() {
             return;
         }
     }
+#endif
 }
 
 void TrayController::ApplyConfig(const AppConfig& new_config) {
@@ -914,6 +926,7 @@ void TrayController::SelectInterface(const std::string& iface) {
 }
 
 void TrayController::SendDesktopNotification(const QString& title, const QString& body) {
+#ifndef __APPLE__
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (bus.isConnected()) {
         QDBusInterface iface(QStringLiteral("org.freedesktop.Notifications"),
@@ -928,6 +941,7 @@ void TrayController::SendDesktopNotification(const QString& title, const QString
             }
         }
     }
+#endif
     if (tray_icon_.isVisible()) {
         tray_icon_.showMessage(title, body, QSystemTrayIcon::Warning, 5000);
     }
@@ -992,11 +1006,19 @@ void TrayController::ShowAboutDialog() {
         QString::fromStdString(current_lang_.GetClean("TXT_TITLE_ABOUT", "About TrafficMonitor")));
 
     auto* layout = new QVBoxLayout(&dlg);
+#ifdef __APPLE__
+    QString body = QStringLiteral(
+        "<b>TrafficMonitor V1.86.0 (macOS Native Qt 6)</b><br/>"
+        "Copyright (C) ZhongYang &amp; Contributors<br/><br/>"
+        "Full Windows feature-parity network speed, CPU, memory &amp; hardware monitor.<br/>"
+        "Unprivileged native telemetry via macOS system APIs.");
+#else
     QString body = QStringLiteral(
         "<b>TrafficMonitor V1.86.0 (Linux Native Qt 6)</b><br/>"
         "Copyright (C) ZhongYang &amp; Contributors<br/><br/>"
         "Full Windows feature-parity network speed, CPU, memory &amp; hardware monitor.<br/>"
         "Unprivileged telemetry via /proc and /sys/class/hwmon.");
+#endif
     if (!current_lang_.Meta().translator.empty()) {
         body += QString("<br/><br/>%1 Translator: %2")
                     .arg(QString::fromStdString(current_lang_.Meta().display_name),

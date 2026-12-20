@@ -1,6 +1,8 @@
 #include "telemetry/hwmon_monitor.h"
 
+#ifndef __APPLE__
 #include <dlfcn.h>
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -49,6 +51,9 @@ bool ContainsAny(const std::string& haystack, const std::vector<std::string>& ne
 
 }  // namespace
 
+#ifdef __APPLE__
+struct HwmonMonitor::NvmlState {};
+#else
 struct HwmonMonitor::NvmlState {
     struct Utilization {
         unsigned int gpu;
@@ -123,9 +128,13 @@ struct HwmonMonitor::NvmlState {
         }
     }
 };
+#endif
 
 HwmonMonitor::HwmonMonitor(std::string hwmon_root, bool enable_nvml)
     : hwmon_root_(std::move(hwmon_root)) {
+#ifdef __APPLE__
+    (void)enable_nvml;
+#else
     if (enable_nvml) {
         nvml_ = new NvmlState();
         if (!nvml_->initialized) {
@@ -133,6 +142,7 @@ HwmonMonitor::HwmonMonitor(std::string hwmon_root, bool enable_nvml)
             nvml_ = nullptr;
         }
     }
+#endif
 }
 
 HwmonMonitor::~HwmonMonitor() {
@@ -141,6 +151,11 @@ HwmonMonitor::~HwmonMonitor() {
 
 std::vector<HwmonSensorReading> HwmonMonitor::ReadHwmonTemperatures(
     const std::string& hwmon_root) {
+#ifdef __APPLE__
+    if (hwmon_root == "/sys/class/hwmon") {
+        return {};
+    }
+#endif
     namespace fs = std::filesystem;
     std::vector<HwmonSensorReading> readings;
 
@@ -231,9 +246,11 @@ HardwareSample HwmonMonitor::Sample() const {
         }
     }
 
+#ifndef __APPLE__
     if (nvml_) {
         nvml_->Query(sample.gpu_temp_c, sample.gpu_usage_percent);
     }
+#endif
 
     return sample;
 }

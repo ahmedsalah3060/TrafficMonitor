@@ -1,5 +1,6 @@
 #include "telemetry/process_net_monitor.h"
 
+#ifdef __linux__
 #include <arpa/inet.h>
 #include <dirent.h>
 #include <linux/inet_diag.h>
@@ -9,19 +10,30 @@
 #include <linux/tcp.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#elif defined(__APPLE__)
+#include <fcntl.h>
+#include <poll.h>
+#include <signal.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#endif
 
 #include <algorithm>
 #include <cctype>
+#include <cerrno>
+#include <chrono>
 #include <cstddef>
 #include <cstring>
 #include <fstream>
 #include <set>
+#include <sstream>
 #include <unordered_set>
 
 namespace tm_linux {
 
 namespace {
 
+#ifdef __linux__
 bool IsIpv4Loopback(uint32_t addr_be) {
     const auto* bytes = reinterpret_cast<const uint8_t*>(&addr_be);
     return bytes[0] == 127;
@@ -65,6 +77,259 @@ bool IsAllDigits(const char* s) {
     }
     return true;
 }
+#endif  // __linux__
+
+#ifdef __APPLE__
+std::string TrimWhitespace(const std::string& s) {
+    const auto first = s.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) {
+        return {};
+    }
+    const auto last = s.find_last_not_of(" \t\r\n");
+    return s.substr(first, last - first + 1);
+}
+
+std::vector<std::string> SplitCsvLine(const std::string& line) {
+    std::vector<std::string> cols;
+    std::size_t start = 0;
+    while (start <= line.size()) {
+        const auto comma = line.find(',', start);
+        if (comma == std::string::npos) {
+            cols.push_back(TrimWhitespace(line.substr(start)));
+            break;
+        }
+        cols.push_back(TrimWhitespace(line.substr(start, comma - start)));
+        start = comma + 1;
+    }
+    return cols;
+}
+
+bool SplitProcessNameAndPid(const std::string& token, std::string& name_out, int& pid_out) {
+    const auto dot = token.rfind('.');
+    if (dot == std::string::npos || dot == 0 || dot + 1 >= token.size()) {
+        return false;
+    }
+    const std::string pid_str = token.substr(dot + 1);
+    for (unsigned char c : pid_str) {
+        if (!std::isdigit(c)) {
+            return false;
+        }
+    }
+    try {
+        const int pid = std::stoi(pid_str);
+        if (pid <= 0) {
+            return false;
+        }
+        name_out = token.substr(0, dot);
+        pid_out = pid;
+        return !name_out.empty();
+    } catch (...) {
+        return false;
+    }
+}
+
+std::string RunNettopCommand() {
+    int pipefd[2] = {-1, -1};
+    if (::pipe(pipefd) != 0) {
+        return {};
+    }
+
+    const pid_t child = ::fork();
+    if (child < 0) {
+        ::close(pipefd[0]);
+        ::close(pipefd[1]);
+        return {};
+    }
+
+    if (child == 0) {
+        ::close(pipefd[0]);
+        if (pipefd[1] != STDOUT_FILENO) {
+            ::dup2(pipefd[1], STDOUT_FILENO);
+            ::close(pipefd[1]);
+        }
+
+        const int devnull = ::open("/dev/null", O_WRONLY);
+        if (devnull >= 0) {
+            if (devnull != STDERR_FILENO) {
+                ::dup2(devnull, STDERR_FILENO);
+                ::close(devnull);
+            }
+        }
+
+        char arg0[] = "/usr/bin/nettop";
+        char arg1[] = "-P";
+        char arg2[] = "-L";
+        char arg3[] = "1";
+        char arg4[] = "-J";
+        char arg5[] = "bytes_in,bytes_out";
+        char arg6[] = "-x";
+        char arg7[] = "-n";
+        char* const argv[] = {arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, nullptr};
+        ::execv("/usr/bin/nettop", argv);
+        ::_exit(127);
+    }
+
+    ::close(pipefd[1]);
+
+    std::string output;
+    constexpr std::size_t kMaxOutputBytes = 4U * 1024U * 1024U;
+    constexpr auto kTimeout = std::chrono::milliseconds(2000);
+    const auto deadline = std::chrono::steady_clock::now() + kTimeout;
+    bool timed_out = false;
+
+    char buf[4096];
+    while (output.size() < kMaxOutputBytes) {
+        int pr = 0;
+        do {
+            const auto now = std::chrono::steady_clock::now();
+            if (now >= deadline) {
+                pr = 0;
+                break;
+            }
+            const auto remaining_ms =
+                std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now).count();
+            struct pollfd pfd{};
+            pfd.fd = pipefd[0];
+            pfd.events = POLLIN;
+            pr = ::poll(&pfd, 1, static_cast<int>(std::max<long long>(1, remaining_ms)));
+        } while (pr < 0 && errno == EINTR);
+
+        if (pr < 0) {
+            break;
+        }
+        if (pr == 0) {
+            timed_out = true;
+            break;
+        }
+
+        ssize_t n = 0;
+        do {
+            n = ::read(pipefd[0], buf, sizeof(buf));
+        } while (n < 0 && errno == EINTR);
+        if (n <= 0) {
+            break;
+        }
+        output.append(buf, static_cast<std::size_t>(n));
+    }
+
+    ::close(pipefd[0]);
+
+    if (timed_out) {
+        ::kill(child, SIGKILL);
+    }
+    int status = 0;
+    pid_t waitpid_rc = -1;
+    do {
+        waitpid_rc = ::waitpid(child, &status, 0);
+    } while (waitpid_rc < 0 && errno == EINTR);
+
+    if (timed_out || waitpid_rc != child || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
+        return {};
+    }
+    return output;
+}
+
+void ParseNettopOutput(const std::string& output,
+                       std::vector<SocketTrafficRecord>& records_out,
+                       std::unordered_map<uint64_t, SocketOwner>& owners_out) {
+    std::istringstream iss(output);
+    std::string line;
+    int proc_idx = -1;
+    int in_idx = -1;
+    int out_idx = -1;
+
+    std::unordered_map<uint64_t, SocketTrafficRecord> by_pid;
+
+    while (std::getline(iss, line)) {
+        const std::string trimmed = TrimWhitespace(line);
+        if (trimmed.empty()) {
+            continue;
+        }
+
+        const auto cols = SplitCsvLine(trimmed);
+        if (cols.size() < 3) {
+            continue;
+        }
+
+        // Detect header row containing bytes_in and bytes_out.
+        int found_in = -1;
+        int found_out = -1;
+        for (std::size_t i = 0; i < cols.size(); ++i) {
+            if (cols[i] == "bytes_in") {
+                found_in = static_cast<int>(i);
+            } else if (cols[i] == "bytes_out") {
+                found_out = static_cast<int>(i);
+            }
+        }
+        if (found_in >= 1 && found_out >= 0) {
+            in_idx = found_in;
+            out_idx = found_out;
+            proc_idx = found_in - 1;
+            continue;
+        }
+
+        int use_proc = proc_idx;
+        int use_in = in_idx;
+        int use_out = out_idx;
+        if (use_proc < 0 || use_in < 0 || use_out < 0) {
+            // Fallback without header: detect whether col 0 or col 1 holds process_name.pid.
+            std::string tmp_name;
+            int tmp_pid = 0;
+            if (cols.size() >= 4 && SplitProcessNameAndPid(cols[1], tmp_name, tmp_pid)) {
+                use_proc = 1;
+                use_in = 2;
+                use_out = 3;
+            } else {
+                use_proc = 0;
+                use_in = 1;
+                use_out = 2;
+            }
+        }
+
+        const int max_idx = std::max({use_proc, use_in, use_out});
+        if (static_cast<std::size_t>(max_idx) >= cols.size()) {
+            continue;
+        }
+
+        std::string app_name;
+        int pid = 0;
+        if (!SplitProcessNameAndPid(cols[static_cast<std::size_t>(use_proc)], app_name, pid)) {
+            continue;
+        }
+
+        uint64_t bytes_in = 0;
+        uint64_t bytes_out = 0;
+        try {
+            const std::string& in_str = cols[static_cast<std::size_t>(use_in)];
+            const std::string& out_str = cols[static_cast<std::size_t>(use_out)];
+            if (!in_str.empty()) {
+                bytes_in = static_cast<uint64_t>(std::stoull(in_str));
+            }
+            if (!out_str.empty()) {
+                bytes_out = static_cast<uint64_t>(std::stoull(out_str));
+            }
+        } catch (...) {
+            continue;
+        }
+
+        const uint64_t key = static_cast<uint64_t>(pid);
+        SocketTrafficRecord rec;
+        rec.inode = key;
+        rec.uid = 0;
+        rec.bytes_rx = bytes_in;
+        rec.bytes_tx = bytes_out;
+        rec.is_loopback = false;
+
+        by_pid[key] = rec;
+        owners_out[key] = SocketOwner{pid, std::move(app_name)};
+    }
+
+    records_out.reserve(by_pid.size());
+    for (const auto& kv : by_pid) {
+        records_out.push_back(kv.second);
+    }
+}
+#endif  // __APPLE__
 
 std::string FallbackOwnerName(uint32_t uid) {
     if (uid == 0) {
@@ -76,7 +341,16 @@ std::string FallbackOwnerName(uint32_t uid) {
 }  // namespace
 
 ProcessNetMonitor::ProcessNetMonitor(bool include_loopback, std::string proc_root)
-    : include_loopback_(include_loopback), proc_root_(std::move(proc_root)) {}
+    : include_loopback_(include_loopback)
+#ifdef __linux__
+      ,
+      proc_root_(std::move(proc_root))
+#endif
+{
+#ifndef __linux__
+    (void)proc_root;
+#endif
+}
 
 bool ProcessNetMonitor::ParseSocketInodeLink(const std::string& target, uint64_t& inode_out) {
     constexpr const char* kPrefix = "socket:[";
@@ -99,6 +373,7 @@ bool ProcessNetMonitor::ParseSocketInodeLink(const std::string& target, uint64_t
     return val > 0;
 }
 
+#ifdef __linux__
 std::string ProcessNetMonitor::ReadProcessName(int pid) const {
     std::ifstream comm(proc_root_ + "/" + std::to_string(pid) + "/comm");
     std::string line;
@@ -318,11 +593,25 @@ std::vector<SocketTrafficRecord> ProcessNetMonitor::QueryKernelTcpSockets() cons
     close(fd);
     return out;
 }
+#endif  // __linux__
 
 ProcessTrafficSnapshot ProcessNetMonitor::Sample(double elapsed_sec) {
+#ifdef __linux__
     const auto sockets = QueryKernelTcpSockets();
     RefreshInodeCache(sockets);
     return UpdateFromSockets(sockets, inode_cache_, elapsed_sec);
+#elif defined(__APPLE__)
+    const std::string output = RunNettopCommand();
+    if (output.empty()) {
+        return {};
+    }
+    std::vector<SocketTrafficRecord> records;
+    std::unordered_map<uint64_t, SocketOwner> owners;
+    ParseNettopOutput(output, records, owners);
+    return UpdateFromSockets(records, owners, elapsed_sec);
+#else
+    return UpdateFromSockets({}, {}, elapsed_sec);
+#endif
 }
 
 ProcessTrafficSnapshot ProcessNetMonitor::UpdateFromSockets(

@@ -9,6 +9,12 @@ namespace tm_linux {
 
 namespace {
 
+#ifdef __APPLE__
+constexpr const char* kPluginExtension = ".dylib";
+#else
+constexpr const char* kPluginExtension = ".so";
+#endif
+
 std::string SafeStr(const char* s) {
     return (s != nullptr) ? std::string(s) : std::string{};
 }
@@ -36,7 +42,7 @@ std::size_t PluginManager::LoadFromDirectories(const std::vector<std::filesystem
             if (!entry.is_regular_file(ec)) {
                 continue;
             }
-            if (entry.path().extension() == ".so") {
+            if (entry.path().extension() == kPluginExtension) {
                 candidates.push_back(entry.path());
             }
         }

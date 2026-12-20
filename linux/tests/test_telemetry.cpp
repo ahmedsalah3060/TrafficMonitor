@@ -27,11 +27,13 @@ void AssertNear(double actual, double expected, double eps, const std::string& m
     }
 }
 
+#ifndef __APPLE__
 void WriteFile(const std::filesystem::path& path, const std::string& content) {
     std::filesystem::create_directories(path.parent_path());
     std::ofstream ofs(path);
     ofs << content;
 }
+#endif
 
 void TestNetMonitorParsingAndSpeed() {
     const std::string sample1 =
@@ -111,6 +113,10 @@ void TestSysMonitorParsing() {
 }
 
 void TestHwmonSyntheticFixtures() {
+#ifdef __APPLE__
+    tm_linux::HwmonMonitor hwmon("", /*enable_nvml=*/false);
+    (void)hwmon.Sample();
+#else
     namespace fs = std::filesystem;
     const fs::path root = fs::temp_directory_path() / "tm_test_hwmon_fixture";
     std::error_code ec;
@@ -145,6 +151,7 @@ void TestHwmonSyntheticFixtures() {
     AssertNear(*sample.mainboard_temp_c, 38.0, 1e-6, "mainboard temp mismatch");
 
     fs::remove_all(root, ec);
+#endif
 }
 
 void TestLiveProcReadSmoke() {
@@ -152,7 +159,7 @@ void TestLiveProcReadSmoke() {
     (void)net.Sample(1.0, "auto");
     tm_linux::SysMonitor sys;
     const auto s = sys.Sample(1.0);
-    AssertTrue(s.memory.valid && s.memory.total_kib > 0, "live /proc/meminfo read failed");
+    AssertTrue(s.memory.valid && s.memory.total_kib > 0, "live memory telemetry read failed");
 }
 
 void TestNetDetailsParsing() {

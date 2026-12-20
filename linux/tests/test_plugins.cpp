@@ -58,8 +58,13 @@ void TestRejectBadAbiPlugin() {
     Expect(mgr.ListPlugins().empty(), "No plugin should remain loaded after rejection");
 
     // Nonexistent path
-    Expect(!mgr.LoadLibrary("/nonexistent/plugin.so", &err),
-           "Nonexistent .so path must fail cleanly");
+#ifdef __APPLE__
+    const char* nonexistent_plugin = "/nonexistent/plugin.dylib";
+#else
+    const char* nonexistent_plugin = "/nonexistent/plugin.so";
+#endif
+    Expect(!mgr.LoadLibrary(nonexistent_plugin, &err),
+           "Nonexistent plugin path must fail cleanly");
 }
 
 }  // namespace

@@ -1,12 +1,15 @@
 #include "platform/dbus_service.h"
 
+#ifndef __APPLE__
 #include <QDBusConnection>
+#endif
 
 namespace tm_linux {
 
 DbusTelemetryService::DbusTelemetryService(QObject* parent) : QObject(parent) {}
 
 DbusTelemetryService::~DbusTelemetryService() {
+#ifndef __APPLE__
     if (registered_) {
         QDBusConnection bus = QDBusConnection::sessionBus();
         if (bus.isConnected()) {
@@ -14,9 +17,13 @@ DbusTelemetryService::~DbusTelemetryService() {
             bus.unregisterService(QString::fromLatin1(kServiceName));
         }
     }
+#endif
 }
 
 bool DbusTelemetryService::RegisterOnSessionBus() {
+#ifdef __APPLE__
+    return false;
+#else
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected()) {
         return false;
@@ -31,6 +38,7 @@ bool DbusTelemetryService::RegisterOnSessionBus() {
     }
     registered_ = true;
     return true;
+#endif
 }
 
 void DbusTelemetryService::PublishMetrics(const QVariantMap& metrics) {

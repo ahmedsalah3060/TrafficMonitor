@@ -114,7 +114,11 @@ void UpdateChecker::CheckForUpdates(const std::string& api_url) {
     }
 
     QNetworkRequest req(QUrl(QString::fromStdString(api_url)));
+#ifdef __APPLE__
+    req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("TrafficMonitor-macOS"));
+#else
     req.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("TrafficMonitor-Linux"));
+#endif
     req.setRawHeader("Accept", "application/vnd.github+json");
     req.setTransferTimeout(kTimeoutMs);
 

@@ -1,8 +1,10 @@
 #include "platform/hotkey_manager.h"
 
+#ifndef __APPLE__
 #include <QDBusConnection>
 #include <QDBusConnectionInterface>
 #include <QSocketNotifier>
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -12,8 +14,10 @@
 #include <sstream>
 #include <vector>
 
+#ifndef __APPLE__
 #include <X11/Xlib.h>
 #include <X11/keysym.h>
+#endif
 
 namespace tm_linux {
 
@@ -84,6 +88,7 @@ std::string NormalizeKeyName(const std::string& raw) {
     return {};
 }
 
+#ifndef __APPLE__
 bool g_x11_grab_error = false;
 
 int HandleX11GrabError(Display* /*dpy*/, XErrorEvent* /*ev*/) {
@@ -96,6 +101,7 @@ struct X11Binding {
     KeyCode keycode = 0;
     unsigned int modifiers = 0;
 };
+#endif
 
 }  // namespace
 
@@ -145,6 +151,38 @@ bool ParseHotkeySpec(const std::string& spec, ParsedHotkey& out) {
     }
     return true;
 }
+
+#ifdef __APPLE__
+
+struct HotkeyManager::Impl {};
+
+HotkeyManager::HotkeyManager(QObject* parent) : QObject(parent), impl_(std::make_unique<Impl>()) {}
+
+HotkeyManager::~HotkeyManager() {
+    UnregisterAll();
+}
+
+bool HotkeyManager::IsX11Active() const {
+    return false;
+}
+
+bool HotkeyManager::IsWaylandPortalAvailable() const {
+    return false;
+}
+
+bool HotkeyManager::RegisterAction(HotkeyAction /*action*/, const std::string& spec) {
+    ParsedHotkey parsed;
+    if (!ParseHotkeySpec(spec, parsed)) {
+        return false;
+    }
+    return false;
+}
+
+void HotkeyManager::UnregisterAll() {}
+
+void HotkeyManager::PollX11Events() {}
+
+#else
 
 struct HotkeyManager::Impl {
     Display* display = nullptr;
@@ -287,5 +325,7 @@ void HotkeyManager::PollX11Events() {
         }
     }
 }
+
+#endif  // __APPLE__
 
 }  // namespace tm_linux

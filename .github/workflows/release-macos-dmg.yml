@@ -1,0 +1,168 @@
+name: Release macOS .dmg
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  pull_request:
+    paths:
+      - 'linux/**'
+      - 'macos/**'
+      - '.github/workflows/release-macos-dmg.yml'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing release tag to attach macOS DMGs to (e.g. v1.86.0); leave empty to only upload workflow artifacts'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build-dmg:
+    name: Build & Verify .dmg (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x86_64
+            runner: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install cmake qt tinyxml2
+
+      - name: Extract project version
+        id: version
+        run: |
+          VERSION="$(sed -nE 's/^[[:space:]]*project\([[:space:]]*trafficmonitor[[:space:]]+VERSION[[:space:]]+([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' linux/CMakeLists.txt | head -n 1)"
+          if [ -z "$VERSION" ]; then
+            echo "Error: failed to extract version from linux/CMakeLists.txt" >&2
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Detected version: ${VERSION}"
+
+      - name: Configure and build
+        run: |
+          cmake -S linux -B linux/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix qt);$(brew --prefix tinyxml2)" \
+            -DTM_BUILD_UI=ON
+          cmake --build linux/build -j"$(sysctl -n hw.ncpu)"
+
+      - name: Run unit tests
+        run: |
+          ctest --test-dir linux/build --output-on-failure
+
+      - name: Smoke-test application (before macdeployqt)
+        run: |
+          APP_BUNDLE=""
+          for candidate in linux/build/TrafficMonitor.app linux/build/trafficmonitor.app; do
+            if [ -d "$candidate" ]; then
+              APP_BUNDLE="$candidate"
+              break
+            fi
+          done
+          if [ -z "$APP_BUNDLE" ]; then
+            echo "Error: built .app bundle not found in linux/build" >&2
+            ls -la linux/build
+            exit 1
+          fi
+          EXEC_NAME="$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "${APP_BUNDLE}/Contents/Info.plist")"
+          APP_BIN="${APP_BUNDLE}/Contents/MacOS/${EXEC_NAME}"
+          test -x "$APP_BIN"
+          QT_QPA_PLATFORM=offscreen "$APP_BIN" &
+          APP_PID=$!
+          sleep 2
+          if kill -0 "$APP_PID" 2>/dev/null; then
+            kill -TERM "$APP_PID" 2>/dev/null || true
+            wait "$APP_PID" 2>/dev/null || true
+            echo "Smoke test passed: ${EXEC_NAME} ran cleanly for 2s under offscreen QPA"
+          else
+            set +e
+            wait "$APP_PID"
+            RC=$?
+            set -e
+            echo "Process exited before 2s with status ${RC}"
+            test "$RC" -eq 0
+          fi
+
+      - name: Package .app and .dmg
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          APP_BUNDLE=""
+          for candidate in linux/build/TrafficMonitor.app linux/build/trafficmonitor.app; do
+            if [ -d "$candidate" ]; then
+              APP_BUNDLE="$candidate"
+              break
+            fi
+          done
+          if [ -z "$APP_BUNDLE" ]; then
+            echo "Error: built .app bundle not found in linux/build" >&2
+            ls -la linux/build
+            exit 1
+          fi
+          chmod +x macos/make_icns.sh macos/package_dmg.sh
+          ./macos/package_dmg.sh \
+            --app "$APP_BUNDLE" \
+            --plugins-dir linux/build/plugins \
+            --assets-dir TrafficMonitor \
+            --version "${{ steps.version.outputs.version }}" \
+            --arch "${{ matrix.arch }}" \
+            --output-dir dist
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: trafficmonitor-macos-${{ matrix.arch }}
+          path: dist/
+
+  release:
+    name: Publish macOS Assets to GitHub Release
+    needs:
+      - build-dmg
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all macOS artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: trafficmonitor-macos-*
+          merge-multiple: true
+          path: release-assets
+
+      - name: Combine SHA256SUMS
+        run: |
+          cd release-assets
+          cat SHA256SUMS-macos-*.txt > SHA256SUMS-macos.txt
+          rm -f SHA256SUMS-macos-*.txt
+          cat SHA256SUMS-macos.txt
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          files: |
+            release-assets/*.dmg
+            release-assets/SHA256SUMS-macos.txt

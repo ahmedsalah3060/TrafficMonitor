@@ -3,9 +3,17 @@
 #include <arpa/inet.h>
 #include <ifaddrs.h>
 #include <net/if.h>
+#ifdef __APPLE__
+#include <net/if_dl.h>
+#include <net/route.h>
+#include <sys/socket.h>
+#include <sys/sysctl.h>
+#endif
 #include <netinet/in.h>
 
 #include <algorithm>
+#include <cstddef>
+#include <cstring>
 #include <fstream>
 #include <sstream>
 
@@ -79,6 +87,70 @@ std::vector<NetInterfaceCounters> NetMonitor::ParseProcNetDev(const std::string&
 }
 
 std::vector<NetInterfaceCounters> NetMonitor::ReadCounters() const {
+#ifdef __APPLE__
+    if (proc_net_dev_path_ != "/proc/net/dev") {
+        std::ifstream ifs(proc_net_dev_path_);
+        if (!ifs.is_open()) {
+            return {};
+        }
+        std::ostringstream oss;
+        oss << ifs.rdbuf();
+        return ParseProcNetDev(oss.str());
+    }
+
+    std::vector<NetInterfaceCounters> result;
+    int mib[6] = {CTL_NET, PF_ROUTE, 0, 0, NET_RT_IFLIST2, 0};
+    std::size_t len = 0;
+    if (::sysctl(mib, 6, nullptr, &len, nullptr, 0) != 0 || len == 0) {
+        return result;
+    }
+
+    std::vector<char> buf(len);
+    if (::sysctl(mib, 6, buf.data(), &len, nullptr, 0) != 0) {
+        return result;
+    }
+
+    const char* ptr = buf.data();
+    const char* end = buf.data() + len;
+    while (ptr + sizeof(struct if_msghdr) <= end) {
+        struct if_msghdr ifm{};
+        std::memcpy(&ifm, ptr, sizeof(ifm));
+        if (ifm.ifm_msglen == 0 || ptr + ifm.ifm_msglen > end) {
+            break;
+        }
+        if (ifm.ifm_type == RTM_IFINFO2 && ifm.ifm_msglen >= sizeof(struct if_msghdr2)) {
+            struct if_msghdr2 ifm2{};
+            std::memcpy(&ifm2, ptr, sizeof(ifm2));
+            if ((ifm2.ifm_addrs & RTA_IFP) != 0) {
+                const char* msg_end = ptr + ifm2.ifm_msglen;
+                const char* sdl_ptr = ptr + sizeof(struct if_msghdr2);
+                if (sdl_ptr + offsetof(struct sockaddr_dl, sdl_data) <= msg_end) {
+                    const auto* sdl = reinterpret_cast<const struct sockaddr_dl*>(sdl_ptr);
+                    const std::size_t sdl_avail = static_cast<std::size_t>(msg_end - sdl_ptr);
+                    const std::size_t sdl_min_len =
+                        offsetof(struct sockaddr_dl, sdl_data) +
+                        static_cast<std::size_t>(sdl->sdl_nlen) +
+                        static_cast<std::size_t>(sdl->sdl_alen);
+                    if (sdl->sdl_family == AF_LINK &&
+                        sdl->sdl_len <= sdl_avail &&
+                        sdl->sdl_len >= sdl_min_len &&
+                        sdl->sdl_nlen > 0) {
+                        NetInterfaceCounters entry;
+                        entry.name.assign(sdl->sdl_data, static_cast<std::size_t>(sdl->sdl_nlen));
+                        entry.rx_bytes = static_cast<uint64_t>(ifm2.ifm_data.ifi_ibytes);
+                        entry.tx_bytes = static_cast<uint64_t>(ifm2.ifm_data.ifi_obytes);
+                        entry.is_loopback =
+                            ((ifm2.ifm_flags & IFF_LOOPBACK) != 0) || (entry.name == "lo0");
+                        result.push_back(std::move(entry));
+                    }
+                }
+            }
+        }
+        ptr += ifm.ifm_msglen;
+    }
+
+    return result;
+#else
     std::ifstream ifs(proc_net_dev_path_);
     if (!ifs.is_open()) {
         return {};
@@ -86,6 +158,7 @@ std::vector<NetInterfaceCounters> NetMonitor::ReadCounters() const {
     std::ostringstream oss;
     oss << ifs.rdbuf();
     return ParseProcNetDev(oss.str());
+#endif
 }
 
 std::map<std::string, std::string> NetMonitor::ListInterfaceAddresses() {

@@ -58,6 +58,11 @@ private:
 
     CpuTickSnapshot prev_cpu_;
     DiskSnapshot prev_disk_;
+#ifdef __APPLE__
+    uint64_t prev_mac_disk_bytes_ = 0;
+    uint64_t prev_mac_disk_time_ns_ = 0;
+    bool has_prev_mac_disk_ = false;
+#endif
 };
 
 }  // namespace tm_linux

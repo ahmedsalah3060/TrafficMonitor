@@ -21,6 +21,8 @@ struct InterfaceDetails {
     uint64_t tx_bytes = 0;
     uint64_t rx_packets = 0;
     uint64_t tx_packets = 0;
+    uint64_t rx_errors = 0;
+    uint64_t tx_errors = 0;
 };
 
 // Reads details for a single interface from sys_net_root/<iface>/ (without getifaddrs).

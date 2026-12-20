@@ -1,5 +1,48 @@
 #include "platform/xfce_panel_helper.h"
 
+#ifdef __APPLE__
+
+namespace tm_linux {
+
+bool XfcePanelHelper::IsXfcePanelAvailable() {
+    return false;
+}
+
+int XfcePanelHelper::FindInstalledPluginId() {
+    return -1;
+}
+
+bool XfcePanelHelper::IsEmbedded() {
+    return false;
+}
+
+std::filesystem::path XfcePanelHelper::EnsureGenmonScript(
+    const std::filesystem::path& /*user_data_dir*/,
+    const std::string& /*exe_path*/) {
+    return {};
+}
+
+bool XfcePanelHelper::EmbedInPanel(const std::filesystem::path& /*script_path*/,
+                                   int /*update_period_ms*/,
+                                   bool /*single_row*/,
+                                   const std::string& /*font_desc*/) {
+    return false;
+}
+
+bool XfcePanelHelper::UpdatePanelSettings(int /*update_period_ms*/,
+                                          bool /*single_row*/,
+                                          const std::string& /*font_desc*/) {
+    return false;
+}
+
+bool XfcePanelHelper::RemoveFromPanel() {
+    return false;
+}
+
+}  // namespace tm_linux
+
+#else
+
 #include <QProcess>
 #include <QRegularExpression>
 #include <QStandardPaths>
@@ -355,3 +398,5 @@ bool XfcePanelHelper::RemoveFromPanel() {
 }
 
 }  // namespace tm_linux
+
+#endif  // __APPLE__

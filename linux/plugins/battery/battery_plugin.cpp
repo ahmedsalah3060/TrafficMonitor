@@ -1,12 +1,20 @@
 #include "tm_plugin_api.h"
 
+#include <string>
+
+#ifdef __APPLE__
+#include <CoreFoundation/CoreFoundation.h>
+#include <IOKit/ps/IOPSKeys.h>
+#include <IOKit/ps/IOPowerSources.h>
+#else
 #include <cctype>
 #include <filesystem>
 #include <fstream>
-#include <string>
+#endif
 
 namespace {
 
+#ifndef __APPLE__
 std::string ReadTrimmed(const std::filesystem::path& p) {
     std::ifstream ifs(p);
     if (!ifs.is_open()) {
@@ -19,6 +27,7 @@ std::string ReadTrimmed(const std::filesystem::path& p) {
     }
     return line;
 }
+#endif
 
 class BatteryItem : public tm_linux::IPluginItem {
 public:
@@ -29,6 +38,89 @@ public:
     const char* GetItemValueSampleText() const override { return "100% AC"; }
 
     void Refresh() {
+#ifdef __APPLE__
+        CFTypeRef power_info = IOPSCopyPowerSourcesInfo();
+        if (!power_info) {
+            value_ = "AC";
+            return;
+        }
+
+        CFArrayRef power_sources = IOPSCopyPowerSourcesList(power_info);
+        if (!power_sources) {
+            CFRelease(power_info);
+            value_ = "AC";
+            return;
+        }
+
+        std::string result = "AC";
+        const CFIndex count = CFArrayGetCount(power_sources);
+        for (CFIndex i = 0; i < count; ++i) {
+            CFTypeRef source = CFArrayGetValueAtIndex(power_sources, i);
+            CFDictionaryRef desc = IOPSGetPowerSourceDescription(power_info, source);
+            if (!desc) {
+                continue;
+            }
+
+            CFTypeRef type_ref = CFDictionaryGetValue(desc, CFSTR(kIOPSTypeKey));
+            if (!type_ref || CFGetTypeID(type_ref) != CFStringGetTypeID() ||
+                CFStringCompare(static_cast<CFStringRef>(type_ref),
+                                CFSTR(kIOPSInternalBatteryType), 0) != kCFCompareEqualTo) {
+                continue;
+            }
+
+            int current_cap = -1;
+            int max_cap = -1;
+            bool has_current = false;
+            bool has_max = false;
+            CFTypeRef cur_ref = CFDictionaryGetValue(desc, CFSTR(kIOPSCurrentCapacityKey));
+            CFTypeRef max_ref = CFDictionaryGetValue(desc, CFSTR(kIOPSMaxCapacityKey));
+            if (cur_ref && CFGetTypeID(cur_ref) == CFNumberGetTypeID()) {
+                has_current = CFNumberGetValue(static_cast<CFNumberRef>(cur_ref), kCFNumberIntType,
+                                               &current_cap);
+            }
+            if (max_ref && CFGetTypeID(max_ref) == CFNumberGetTypeID()) {
+                has_max =
+                    CFNumberGetValue(static_cast<CFNumberRef>(max_ref), kCFNumberIntType, &max_cap);
+            }
+
+            if (has_current && has_max && current_cap >= 0 && max_cap > 0) {
+                int pct = (current_cap * 100) / max_cap;
+                if (pct < 0) {
+                    pct = 0;
+                } else if (pct > 100) {
+                    pct = 100;
+                }
+
+                bool is_charging = false;
+                CFTypeRef charging_ref = CFDictionaryGetValue(desc, CFSTR(kIOPSIsChargingKey));
+                if (charging_ref && CFGetTypeID(charging_ref) == CFBooleanGetTypeID()) {
+                    is_charging = CFBooleanGetValue(static_cast<CFBooleanRef>(charging_ref));
+                }
+
+                bool on_battery = false;
+                CFTypeRef state_ref = CFDictionaryGetValue(desc, CFSTR(kIOPSPowerSourceStateKey));
+                if (state_ref && CFGetTypeID(state_ref) == CFStringGetTypeID()) {
+                    on_battery =
+                        (CFStringCompare(static_cast<CFStringRef>(state_ref),
+                                         CFSTR(kIOPSBatteryPowerValue), 0) == kCFCompareEqualTo);
+                }
+
+                std::string suffix;
+                if (is_charging) {
+                    suffix = "+";
+                } else if (on_battery) {
+                    suffix = "-";
+                }
+
+                result = std::to_string(pct) + "%" + suffix;
+                break;
+            }
+        }
+
+        CFRelease(power_sources);
+        CFRelease(power_info);
+        value_ = result;
+#else
         namespace fs = std::filesystem;
         std::error_code ec;
         const fs::path root("/sys/class/power_supply");
@@ -54,6 +146,7 @@ public:
             }
         }
         value_ = "AC";
+#endif
     }
 
 private:
