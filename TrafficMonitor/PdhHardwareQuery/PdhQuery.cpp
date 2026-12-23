@@ -9,7 +9,6 @@ CPdhQuery::CPdhQuery(LPCTSTR _fullCounterPath)
 
 CPdhQuery::~CPdhQuery()
 {
-    //关闭查询
     PdhCloseQuery(query);
 }
 
@@ -19,14 +18,11 @@ bool CPdhQuery::Initialize()
         return true;
 
     PDH_STATUS status;
-    //打开查询
     status = PdhOpenQuery(NULL, NULL, &query);
     if (status != ERROR_SUCCESS)
         return false;
 
-    //添加计数器
     status = PdhAddCounter(query, fullCounterPath.GetString(), NULL, &counter);
-    //先调用PdhAddCounter，如果失败使用PdhAddEnglishCounter再试一次
     if (status != ERROR_SUCCESS)
     {
         status = PdhAddEnglishCounter(query, fullCounterPath.GetString(), NULL, &counter);
@@ -38,7 +34,6 @@ bool CPdhQuery::Initialize()
         }
     }
 
-    //初始化计数器
     PdhCollectQueryData(query);
     isInitialized = true;
     return true;
@@ -49,7 +44,6 @@ bool CPdhQuery::QueryValue(double& value)
     if (!isInitialized)
         return false;
 
-    //更新数据
     PdhCollectQueryData(query);
     PDH_FMT_COUNTERVALUE pdhValue;
     DWORD dwValue;
@@ -68,7 +62,6 @@ bool CPdhQuery::QueryValues(std::vector<CounterValueItem>& values)
     if (!isInitialized)
         return false;
 
-    //更新数据
     PdhCollectQueryData(query);
     DWORD dwBufferSize = 0;         // Size of the pItems buffer
     DWORD dwItemCount = 0;          // Number of items in the pItems buffer

@@ -57,7 +57,7 @@ enum class GraphDisplayMode : int {
 struct AppConfig {
     // General
     std::string interface_name;
-    std::string skin_name = "0默认皮肤";
+    std::string skin_name = "0_default";
     std::string language_file = "auto";
     bool check_updates_on_startup = false;
     int monitoring_interval_ms = 1000;

@@ -6,33 +6,28 @@
 #include "TaskbarColorDlg.h"
 #include "ComboBox2.h"
 
-// CTaskBarSettingsDlg 对话框
 
 class CTaskBarSettingsDlg : public CTabDlg
 {
     DECLARE_DYNAMIC(CTaskBarSettingsDlg)
 
 public:
-    CTaskBarSettingsDlg(CWnd* pParent = NULL);   // 标准构造函数
+    CTaskBarSettingsDlg(CWnd* pParent = NULL);
     virtual ~CTaskBarSettingsDlg();
 
     bool IsStyleModified();
 
-    //如果开启了自动适应Windows10深色/浅色模式功能时，将当前配置保存到对应预设
     void SaveColorSettingToDefaultStyle();
 
-    //选项设置数据
     TaskBarSettingData m_data;
 
-	CWinVersionHelper m_win_version;        //当前Windows的版本
+	CWinVersionHelper m_win_version;
 
-    // 对话框数据
 #ifdef AFX_DESIGN_TIME
     enum { IDD = IDD_TASKBAR_SETTINGS_DIALOG };
 #endif
 
 protected:
-    //控件变量
     CColorStatic m_text_color_static;
     CColorStatic m_back_color_static;
     CColorStatic m_trans_color_static;
@@ -61,17 +56,17 @@ protected:
     void DrawStaticColor();
     void IniUnitCombo();
 
-    void ApplyDefaultStyle(int index);      //应用一个预设方案
+    void ApplyDefaultStyle(int index);
 
 public:
-    void ModifyDefaultStyle(int index);     //将当前颜色设置保存到一个预设方案
+    void ModifyDefaultStyle(int index);
 
 protected:
     void EnableControl();
     virtual void SetControlMouseWheelEnable(bool enable) override;
     virtual bool InitializeControls() override;
 
-    virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+    virtual void DoDataExchange(CDataExchange* pDX);
 
     DECLARE_MESSAGE_MAP()
 public:

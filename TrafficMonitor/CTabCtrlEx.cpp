@@ -1,5 +1,4 @@
-﻿// CTabCtrlEx.cpp: 实现文件
-//
+﻿//
 
 #include "stdafx.h"
 #include "CTabCtrlEx.h"
@@ -93,14 +92,12 @@ END_MESSAGE_MAP()
 
 
 
-// CTabCtrlEx 消息处理程序
 
 
 
 
 void CTabCtrlEx::OnTcnSelchange(NMHDR *pNMHDR, LRESULT *pResult)
 {
-	// TODO: 在此添加控件通知处理程序代码
 	int tab_selected = GetCurSel();
 	SetCurTab(tab_selected);
 
@@ -110,9 +107,7 @@ void CTabCtrlEx::OnTcnSelchange(NMHDR *pNMHDR, LRESULT *pResult)
 
 void CTabCtrlEx::PreSubclassWindow()
 {
-	// TODO: 在此添加专用代码和/或调用基类
 
-	//计算子窗口的位置
     CalSubWindowSize();
 
 	CTabCtrl::PreSubclassWindow();
@@ -123,6 +118,5 @@ void CTabCtrlEx::OnSize(UINT nType, int cx, int cy)
 {
     CTabCtrl::OnSize(nType, cx, cy);
 
-    // TODO: 在此处添加消息处理程序代码
     AdjustTabWindowSize();
 }

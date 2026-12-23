@@ -63,11 +63,6 @@ using get_member_class_t = typename resolve_member_function<T>::class_type;
 template <class T>
 using get_member_t = typename resolve_member_function<T>::member_type;
 
-/**
- * @brief CRTP 基类
- *
- * @tparam Device 是子类
- */
 template <class Device>
 class CTrackableDevice
 {
@@ -137,10 +132,6 @@ class CDeviceResourceBase;
 template <class Resource>
 class CResourceTracker
 {
-    /**
-     * @brief 将CDeviceResource<Device>变换为CDeviceResourceBase<Device>*
-     *
-     */
     using ResourcePointer =
         std::add_pointer_t<
             CDeviceResourceBase<

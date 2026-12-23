@@ -2,28 +2,25 @@
 #include "BaseDialog.h"
 #include "ListCtrlEx.h"
 
-// CPluginInfoDlg 对话框
 
 class CPluginInfoDlg : public CBaseDialog
 {
 	DECLARE_DYNAMIC(CPluginInfoDlg)
 
 public:
-	CPluginInfoDlg(int plugin_index, CWnd* pParent = nullptr);   // 标准构造函数
+	CPluginInfoDlg(int plugin_index, CWnd* pParent = nullptr);
 	virtual ~CPluginInfoDlg();
 
-// 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_NETWORK_INFO_DIALOG };
 #endif
 
 private:
-    int m_cur_index;        //初始显示的插件索引
+    int m_cur_index;
     CListCtrlEx m_info_list;
     CMenu m_menu;
     CString m_selected_string;
 
-    //列表中的列
     enum RowIndex
     {
         RI_FILE_NAME,
@@ -42,11 +39,10 @@ private:
     };
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual void DoDataExchange(CDataExchange* pDX);
     void ShowInfo();
-    static CString GetRowName(int row_index);   //获取行的名称
+    static CString GetRowName(int row_index);
 
-    // 通过 CBaseDialog 继承
     virtual CString GetDialogName() const override;
 
 	DECLARE_MESSAGE_MAP()

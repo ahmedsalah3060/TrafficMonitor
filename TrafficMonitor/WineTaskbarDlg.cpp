@@ -8,7 +8,6 @@ void CWineTaskbarDlg::InitTaskbarWnd()
 
 void CWineTaskbarDlg::AdjustTaskbarWndPos(bool force_adjust)
 {
-    //移动到桌面右下角
     int screen_width = GetSystemMetrics(SM_CXSCREEN);
     int screen_height = GetSystemMetrics(SM_CYSCREEN);
     CRect rect{ m_rect };

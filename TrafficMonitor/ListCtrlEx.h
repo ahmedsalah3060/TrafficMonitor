@@ -12,16 +12,16 @@ public:
 	CListCtrlEx();
 	~CListCtrlEx();
 
-    void Edit(int row, int col);			//编辑指定单元格
+    void Edit(int row, int col);
 
-    enum eEditColMethod       //要编辑的列的方式
+    enum eEditColMethod
     {
-        EC_NONE,        //无
-        EC_ALL,         //全部
-        EC_SPECIFIED    //指定的列
+        EC_NONE,
+        EC_ALL,
+        EC_SPECIFIED
     };
     void SetEditColMethod(eEditColMethod method);
-    void SetEditableCol(const std::initializer_list<int>& paras);   //设置允许编辑的列
+    void SetEditableCol(const std::initializer_list<int>& paras);
 
 private:
     CEdit m_item_edit;

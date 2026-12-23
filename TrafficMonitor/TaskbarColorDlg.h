@@ -4,19 +4,17 @@
 #include "ColorSettingListCtrl.h"
 #include "BaseDialog.h"
 
-// CTaskbarColorDlg 对话框
 
 class CTaskbarColorDlg : public CBaseDialog
 {
 	DECLARE_DYNAMIC(CTaskbarColorDlg)
 
 public:
-	CTaskbarColorDlg(const std::map<CommonDisplayItem, TaskbarItemColor>& colors, CWnd* pParent = NULL);   // 标准构造函数
+	CTaskbarColorDlg(const std::map<CommonDisplayItem, TaskbarItemColor>& colors, CWnd* pParent = NULL);
 	virtual ~CTaskbarColorDlg();
 
     const std::map<CommonDisplayItem, TaskbarItemColor>& GetColors() const { return m_colors; }
 
-	// 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_TASKBAR_COLOR_DIALOG };
 #endif
@@ -28,7 +26,7 @@ protected:
     virtual CString GetDialogName() const override;
 
 protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual void DoDataExchange(CDataExchange* pDX);
 
 	DECLARE_MESSAGE_MAP()
 public:

@@ -61,7 +61,7 @@ Track phase status, created files, verified command outputs, and open prerequisi
   - [linux/tests/test_core.cpp](file:///home/mr_hacker/Downloads/TrafficMonitor/linux/tests/test_core.cpp)
 - **Verification Gate Output:**
   - Command: `cmake -S linux -B linux/build-san -DCMAKE_BUILD_TYPE=Debug -DTM_ENABLE_HARDENING=OFF -DTM_ENABLE_SANITIZERS=ON && cmake --build linux/build-san -j$(nproc) && ctest --test-dir linux/build-san --output-on-failure`
-  - Result: Exit code `0`, zero compiler warnings (`-Wall -Wextra -Wpedantic`), `2/2` tests passed (`telemetry_unit_tests`, `core_unit_tests`) under ASan + UBSan; verified loading all bundled skins (`0默认皮肤`, `xml_test`, `皮肤01`, etc.) and `English.ini` with system `libtinyxml2-dev` (`11.0.0`).
+  - Result: Exit code `0`, zero compiler warnings (`-Wall -Wextra -Wpedantic`), `2/2` tests passed (`telemetry_unit_tests`, `core_unit_tests`) under ASan + UBSan; verified loading all bundled skins (`0_default`, `xml_test`, `skin01`, etc.) and `English.ini` with system `libtinyxml2-dev` (`11.0.0`).
 
 ## Phase 3 — Qt 6 Desktop UI & Autostart (`linux/src/ui/`)
 - **Status:** DONE

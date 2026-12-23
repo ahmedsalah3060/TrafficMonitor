@@ -1,5 +1,4 @@
-﻿// 这是主 DLL 文件。
-
+﻿
 #include "stdafx.h"
 
 #include "OpenHardwareMonitorImp.h"
@@ -9,7 +8,6 @@ namespace OpenHardwareMonitorApi
 {
     static std::wstring error_message;
 
-    //将CRL的String类型转换成C++的std::wstring类型
     static std::wstring ClrStringToStdWstring(System::String^ str)
     {
         if (str == nullptr)
@@ -179,12 +177,11 @@ namespace OpenHardwareMonitorApi
         }
         for (int i = 0; i < hardware->Sensors->Length; i++)
         {
-            //找到温度传感器
             if (hardware->Sensors[i]->SensorType == SensorType::Temperature)
             {
                 float cur_temperture = Convert::ToDouble(hardware->Sensors[i]->Value);
                 all_temperature.push_back(cur_temperture);
-                if (hardware->Sensors[i]->Name == temperature_name) //如果找到了名称为temperature_name的温度传感器，则将温度保存到core_temperature里
+                if (hardware->Sensors[i]->Name == temperature_name)
                     core_temperature = cur_temperture;
             }
         }
@@ -195,14 +192,12 @@ namespace OpenHardwareMonitorApi
         }
         if (!all_temperature.empty())
         {
-            //如果有多个温度传感器，则取平均值
             float sum{};
             for (auto i : all_temperature)
                 sum += i;
             temperature = sum / all_temperature.size();
             return true;
         }
-        //如果没有找到温度传感器，则在SubHardware中寻找
         for (int i = 0; i < hardware->SubHardware->Length; i++)
         {
             if (GetHardwareTemperature(hardware->SubHardware[i], temperature))
@@ -217,15 +212,12 @@ namespace OpenHardwareMonitorApi
         m_all_cpu_temperature.clear();
         for (int i = 0; i < hardware->Sensors->Length; i++)
         {
-            //找到温度传感器
             if (hardware->Sensors[i]->SensorType == SensorType::Temperature)
             {
                 String^ name = hardware->Sensors[i]->Name;
-                //保存每个CPU传感器的温度
                 m_all_cpu_temperature[ClrStringToStdWstring(name)] = Convert::ToDouble(hardware->Sensors[i]->Value);
             }
         }
-        //计算平均温度
         if (!m_all_cpu_temperature.empty())
         {
             float sum{};
@@ -241,7 +233,6 @@ namespace OpenHardwareMonitorApi
         float usage_max = 0;
         for (int i = 0; i < hardware->Sensors->Length; i++)
         {
-            //找到负载
             if (hardware->Sensors[i]->SensorType == SensorType::Load)
             {
                 float cur_gpu_usage = Convert::ToDouble(hardware->Sensors[i]->Value);
@@ -251,7 +242,6 @@ namespace OpenHardwareMonitorApi
                     return true;
                 }
 
-                //计算最大值
                 if (cur_gpu_usage > usage_max)
                     usage_max = cur_gpu_usage;
             }
@@ -264,7 +254,6 @@ namespace OpenHardwareMonitorApi
     {
         for (int i = 0; i < hardware->Sensors->Length; i++)
         {
-            //找到负载
             if (hardware->Sensors[i]->SensorType == SensorType::Load)
             {
                 if (hardware->Sensors[i]->Name == L"Total Activity")
@@ -314,16 +303,15 @@ namespace OpenHardwareMonitorApi
         else
         {
             std::wstring key_exist = iter->first;
-            size_t index = key_exist.rfind(L'#');   //查找字符串是否含有#号
+            size_t index = key_exist.rfind(L'#');
             if (index != std::wstring::npos)
             {
-                //取到#号后面的数字，将其加1
                 int num = _wtoi(key_exist.substr(index + 1).c_str());
                 num++;
                 key_exist = key_exist.substr(0, index + 1);
                 key_exist += std::to_wstring(num);
             }
-            else //没有#号则在末尾添加" #1"
+            else
             {
                 key_exist += L" #1";
             }
@@ -341,7 +329,6 @@ namespace OpenHardwareMonitorApi
             computer->Accept(MonitorGlobal::Instance()->updateVisitor);
             for (int i = 0; i < computer->Hardware->Count; i++)
             {
-                //查找硬件类型
                 switch (computer->Hardware[i]->HardwareType)
                 {
                 case HardwareType::Cpu:

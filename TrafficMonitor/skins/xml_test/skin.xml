@@ -1,17 +1,17 @@
-﻿<root>
+<root>
 	<skin>
 		<text_color>16768959,10022341,16777215,16777215,16777215,16770992,16770992,16770992,16770992</text_color>
 		<specify_each_item_color>1</specify_each_item_color>
 		<skin_author>zy</skin_author>
 		<font name="Microsoft YaHei" size="9" style="0"/>
 		<display_text>
-			<up>上传: </up>
-			<down>下载: </down>
+			<up>Up: </up>
+			<down>Down: </down>
 			<cpu>CPU: </cpu>
-			<memory>内存: </memory>
-			<gpu>显卡: </gpu>
-			<cpu_temperature>CPU温度: </cpu_temperature>
-			<gpu_temperature>显卡温度: </gpu_temperature>
+			<memory>Memory: </memory>
+			<gpu>GPU: </gpu>
+			<cpu_temperature>CPU Temp: </cpu_temperature>
+			<gpu_temperature>GPU Temp: </gpu_temperature>
 			<total_speed>↑↓: </total_speed>
 		</display_text>
 	</skin>

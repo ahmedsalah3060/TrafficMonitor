@@ -64,13 +64,11 @@ void CDrawCommon::DrawBitmap(CBitmap& bitmap, CPoint start_point, CSize size, St
 {
     CDC memDC;
 
-    //获取图像实际大小
     BITMAP bm;
     GetObject(bitmap, sizeof(BITMAP), &bm);
 
     memDC.CreateCompatibleDC(m_pDC);
     memDC.SelectObject(&bitmap);
-    // 以下两行避免图片失真
     m_pDC->SetStretchBltMode(HALFTONE);
     m_pDC->SetBrushOrg(0, 0);
 
@@ -110,22 +108,18 @@ void CDrawCommon::BitmapStretch(CImage* pImage, CImage* ResultImage, CSize size)
 {
     if (pImage->IsDIBSection())
     {
-        // 取得 pImage 的 DC
-        CDC* pImageDC1 = CDC::FromHandle(pImage->GetDC()); // Image 因為有自己的 DC, 所以必須使用 FromHandle 取得對應的 DC
+        CDC* pImageDC1 = CDC::FromHandle(pImage->GetDC());
 
         CBitmap* bitmap1 = pImageDC1->GetCurrentBitmap();
         BITMAP bmpInfo;
         bitmap1->GetBitmap(&bmpInfo);
 
-        // 建立新的 CImage
         ResultImage->Create(size.cx, size.cy, bmpInfo.bmBitsPixel);
         CDC* ResultImageDC = CDC::FromHandle(ResultImage->GetDC());
 
-        // 當 Destination 比較小的時候, 會根據 Destination DC 上的 Stretch Blt mode 決定是否要保留被刪除點的資訊
-        ResultImageDC->SetStretchBltMode(HALFTONE);        // 使用最高品質的方式
-        ::SetBrushOrgEx(ResultImageDC->m_hDC, 0, 0, NULL); // 調整 Brush 的起點
+        ResultImageDC->SetStretchBltMode(HALFTONE);
+        ::SetBrushOrgEx(ResultImageDC->m_hDC, 0, 0, NULL);
 
-        // 把 pImage 畫到 ResultImage 上面
         StretchBlt(*ResultImageDC, 0, 0, size.cx, size.cy, *pImageDC1, 0, 0, pImage->GetWidth(), pImage->GetHeight(), SRCCOPY);
         // pImage->Draw(*ResultImageDC,0,0,StretchWidth,StretchHeight,0,0,pImage->GetWidth(),pImage->GetHeight());
 
@@ -148,7 +142,6 @@ void CDrawCommon::DrawRectOutLine(CRect rect, COLORREF color, int width, bool do
 {
     if (radius > 0)
     {
-        //半径大于0时绘制圆角矩形，使用GDI+绘制
         m_gdi_plus_drawer.DrawRectOutLine(rect, color, width, dot_line, alpha, radius);
     }
     else
@@ -174,32 +167,27 @@ void CDrawCommon::GetRegionFromImage(CRgn& rgn, CBitmap& cBitmap, int threshold)
     CBitmap* pOldMemBmp = NULL;
     pOldMemBmp = memDC.SelectObject(&cBitmap);
 
-    //创建总的窗体区域，初始region为0
     rgn.CreateRectRgn(0, 0, 0, 0);
 
     BITMAP bit;
-    cBitmap.GetBitmap(&bit); //取得位图参数，这里要用到位图的长和宽
+    cBitmap.GetBitmap(&bit);
     int y;
     for (y = 0; y < bit.bmHeight; y++)
     {
-        CRgn rgnTemp; //保存临时region
+        CRgn rgnTemp;
         int iX = 0;
         do
         {
-            //跳过透明色找到下一个非透明色的点.
             while (iX < bit.bmWidth && GetColorBritness(memDC.GetPixel(iX, y)) <= threshold)
                 iX++;
-            int iLeftX = iX; //记住这个起始点
+            int iLeftX = iX;
 
-            //寻找下个透明色的点
             while (iX < bit.bmWidth && GetColorBritness(memDC.GetPixel(iX, y)) > threshold)
                 ++iX;
 
-            //创建一个包含起点与重点间高为1像素的临时“region”
             rgnTemp.CreateRectRgn(iLeftX, y, iX, y + 1);
             rgn.CombineRgn(&rgn, &rgnTemp, RGN_OR);
 
-            //删除临时"region",否则下次创建时和出错
             rgnTemp.DeleteObject();
         } while (iX < bit.bmWidth);
     }

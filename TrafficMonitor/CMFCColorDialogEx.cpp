@@ -1,5 +1,4 @@
-﻿// CMFCColorDialogEx.cpp: 实现文件
-//
+﻿//
 
 #include "stdafx.h"
 #include "CMFCColorDialogEx.h"
@@ -26,15 +25,12 @@ END_MESSAGE_MAP()
 
 
 
-// CMFCColorDialogEx 消息处理程序
 
 BOOL CMFCColorDialogEx::OnInitDialog()
 {
 	CMFCColorDialog::OnInitDialog();
 
-	// TODO:  在此添加额外的初始化
 
-	//初始化字体
 	CRect rect;
 	GetWindowRect(rect);
 	FontInfo font_info;
@@ -53,6 +49,5 @@ BOOL CMFCColorDialogEx::OnInitDialog()
 		CCommon::SetDialogFont(pPropSheet, &m_dlg_font);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 异常: OCX 属性页应返回 FALSE
 }
 

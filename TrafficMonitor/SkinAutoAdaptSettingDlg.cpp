@@ -1,5 +1,4 @@
-﻿// SkinAutoAdaptSettingDlg.cpp: 实现文件
-//
+﻿//
 
 #include "stdafx.h"
 #include "TrafficMonitor.h"
@@ -8,7 +7,6 @@
 #include "SkinManager.h"
 
 
-// CSkinAutoAdaptSettingDlg 对话框
 
 IMPLEMENT_DYNAMIC(CSkinAutoAdaptSettingDlg, CBaseDialog)
 
@@ -50,14 +48,12 @@ BEGIN_MESSAGE_MAP(CSkinAutoAdaptSettingDlg, CBaseDialog)
 END_MESSAGE_MAP()
 
 
-// CSkinAutoAdaptSettingDlg 消息处理程序
 
 
 BOOL CSkinAutoAdaptSettingDlg::OnInitDialog()
 {
     CBaseDialog::OnInitDialog();
 
-    //初始化下拉列表
     for (const auto& skin_name : CSkinManager::Instance().GetSkinNames())
     {
         m_dark_mode_skin_combo.AddString(skin_name.c_str());
@@ -70,7 +66,6 @@ BOOL CSkinAutoAdaptSettingDlg::OnInitDialog()
     m_light_mode_skin_combo.SetCurSel(light_mode_skin);
 
     return TRUE;  // return TRUE unless you set the focus to a control
-    // 异常: OCX 属性页应返回 FALSE
 }
 
 

@@ -9,21 +9,9 @@ namespace D3DQuadrangle
 
     const CShader& GetVsShader();
 
-    /**
-     * @brief 由三角形012和三角形132组成的四边形，顶点序号见VERTEX_INDEX_LIST
-     *
-     * @tparam Vertex 顶点类型
-     */
     template <class Vertex>
     struct QuadrangleVertexs
     {
-        /**
-         * @brief 由三角形012和三角形123组成的四边形，下面是顶点排列顺序： \n
-         * 1·--------------·2 \n
-         *  |              |  \n
-         *  |              |  \n
-         * 0·--------------·3
-         */
         std::array<Vertex, 4> vertexs{};
 
         Vertex& GetLeftTopVertex() noexcept
@@ -63,19 +51,6 @@ struct Image2DVertex
     float texture0[2];
 };
 
-/**
- * @brief 默认vertex shader的输入输出定义 \n
- struct VsInput{                          \n
-   float4 position : POSITION;            \n
-   float2 texcoord : TEXCOORD;            \n
-};                                        \n
-                                          \n
-struct VsOutput{                          \n
-   float4 position : SV_POSITION;         \n
-   float2 texcoord : TEXCOORD;            \n
-};
- *
- */
 class CImage2DEffect
 {
 private:
@@ -84,7 +59,6 @@ private:
     Microsoft::WRL::ComPtr<ID3DBlob> m_p_ps_byte_code{};
     Microsoft::WRL::ComPtr<ID3D10Texture2D> m_p_input{};
     Microsoft::WRL::ComPtr<ID3D10Texture2D> m_p_output{};
-    //内部使用
     Microsoft::WRL::ComPtr<ID3D10InputLayout> m_p_input_layout{};
     Microsoft::WRL::ComPtr<ID3D10Buffer> m_p_vertex_buffer{};
     Microsoft::WRL::ComPtr<ID3D10Buffer> m_p_index_buffer{};

@@ -6,7 +6,6 @@
 #include "AppHistoryTrafficFile.h"
 #include "BaseDialog.h"
 
-// CHistoryTrafficDlg 对话框
 
 class CHistoryTrafficDlg : public CBaseDialog
 {
@@ -15,10 +14,9 @@ class CHistoryTrafficDlg : public CBaseDialog
 public:
     CHistoryTrafficDlg(deque<HistoryTraffic>& history_traffics,
                        CAppHistoryTrafficFile* app_history = nullptr,
-                       CWnd* pParent = NULL);   // 标准构造函数
+                       CWnd* pParent = NULL);
     virtual ~CHistoryTrafficDlg();
 
-    // 对话框数据
 #ifdef AFX_DESIGN_TIME
     enum { IDD = IDD_HISTORY_TRAFFIC_DIALOG };
 #endif
@@ -34,7 +32,7 @@ protected:
     int m_tab_selected;
 
 protected:
-    virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+    virtual void DoDataExchange(CDataExchange* pDX);
     void SetTabWndSize();
     virtual CString GetDialogName() const override;
 

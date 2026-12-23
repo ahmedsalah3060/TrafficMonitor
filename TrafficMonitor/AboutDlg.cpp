@@ -71,10 +71,9 @@ BOOL CAboutDlg::OnInitDialog()
 {
     CBaseDialog::OnInitDialog();
 
-    // TODO:  在此添加额外的初始化
     SetRememberDlgSize(false);
 
-    m_mail.SetURL(_T("mailto:zhongyang219@hotmail.com"));   //设置超链接
+    m_mail.SetURL(_T("mailto:zhongyang219@hotmail.com"));
     //m_check_update.SetURL(_T("http://pan.baidu.com/s/1c1LkPQ4"));
     m_github.SetURL(_T("https://github.com/zhongyang219/TrafficMonitor"));
     m_gitee.SetURL(_T("https://gitee.com/zhongyang219/TrafficMonitor"));
@@ -95,7 +94,6 @@ BOOL CAboutDlg::OnInitDialog()
     m_gitee.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_license.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
-    //设置版本信息
     CString version_info;
     GetDlgItemText(IDC_STATIC_VERSION, version_info);
     CString str_lite;
@@ -120,7 +118,6 @@ BOOL CAboutDlg::OnInitDialog()
 
     SetDlgItemText(IDC_STATIC_VERSION, version_info);
 
-    //设置最后编译日期
     CString temp_str;
     GetDlgItemText(IDC_STATIC_COPYRIGHT, temp_str);
     CString str_compile_time = CCommon::GetLastCompileTime();
@@ -129,7 +126,6 @@ BOOL CAboutDlg::OnInitDialog()
 
     m_tool_tip.Create(this, TTS_ALWAYSTIP | TTS_NOPREFIX);
     m_tool_tip.AddTool(&m_mail, CCommon::LoadText(IDS_SEND_EMAIL_TO_ATHOUR, _T("\r\nmailto:zhongyang219@hotmail.com")));
-    //m_tool_tip.AddTool(&m_check_update, _T("到百度网盘链接查看是否有更新\r\nhttp://pan.baidu.com/s/1c1LkPQ4"));
     m_tool_tip.AddTool(&m_github, CCommon::LoadText(IDS_GOTO_GITHUB, _T("\r\nhttps://github.com/zhongyang219/TrafficMonitor")));
     m_tool_tip.AddTool(&m_gitee, CCommon::LoadText(IDS_GOTO_GITEE, _T("\r\nhttps://gitee.com/zhongyang219/TrafficMonitor")));
     m_tool_tip.AddTool(&m_openhardwaremonitor_link, m_openhardwaremonitor_link.GetURL());
@@ -137,21 +133,19 @@ BOOL CAboutDlg::OnInitDialog()
     m_tool_tip.AddTool(&m_musicplayer2_link, CCommon::LoadText(IDS_MUSICPLAYER2_DESCRIPTION) + _T("\r\n") + m_musicplayer2_link.GetURL());
     m_tool_tip.AddTool(&m_simplenotepad_link, CCommon::LoadText(IDS_SIMPLENOTEPAD_DESCRIPTION) + _T("\r\n") + m_simplenotepad_link.GetURL());
 
-    m_tool_tip.SetDelayTime(300);   //设置延迟
+    m_tool_tip.SetDelayTime(300);
     m_tool_tip.SetMaxTipWidth(800);
 
-    //设置翻译者信息
     const auto& language_info{ theApp.m_str_table.GetLanguageInfo() };
     wstring language_tag{ language_info.bcp_47 };
-    if (language_info.translator.empty())           //没有翻译者时不显示翻译者信息
+    if (language_info.translator.empty())
     {
         m_translator_static.ShowWindow(SW_HIDE);
     }
     m_translator_static.SetWindowTextW(theApp.m_str_table.LoadTextFormat(L"TXT_ABOUT_TRANSLATOR", { language_info.display_name, language_info.translator }).c_str());
     std::wstring translator_url{ language_info.translator_url };
-    if (!translator_url.empty())     //显示翻译者的信息
+    if (!translator_url.empty())
     {
-        //如果url中包含“@”但是前面没有“mailto:”，则在前面加上“mailto:”
         if (translator_url.find(L'@') != std::wstring::npos && (translator_url.size() < 7 || translator_url.substr(0, 7) != L"mailto:"))
             translator_url = L"mailto:" + translator_url;
         m_translator_static.SetURL(translator_url.c_str());
@@ -162,16 +156,13 @@ BOOL CAboutDlg::OnInitDialog()
     }
     m_translator_static.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
-    //加载图片
     m_about_pic.LoadBitmap(IDB_ABOUT_BACKGROUND_HD);
 
     return TRUE;  // return TRUE unless you set the focus to a control
-                  // 异常: OCX 属性页应返回 FALSE
 }
 
 BOOL CAboutDlg::PreTranslateMessage(MSG* pMsg)
 {
-    // TODO: 在此添加专用代码和/或调用基类
     if (pMsg->message == WM_MOUSEMOVE)
         m_tool_tip.RelayEvent(pMsg);
 
@@ -213,8 +204,6 @@ afx_msg LRESULT CAboutDlg::OnLinkClicked(WPARAM wParam, LPARAM lParam)
 void CAboutDlg::OnPaint()
 {
     CPaintDC dc(this); // device context for painting
-                       // TODO: 在此处添加消息处理程序代码
-                       // 不为绘图消息调用 CBaseDialog::OnPaint()
     CDrawCommon draw;
     draw.Create(&dc, this);
     CRect rc_pic = CalculatePicRect();
@@ -225,25 +214,21 @@ void CAboutDlg::OnPaint()
 
 BOOL CAboutDlg::OnEraseBkgnd(CDC* pDC)
 {
-    // TODO: 在此添加消息处理程序代码和/或调用默认值
     CRect draw_rect;
     GetClientRect(draw_rect);
     pDC->FillSolidRect(draw_rect, GetSysColor(COLOR_WINDOW));
 
-    //绘制白色背景
-    int white_height;       //白色区域的高度
+    int white_height;
     CRect rc_copyright{};
     ::GetWindowRect(GetDlgItem(IDOK)->GetSafeHwnd(), rc_copyright);
     ScreenToClient(rc_copyright);
     white_height = rc_copyright.top - theApp.DPI(6);
 
-    //绘制“确定”按钮上方的分割线
     CRect rc_line{ draw_rect };
     rc_line.top = white_height;
     rc_line.bottom = white_height + theApp.DPI(1);
     pDC->FillSolidRect(rc_line, RGB(210, 210, 210));
 
-    //绘制灰色背景
     CRect rc_gray{ rc_line };
     rc_gray.top = rc_line.bottom;
     rc_gray.bottom = draw_rect.bottom;
@@ -258,8 +243,6 @@ HBRUSH CAboutDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 {
     HBRUSH hbr = CBaseDialog::OnCtlColor(pDC, pWnd, nCtlColor);
 
-    // TODO:  在此更改 DC 的任何特性
-    //去掉static控件的灰色灰色背景
     UINT ctrl_id = pWnd->GetDlgCtrlID();
     if (ctrl_id == IDC_STATIC_VERSION || ctrl_id == IDC_STATIC_COPYRIGHT || ctrl_id == IDC_STATIC)
     {
@@ -270,6 +253,5 @@ HBRUSH CAboutDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
         return hBackBrush;
     }
 
-    // TODO:  如果默认的不是所需画笔，则返回另一个画笔
     return hbr;
 }

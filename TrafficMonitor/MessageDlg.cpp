@@ -1,5 +1,4 @@
-﻿// HelpDlg.cpp : 实现文件
-//
+﻿//
 
 #include "stdafx.h"
 #include "TrafficMonitor.h"
@@ -7,7 +6,6 @@
 #include "DrawCommon.h"
 
 
-// CMessageDlg 对话框
 
 #define MESSAGE_DLG_ICON_SIZE (theApp.DPI(32))
 #define MESSAGE_DLG_ICON_VERTIAL_MARGIN (theApp.DPI(12))
@@ -87,18 +85,15 @@ BEGIN_MESSAGE_MAP(CMessageDlg, CBaseDialog)
 END_MESSAGE_MAP()
 
 
-// CMessageDlg 消息处理程序
 
 
 BOOL CMessageDlg::OnInitDialog()
 {
 	CBaseDialog::OnInitDialog();
 
-	// TODO:  在此添加额外的初始化
 
-	SetIcon(AfxGetApp()->LoadIcon(IDR_MAINFRAME), FALSE);		// 设置小图标
+	SetIcon(AfxGetApp()->LoadIcon(IDR_MAINFRAME), FALSE);
 
-	//获取初始时窗口的大小
 	CRect rect;
 	GetWindowRect(rect);
 	m_min_size.cx = rect.Width();
@@ -115,13 +110,10 @@ BOOL CMessageDlg::OnInitDialog()
 	//	pLinkCtrl->SetWindowText(_T("<a>") + m_link_text + _T("</a>"));
 	//}
 
-    //设置图标的位置
     if (m_icon != NULL)
     {
 		CRect rc_info = GetControlRect(&m_info_static);
-		//设置Static控件水平位置，为图标腾出空间
 		rc_info.left = rc_info.left + MESSAGE_DLG_ICON_SIZE + theApp.DPI(8);
-		//设置Static控件的垂直位置
 		rc_info.MoveToY(rc_info.top + MESSAGE_DLG_ICON_VERTIAL_MARGIN);
 		m_info_static.MoveWindow(rc_info);
 
@@ -132,7 +124,6 @@ BOOL CMessageDlg::OnInitDialog()
 		m_message_edit.MoveWindow(rc_edit);
     }
 
-	//没有图标，且消息标题为空时，隐藏Static控件
 	if (m_icon == NULL && m_info.IsEmpty())
 	{
 		CRect rc_info = GetControlRect(&m_info_static);
@@ -143,16 +134,13 @@ BOOL CMessageDlg::OnInitDialog()
 	}
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-				  // 异常: OCX 属性页应返回 FALSE
 }
 
 
 void CMessageDlg::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 {
-	// TODO: 在此添加消息处理程序代码和/或调用默认值
-	//限制窗口最小大小
-	lpMMI->ptMinTrackSize.x = m_min_size.cx;		//设置最小宽度
-	lpMMI->ptMinTrackSize.y = m_min_size.cy;		//设置最小高度
+	lpMMI->ptMinTrackSize.x = m_min_size.cx;
+	lpMMI->ptMinTrackSize.y = m_min_size.cy;
 
 	CBaseDialog::OnGetMinMaxInfo(lpMMI);
 }
@@ -160,9 +148,7 @@ void CMessageDlg::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 
 //void CMessageDlg::OnNMClickSyslink1(NMHDR *pNMHDR, LRESULT *pResult)
 //{
-//	// TODO: 在此添加控件通知处理程序代码
 //	if(!m_link_url.IsEmpty())
-//		ShellExecute(NULL, _T("open"), m_link_url, NULL, NULL, SW_SHOW);	//打开超链接
 //
 //	*pResult = 0;
 //}
@@ -171,8 +157,6 @@ void CMessageDlg::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 void CMessageDlg::OnPaint()
 {
     CPaintDC dc(this); // device context for painting
-                       // TODO: 在此处添加消息处理程序代码
-                       // 不为绘图消息调用 CBaseDialog::OnPaint()
 
     CDrawCommon draw;
     draw.Create(&dc, this);
@@ -193,7 +177,6 @@ void CMessageDlg::OnSize(UINT nType, int cx, int cy)
 	if (m_message_edit.GetSafeHwnd() != NULL)
 	{
 		CRect rc_edit = GetControlRect(&m_message_edit);
-		//设置Edit控件的垂直位置
 		CRect rc_ok = GetControlRect(IDOK);
 		if (!rc_ok.IsRectEmpty())
 		{

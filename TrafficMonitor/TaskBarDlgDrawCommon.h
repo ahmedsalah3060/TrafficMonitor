@@ -113,13 +113,6 @@ namespace DrawCommonHelper
         static void ResetErrorCount();
         static void HandleErrorCountIncrement();
         static void IncreaseErrorCountManually();
-        /**
-         * @brief 使用自定义处理函数在LogHResultException(m_ref_ex)语句后接受m_ref_ex进行处理
-         *
-         * @tparam Func 形如bool (CHResultException&)的可调用类型
-         * @param handler 自定义处理函数，接受CHResultException&，返回true代表不增加D2D渲染的错误计数，返回false代表含义则相反。
-         例如，在发现需要重新初始化设备后，请求重新初始化设备并返回true
-         */
         template <class Func>
         void operator()(Func handler)
         {
@@ -187,11 +180,6 @@ bool IsBitwiseEquality(T& lhs, T& rhs) noexcept
 #define TRAFFICMONITOR_ONE_IN_255_CEIL TRAFFICMONITOR_STR(TRAFFICMONITOR_ONE_IN_255_NUM_CEIL)
 #define TRAFFICMONITOR_ONE_IN_255_FLOOR TRAFFICMONITOR_STR(TRAFFICMONITOR_ONE_IN_255_NUM_FLOOR)
 
-/**
- * @brief 每次循环都会在最开始时调用Resize()。
- * 此类在调用Resize前是部分初始化状态，此时调用其中的成员会发生未定义行为
- *
- */
 class CTaskBarDlgDrawCommonWindowSupport
 {
 private:
@@ -264,12 +252,6 @@ public:
     void Resize(const D2D1_SIZE_U size);
     void ResizeGdiInteropPart();
     void SetFont(HFONT h_font);
-    /**
-     * @brief 从内存复制图片到显存中并作为D2D和GDI互操作时使用的临时缓存，并默认格式为BGRA
-     *
-     * @param p_data 内存图片的地址
-     * @param size 内存图片的大小
-     */
     void SetGdiInteropTexture(void* p_data, D2D1_SIZE_U size);
     auto GetTextFormat() noexcept
         -> Microsoft::WRL::ComPtr<IDWriteTextFormat>;
@@ -288,12 +270,6 @@ public:
     void RequestD3D10Device1Recreate();
 };
 
-/**
- * @brief 此类具有和CTaskBarDlgDrawCommonWindowSupport相似的逻辑，
- 必须先SetWorkingDevice，再进行Resize才可以视为完全初始化的状态。
- 在没有Resize前，都视为未初始化的状态，此时不应该调用其它成员函数。
- *
- */
 class CD2D1DeviceContextWindowSupport
 {
 public:
@@ -364,12 +340,6 @@ public:
         void OnDeviceRecreate(CDCompositionDeviceType p_new_composition_device) noexcept override;
         void OnDeviceRecreate(CD3D10Device1Type p_new_d3d10_device1) noexcept override;
         bool HandleDeviceRecreationIfNecessary();
-        /**
-         * @brief 执行此函数前，必须调用CD2D1DeviceContextHelper::Reset()释放持有交换链的ID2D1Bitmap1和ID2D1DeviceContext
-         *
-         * @param size 新的交换链大小
-         * @return Microsoft::WRL::ComPtr<IDXGISurface> 使用Resize后交换链创建的IDXGISurface
-         */
         auto Resize(const D2D1_SIZE_U size)
             -> Microsoft::WRL::ComPtr<IDXGISurface>;
         void Present();
@@ -466,16 +436,7 @@ public:
         -> CD3DHelper&;
     auto Resize(const D2D1_SIZE_U size)
         -> Microsoft::WRL::ComPtr<ID2D1DeviceContext>;
-    /**
-     * @brief 当m_render_type = DrawCommonHelper::RenderType::D2D1_WITH_DCOMPOSITION时才会执行
-     *
-     */
     void PresentWhenUseDComposition();
-    /**
-     * @brief 当m_render_type = DrawCommonHelper::RenderType::D2D1时才返回非空值
-     *
-     * @return Microsoft::WRL::ComPtr<IDXGISurface1>
-     */
     auto GetRenderTargetSurfaceWhenUseDefault()
         -> Microsoft::WRL::ComPtr<IDXGISurface1>;
     void RebindD2D1BitmapCache(std::weak_ptr<class CD2D1BitmapCache> wp_cache);
@@ -682,14 +643,11 @@ namespace TaskBarDlgUser32DrawTextHook
 #define TRAFFICMONITOR_CD2D1BITMAPCACHE_LOCK_GC_INTERVAL(sp_data) \
     std::lock_guard<std::mutex> gc_lock_guard(sp_data->m_gc_mutex)
 
-// ResourceBitmapCreator 主模板（只需声明）
 template <typename ResType>
 struct ResourceBitmapCreator;
 
-// 特化声明
 template <>
 struct ResourceBitmapCreator<HBITMAP> {
-    // 从HBITMAP创建ID2D1Bitmap对象
     static Microsoft::WRL::ComPtr<ID2D1Bitmap> Create(Microsoft::WRL::ComPtr<ID2D1RenderTarget> pRT, HBITMAP hbitmap)
     {
         Microsoft::WRL::ComPtr<IWICBitmap> p_wic_bitmap;
@@ -707,14 +665,12 @@ struct ResourceBitmapCreator<HBITMAP> {
 
 template <>
 struct ResourceBitmapCreator<HICON> {
-    // 从HICON创建ID2D1Bitmap对象
     static Microsoft::WRL::ComPtr<ID2D1Bitmap> Create(Microsoft::WRL::ComPtr<ID2D1RenderTarget> pRT, HICON hIcon)
     {
         Microsoft::WRL::ComPtr<IWICBitmap> p_wic_bitmap;
         ThrowIfFailed<CWICException>(
             CWICFactory::GetWIC()->CreateBitmapFromHICON(hIcon, &p_wic_bitmap),
             TRAFFICMONITOR_ERROR_STR("Call IWICImagingFactory::CreateBitmapFromHICON failed."));
-        // 格式转换
         Microsoft::WRL::ComPtr<IWICFormatConverter> pConverter;
         HRESULT hr = CWICFactory::GetWIC()->CreateFormatConverter(&pConverter);
         ThrowIfFailed<CD2D1Exception>(hr, TRAFFICMONITOR_ERROR_STR("Call ID2D1RenderTarget::CreateFormatConverter failed."));
@@ -757,14 +713,6 @@ private:
         std::mutex m_mutex{};
         std::unordered_map<ResType, Cache> m_cache_map;
         std::chrono::seconds m_cache_expire_interval{std::chrono::seconds(10)};
-        /**
-         * @brief 检查缓存是否过期 ！！此函数不加锁！！
-         *
-         * @param cache 输入的缓存
-         * @param now 输入的时间，默认为std::chrono::steady_clock::now()
-         * @return true 缓存已过期
-         * @return false 缓存未过期
-         */
         bool IsCacheExpire(const Cache& cache, std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now()) {
             return (now - cache.m_init_timestamp) > m_cache_expire_interval;
         }
@@ -806,7 +754,6 @@ public:
         m_gc_thread.detach();
     }
 
-    // 尚不支持复制或移动
     CD2D1ResCacheBase(const CD2D1ResCacheBase&) = delete;
     CD2D1ResCacheBase& operator=(const CD2D1ResCacheBase&) = delete;
 
@@ -816,7 +763,6 @@ public:
     }
 
     void AddResource(ResType res, CacheInitializer initializer = nullptr) {
-        //此函数在 GetCachedBitmap 中被调用，调用时已持有 m_sp_data->m_mutex 锁，因此此处不再重复加锁，避免死锁
         if (IsResourceExist(res))
         {
             return;
@@ -880,12 +826,10 @@ public:
             }
             catch (CWICException& ex)
             {
-                // 一般是HBITMAP失效导致的问题，直接忽略
                 (void)ex;
             }
             catch (CD2D1Exception& ex)
             {
-                // 只会保存最后一次异常
                 nullable_d2d1exception.Construct(std::move(ex));
             }
         }
@@ -906,13 +850,6 @@ public:
     }
 
 private:
-    /**
-     * @brief 检查BITMAP是否已经缓存 ！！此函数不加锁！！
-     *
-     * @param hbitmap 输入的HBITMAP
-     * @return true BITMAP已经被缓存
-     * @return false BITMAP尚未缓存
-     */
     bool IsResourceExist(ResType res) const {
         auto existing_it = m_sp_data->m_cache_map.find(res);
         return existing_it != m_sp_data->m_cache_map.end();
@@ -938,7 +875,7 @@ private:
 class CD2D1BitmapCache : public CD2D1ResCacheBase<HBITMAP> {
 public:
     using Base = CD2D1ResCacheBase<HBITMAP>;
-    using Base::Base;  // 继承构造函数
+    using Base::Base;
 
     Microsoft::WRL::ComPtr<ID2D1Bitmap> GetCachedBitmap(HBITMAP hbitmap) {
         return GetResource(hbitmap);
@@ -1001,20 +938,12 @@ public:
 
     void SetBackColor(COLORREF back_color, BYTE alpha = 255) override;
     void SetFont(CFont* pfont) override;
-    // 在指定的矩形区域内绘制文本
     void DrawWindowText(CRect rect, LPCTSTR lpszString, COLORREF color, Alignment align = Alignment::LEFT, bool draw_back_ground = false, bool multi_line = false, BYTE alpha = 255) override;
-    // 设置绘图剪辑区域
     void SetDrawRect(CRect rect) override;
-    // 用纯色填充矩形
     void FillRect(CRect rect, COLORREF color, BYTE alpha = 255) override;
-    // 绘制矩形边框。如果dot_line为true，则为虚线
     void DrawRectOutLine(CRect rect, COLORREF color, int width = 1, bool dot_line = false, BYTE alpha = 255, int radius = 0) override;
-    // 使用当前画笔画线
     void DrawLine(CPoint start_point, CPoint end_point, COLORREF color, BYTE alpha = 255) override;
     void SetTextColor(const COLORREF color, BYTE alpha = 255) override;
-    // 绘制一个位图
-    // （注意：当stretch_mode设置为StretchMode::FILL（填充）时，会设置绘图剪辑区域，如果之后需要绘制其他图形，
-    // 需要重新设置绘图剪辑区域，否则图片外的区域会无法绘制）
     void DrawBitmap(HBITMAP hbitmap, CPoint start_point, CSize size, StretchMode stretch_mode = StretchMode::STRETCH, BYTE alpha = 255) override;
     void DrawIcon(HICON hIcon, CPoint start_point, CSize size) override;
     virtual CDC* GetDC() override;
@@ -1055,11 +984,6 @@ public:
         -> D2D1_RECT_F;
 };
 
-/**
- * @brief 仅在RenderType = DrawCommonHelper::RenderType::D2D1时可用，
- 此时输入的IDXGISurface1是兼容GDI的
- *
- */
 class CTaskBarDlgDrawBuffer final : public IDrawBuffer
 {
 private:

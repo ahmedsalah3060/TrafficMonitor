@@ -5,28 +5,24 @@
 CFileDialogEx::CFileDialogEx(BOOL bOpenFileDialog, LPCWSTR lpszDefExt, LPCWSTR lpszFilter)
     : pFileDialog(nullptr), m_bOpenFileDialog(bOpenFileDialog)
 {
-    // 创建 IFileDialog 实例
     HRESULT hr = CoCreateInstance(CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&pFileDialog));
 
     if (pFileDialog)
     {
-        // 设置对话框选项
         DWORD dwOptions;
         pFileDialog->GetOptions(&dwOptions);
-        pFileDialog->SetOptions(dwOptions | FOS_FORCEFILESYSTEM);  // 仅文件系统项
+        pFileDialog->SetOptions(dwOptions | FOS_FORCEFILESYSTEM);
 
         if (bOpenFileDialog)
         {
-            pFileDialog->SetOptions(dwOptions | FOS_FILEMUSTEXIST); // 打开文件时文件必须存在
+            pFileDialog->SetOptions(dwOptions | FOS_FILEMUSTEXIST);
         }
 
-        // 设置默认扩展名
         if (lpszDefExt)
         {
             pFileDialog->SetDefaultExtension(lpszDefExt);
         }
 
-        // 解析并设置过滤器
         if (lpszFilter)
         {
             ParseFilter(lpszFilter);
@@ -52,12 +48,10 @@ int CFileDialogEx::DoModal(HWND hWndOwner)
 {
     if (!pFileDialog) return -1;
 
-    // 显示对话框
     HRESULT hr = pFileDialog->Show(hWndOwner);
     if (FAILED(hr))
         return -1;
 
-    // 获取选定的文件路径
     IShellItem* pItem = nullptr;
     hr = pFileDialog->GetResult(&pItem);
     if (SUCCEEDED(hr))
@@ -82,7 +76,6 @@ std::wstring CFileDialogEx::GetPathName() const
 
 std::wstring CFileDialogEx::GetFileName() const
 {
-    // 获取文件名
     size_t pos = m_filePath.find_last_of(L"\\");
     if (pos != std::wstring::npos) {
         return m_filePath.substr(pos + 1);
@@ -96,7 +89,6 @@ void CFileDialogEx::ParseFilter(LPCWSTR lpszFilter)
     m_filterDescriptions.clear();
     m_filterSpecsStrings.clear();
 
-    // 使用 | 分割过滤器字符串
     std::wstringstream filterStream(lpszFilter);
     std::wstring description, spec;
 
@@ -104,7 +96,6 @@ void CFileDialogEx::ParseFilter(LPCWSTR lpszFilter)
     {
         if (std::getline(filterStream, spec, L'|'))
         {
-            // 将描述和模式存储在 m_filterDescriptions 和 m_filterSpecsStrings 中
             m_filterDescriptions.push_back(description);
             m_filterSpecsStrings.push_back(spec);
         }

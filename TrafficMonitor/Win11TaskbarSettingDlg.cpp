@@ -1,5 +1,4 @@
-﻿// Win11TaskbarSettingDlg.cpp: 实现文件
-//
+﻿//
 
 #include "stdafx.h"
 #include "TrafficMonitor.h"
@@ -9,7 +8,6 @@
 #include "WindowsSettingHelper.h"
 
 
-// CWin11TaskbarSettingDlg 对话框
 
 IMPLEMENT_DYNAMIC(CWin11TaskbarSettingDlg, CBaseDialog)
 
@@ -69,7 +67,6 @@ BEGIN_MESSAGE_MAP(CWin11TaskbarSettingDlg, CBaseDialog)
 END_MESSAGE_MAP()
 
 
-// CWin11TaskbarSettingDlg 消息处理程序
 
 
 BOOL CWin11TaskbarSettingDlg::OnInitDialog()
@@ -90,7 +87,6 @@ BOOL CWin11TaskbarSettingDlg::OnInitDialog()
     //m_widgets_width_edit.EnableWindow(CWindowsSettingHelper::IsTaskbarWidgetsBtnShown());
 
     return TRUE;  // return TRUE unless you set the focus to a control
-    // 异常: OCX 属性页应返回 FALSE
 }
 
 

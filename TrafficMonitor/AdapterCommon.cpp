@@ -14,21 +14,18 @@ CAdapterCommon::~CAdapterCommon()
 void CAdapterCommon::GetAdapterInfo(vector<NetWorkConection>& adapters)
 {
 	adapters.clear();
-	PIP_ADAPTER_INFO pIpAdapterInfo = (PIP_ADAPTER_INFO)new BYTE[sizeof(IP_ADAPTER_INFO)];		//PIP_ADAPTER_INFO结构体指针存储本机网卡信息
-	unsigned long stSize = sizeof(IP_ADAPTER_INFO);		//得到结构体大小,用于GetAdaptersInfo参数
-	int nRel = GetAdaptersInfo(pIpAdapterInfo, &stSize);	//调用GetAdaptersInfo函数,填充pIpAdapterInfo指针变量;其中stSize参数既是一个输入量也是一个输出量
+	PIP_ADAPTER_INFO pIpAdapterInfo = (PIP_ADAPTER_INFO)new BYTE[sizeof(IP_ADAPTER_INFO)];
+	unsigned long stSize = sizeof(IP_ADAPTER_INFO);
+	int nRel = GetAdaptersInfo(pIpAdapterInfo, &stSize);
 
 	if (ERROR_BUFFER_OVERFLOW == nRel)
 	{
-		//如果函数返回的是ERROR_BUFFER_OVERFLOW
-		//则说明GetAdaptersInfo参数传递的内存空间不够,同时其传出stSize,表示需要的空间大小
-		//这也是说明为什么stSize既是一个输入量也是一个输出量
-		delete[] (BYTE*)pIpAdapterInfo;	//释放原来的内存空间
-		pIpAdapterInfo = (PIP_ADAPTER_INFO)new BYTE[stSize];	//重新申请内存空间用来存储所有网卡信息
-		nRel = GetAdaptersInfo(pIpAdapterInfo, &stSize);		//再次调用GetAdaptersInfo函数,填充pIpAdapterInfo指针变量
+		delete[] (BYTE*)pIpAdapterInfo;
+		pIpAdapterInfo = (PIP_ADAPTER_INFO)new BYTE[stSize];
+		nRel = GetAdaptersInfo(pIpAdapterInfo, &stSize);
 	}
 
-	PIP_ADAPTER_INFO pIpAdapterInfoHead = pIpAdapterInfo;	//保存pIpAdapterInfo链表中第一个元素的地址
+	PIP_ADAPTER_INFO pIpAdapterInfoHead = pIpAdapterInfo;
 	if (ERROR_SUCCESS == nRel)
 	{
 		while (pIpAdapterInfo)
@@ -43,7 +40,6 @@ void CAdapterCommon::GetAdapterInfo(vector<NetWorkConection>& adapters)
 			pIpAdapterInfo = pIpAdapterInfo->Next;
 		}
 	}
-	//释放内存空间
 	if (pIpAdapterInfoHead)
 	{
 		delete[] (BYTE*)pIpAdapterInfoHead;
@@ -76,14 +72,13 @@ void CAdapterCommon::RefreshIpAddress(vector<NetWorkConection>& adapters)
 
 void CAdapterCommon::GetIfTableInfo(vector<NetWorkConection>& adapters, MIB_IFTABLE* pIfTable)
 {
-	//依次在IfTable里查找每个连接
 	for (size_t i{}; i < adapters.size(); i++)
 	{
 		if (adapters[i].description.empty())
 			continue;
 		int index;
 		index = FindConnectionInIfTable(adapters[i].description, pIfTable);
-		if (index == -1)		//如果使用精确匹配的方式没有找到，则采用模糊匹配的方式再查找一次
+		if (index == -1)
 			index = FindConnectionInIfTableFuzzy(adapters[i].description, pIfTable);
 		//if (index != -1)
 		//{
@@ -98,7 +93,7 @@ void CAdapterCommon::GetIfTableInfo(vector<NetWorkConection>& adapters, MIB_IFTA
 void CAdapterCommon::GetAllIfTableInfo(vector<NetWorkConection>& adapters, MIB_IFTABLE * pIfTable)
 {
 	vector<NetWorkConection> adapters_tmp;
-	GetAdapterInfo(adapters_tmp);		//获取IP地址
+	GetAdapterInfo(adapters_tmp);
 	adapters.clear();
 	for (size_t i{}; i < pIfTable->dwNumEntries; i++)
 	{
@@ -138,7 +133,6 @@ int CAdapterCommon::FindConnectionInIfTableFuzzy(string connection, MIB_IFTABLE*
 	{
 		string descr = (const char*)pIfTable->table[i].bDescr;
 		size_t index;
-		//在较长的字符串里查找较短的字符串
 		if (descr.size() >= connection.size())
 			index = descr.find(connection);
 		else
@@ -146,7 +140,6 @@ int CAdapterCommon::FindConnectionInIfTableFuzzy(string connection, MIB_IFTABLE*
 		if (index != wstring::npos)
 			return i;
 	}
-	//如果还是没有找到，则使用字符串匹配算法查找
 	double max_degree{};
 	int best_index{};
 	for (size_t i{}; i < pIfTable->dwNumEntries; i++)

@@ -3,17 +3,15 @@
 #include "SpinEdit.h"
 #include "BaseDialog.h"
 
-// CWin11TaskbarSettingDlg 对话框
 
 class CWin11TaskbarSettingDlg : public CBaseDialog
 {
 	DECLARE_DYNAMIC(CWin11TaskbarSettingDlg)
 
 public:
-	CWin11TaskbarSettingDlg(TaskBarSettingData& data, CWnd* pParent = nullptr);   // 标准构造函数
+	CWin11TaskbarSettingDlg(TaskBarSettingData& data, CWnd* pParent = nullptr);
 	virtual ~CWin11TaskbarSettingDlg();
 
-// 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_WIN11_TASKBAR_SETTING_DLG };
 #endif
@@ -25,7 +23,7 @@ private:
     CSpinEdit m_widgets_width_edit;
 
 protected:
-    virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+    virtual void DoDataExchange(CDataExchange* pDX);
     virtual CString GetDialogName() const override;
     virtual bool InitializeControls() override;
 

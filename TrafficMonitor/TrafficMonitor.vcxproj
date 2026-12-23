@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug (lite)|ARM64EC">
@@ -765,7 +765,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Text Include="compile_time.txt" />
-    <Text Include="ReadMe.txt" />
     <Text Include="res\Acknowledgement.txt" />
     <Text Include="res\Acknowledgement_en.txt" />
   </ItemGroup>
@@ -1005,8 +1004,6 @@
     <None Include="..\LICENSE" />
     <None Include="..\LICENSE_CN" />
     <None Include="language\English.ini" />
-    <None Include="language\Simplified_Chinese.ini" />
-    <None Include="language\Traditional_Chinese.ini" />
     <None Include="res\TrafficMonitor.rc2" />
   </ItemGroup>
   <ItemGroup>

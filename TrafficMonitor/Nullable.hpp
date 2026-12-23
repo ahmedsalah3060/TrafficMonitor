@@ -28,12 +28,6 @@ public:
     };
 };
 
-// 皆不保证多线程操作安全
-/**
- * @brief CNullable<T>的默认删除器，注意重载operator()的参数为T*
- *
- * @tparam T 要删除的类型
- */
 template <class T>
 struct NullableDefaultDeleter
 {
@@ -42,12 +36,6 @@ struct NullableDefaultDeleter
         p_this->~T();
     }
 };
-/**
- * @brief 可空对象，允许对象在无默认构造函数的情况下仍然可以执行默认构造，代价是必须在使用对象之前执行Construct方法
- *
- * @tparam T 实际存储的对象
- * @tparam Deleter T的删除器
- */
 template <class T, class Deleter = NullableDefaultDeleter<T>>
 class CNullable
 {
@@ -207,12 +195,6 @@ auto MakeNullableObject(Deleter deleter)
     return {deleter};
 }
 
-/**
- * @brief 可延迟构造的对象，用于预先分配内存，在有使用该对象的请求时立即构造此对象，对象必须可默认构造
- *
- * @tparam T 要被应用这一特性的类型
- * @tparam Deleter T的删除器，默认为NullableDefaultDeleter<T>
- */
 template <class T, class Deleter = NullableDefaultDeleter<T>>
 class CLazyConstructable
 {

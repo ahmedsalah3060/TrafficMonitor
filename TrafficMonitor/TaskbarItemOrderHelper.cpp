@@ -103,7 +103,6 @@ bool CTaskbarItemOrderHelper::IsItemDisplayed(CommonDisplayItem item)
 
 void CTaskbarItemOrderHelper::NormalizeItemOrder()
 {
-    //检查是否有超出范围的序号
     int item_num = static_cast<int>(theApp.m_plugins.AllDisplayItemsWithPlugins().size());
     for (auto iter = m_item_order.begin(); iter != m_item_order.end();)
     {
@@ -112,7 +111,6 @@ void CTaskbarItemOrderHelper::NormalizeItemOrder()
         else
             ++iter;
     }
-    //删除不显示的序号
     if (m_displayed_only)
     {
         for (auto iter = m_item_order.begin(); iter != m_item_order.end();)
@@ -129,9 +127,7 @@ void CTaskbarItemOrderHelper::NormalizeItemOrder()
             ++iter;
         }
     }
-    //删除重复的序号
     CCommon::RemoveVectorDuplicateItem(m_item_order);
-    //检查是否有缺少的序号
     for (int i = 0; i < item_num; i++)
     {
         auto iter = std::find(m_item_order.begin(), m_item_order.end(), i);

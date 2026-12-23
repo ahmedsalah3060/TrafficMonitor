@@ -31,26 +31,26 @@ void TestRealSkins() {
     const std::filesystem::path skins_root =
         std::filesystem::path(TM_REPO_ROOT) / "TrafficMonitor" / "skins";
 
-    // 1. Default INI skin: 0默认皮肤
+    // 1. Default INI skin: 0_default
     {
         tm_linux::SkinData skin;
         std::string err;
-        const bool ok = tm_linux::LoadSkinFromDirectory(skins_root / "0默认皮肤", skin, &err);
-        Expect(ok, "Load 0默认皮肤 failed: " + err);
-        Expect(!skin.loaded_from_xml, "0默认皮肤 should load from skin.ini");
-        Expect(skin.author == "zy", "0默认皮肤 author should be zy");
+        const bool ok = tm_linux::LoadSkinFromDirectory(skins_root / "0_default", skin, &err);
+        Expect(ok, "Load 0_default failed: " + err);
+        Expect(!skin.loaded_from_xml, "0_default should load from skin.ini");
+        Expect(skin.author == "zy", "0_default author should be zy");
         Expect(skin.layout_l.width == 232 && skin.layout_l.height == 55,
-               "0默认皮肤 layout_l dimensions mismatch");
+               "0_default layout_l dimensions mismatch");
         Expect(skin.layout_s.width == 232 && skin.layout_s.height == 40,
-               "0默认皮肤 layout_s dimensions mismatch");
-        Expect(skin.layout_l.items.at(tm_linux::DisplayItem::Up).show, "0默认皮肤 up_l should show");
+               "0_default layout_s dimensions mismatch");
+        Expect(skin.layout_l.items.at(tm_linux::DisplayItem::Up).show, "0_default up_l should show");
         Expect(!skin.layout_s.items.at(tm_linux::DisplayItem::Cpu).show,
-               "0默认皮肤 cpu_s should be hidden");
-        Expect(std::filesystem::exists(skin.background_s_path), "0默认皮肤 background.png missing");
-        Expect(std::filesystem::exists(skin.background_l_path), "0默认皮肤 background_l.png missing");
+               "0_default cpu_s should be hidden");
+        Expect(std::filesystem::exists(skin.background_s_path), "0_default background.png missing");
+        Expect(std::filesystem::exists(skin.background_l_path), "0_default background_l.png missing");
         // text_color=16384 (0x00004000 => R=0, G=64, B=0)
         const auto c = skin.ColorForIndex(0);
-        Expect(c.r == 0 && c.g == 64 && c.b == 0, "0默认皮肤 COLORREF decode mismatch");
+        Expect(c.r == 0 && c.g == 64 && c.b == 0, "0_default COLORREF decode mismatch");
     }
 
     // 2. XML skin: xml_test
@@ -73,14 +73,14 @@ void TestRealSkins() {
         Expect(std::filesystem::exists(skin.background_s_path), "xml_test background.png missing");
     }
 
-    // 3. Another INI skin: 皮肤01
+    // 3. Another INI skin: skin01
     {
         tm_linux::SkinData skin;
         std::string err;
-        const bool ok = tm_linux::LoadSkinFromDirectory(skins_root / "皮肤01", skin, &err);
-        Expect(ok, "Load 皮肤01 failed: " + err);
-        Expect(std::filesystem::exists(skin.background_s_path), "皮肤01 background missing");
-        Expect(std::filesystem::exists(skin.background_l_path), "皮肤01 background_l missing");
+        const bool ok = tm_linux::LoadSkinFromDirectory(skins_root / "skin01", skin, &err);
+        Expect(ok, "Load skin01 failed: " + err);
+        Expect(std::filesystem::exists(skin.background_s_path), "skin01 background missing");
+        Expect(std::filesystem::exists(skin.background_l_path), "skin01 background_l missing");
     }
 
     // 4. Discover all skins and verify every discovered skin loads cleanly

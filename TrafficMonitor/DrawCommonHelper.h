@@ -1,7 +1,6 @@
 #pragma once
 #include "IDrawCommon.h"
 
-//用于双缓冲绘图的类
 class CDrawDoubleBuffer final : public IDrawBuffer
 {
 public:
@@ -44,11 +43,6 @@ namespace DrawCommonHelper
 {
     UINT ProccessTextFormat(CRect rect, CSize text_length, IDrawCommon::Alignment align, bool multi_line) noexcept;
 
-    //根据图片拉伸模式，计算绘制图片的实际位置
-    //image_size[int]：图片的原始大小
-    //start_point[int][out]：绘制区域的起始位置
-    //size[int][out]：绘制区域的大小
-    //stretch_mode[int]：拉伸模式
     void ImageDrawAreaConvert(CSize image_size, CPoint& start_point, CSize& size, IDrawCommon::StretchMode stretch_mode);
 
     struct Point
@@ -75,11 +69,8 @@ namespace DrawCommonHelper
         int m_y{};
     };
 
-    //获取一个位置中完全透明的点，并保存到points中
     void GetBitmapAlphaPixel(HBITMAP hBitmap, std::set<Point>& points);
 
-    //修正位图中文本部分的Alpha通道
-    //使用了UpdateLayeredWindow后，使用GDI绘制的文本也会变得透明，此函数会遍历bitmap中alpha值为0，但是不在alpha_points中的像素，将其修正为正确的alpha值
     void FixBitmapTextAlpha(HBITMAP hBitmap, BYTE alpha, std::set<Point> alpha_points);
 };
 

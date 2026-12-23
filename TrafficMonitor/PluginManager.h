@@ -6,30 +6,27 @@
 
 typedef ITMPlugin* (*pfTMPluginGetInstance)();
 
-//用于加载和管理插件
 class CPluginManager
 {
 public:
-    //插件的状态
     enum class PluginState
     {
-        PS_SUCCEED,             //载入成功
-        PS_MUDULE_LOAD_FAILED,  //dll加载失败
-        PS_FUNCTION_GET_FAILED, //插件函数获取失败
-        PS_VERSION_NOT_SUPPORT, //插件版本不被支持
-        PS_DISABLE              //已禁用
+        PS_SUCCEED,
+        PS_MUDULE_LOAD_FAILED,
+        PS_FUNCTION_GET_FAILED,
+        PS_VERSION_NOT_SUPPORT,
+        PS_DISABLE
     };
 
-    //插件信息
     struct PluginInfo
     {
-        wstring file_path;      //文件路径
+        wstring file_path;
         HMODULE plugin_module{};  //dll module
-        ITMPlugin* plugin{};      //插件对象
-        std::vector<IPluginItem*> plugin_items; //插件提供的所有显示项目
-        PluginState state{};    //插件的状态
-        DWORD error_code{};     //错误代码（GetLastError的返回值）
-        std::map<ITMPlugin::PluginInfoIndex, std::wstring> properties;    //插件属性
+        ITMPlugin* plugin{};
+        std::vector<IPluginItem*> plugin_items;
+        PluginState state{};
+        DWORD error_code{};
+        std::map<ITMPlugin::PluginInfoIndex, std::wstring> properties;
         std::wstring Property(ITMPlugin::PluginInfoIndex) const;
     };
 
@@ -45,12 +42,8 @@ public:
     ITMPlugin* GetPluginByItem(IPluginItem* pItem);
     int GetPluginIndex(ITMPlugin* plugin) const;
 
-    //遍历所有插件
-    //func: 参数为遍历到的ITMPlugin对象
     void EnumPlugin(std::function<void(ITMPlugin*)> func) const;
 
-    //遍历所有插件项目
-    //func: 参数为遍历到的IPluginItem对象
     void EnumPluginItem(std::function<void(IPluginItem*)> func) const;
 
     const std::set<CommonDisplayItem>& AllDisplayItemsWithPlugins();
@@ -64,6 +57,6 @@ private:
 private:
     std::vector<IPluginItem*> m_plugins;
     std::vector<PluginInfo> m_modules;
-    std::set<CommonDisplayItem> m_all_display_items_with_plugins;   //包含插件在内的所有任务栏显示项目
-    std::map<IPluginItem*, ITMPlugin*> m_plguin_item_map;          //用于根据插件项目查找对应插件的map
+    std::set<CommonDisplayItem> m_all_display_items_with_plugins;
+    std::map<IPluginItem*, ITMPlugin*> m_plguin_item_map;
 };

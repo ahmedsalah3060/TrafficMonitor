@@ -51,7 +51,7 @@ The existing codebase in [TrafficMonitor](file:///home/mr_hacker/Downloads/Traff
 - **Gate:** `cmake --build build && ctest --test-dir build --output-on-failure` passes 100%. **→ Update ledger & compact context.**
 
 ### Phase 2 — Core Config, Skin, Language, & History (`linux/src/core/`)
-- **Read Scope:** `docs/linux_spec.md` + 1 sample skin (`TrafficMonitor/skins/0默认皮肤/`) + `linux/src/telemetry/` headers.
+- **Read Scope:** `docs/linux_spec.md` + 1 sample skin (`TrafficMonitor/skins/0_default/`) + `linux/src/telemetry/` headers.
 - **Write Scope:**
   1. `paths.{h,cpp}` — XDG paths (`$XDG_CONFIG_HOME/trafficmonitor`, `$XDG_DATA_HOME/trafficmonitor`, `/usr/share/trafficmonitor`).
   2. `skin_loader.{h,cpp}` — parse `skin.xml` / `skin.ini` using system `libtinyxml2-dev` (avoids bundling vulnerable v8.0.0) + PNG/BMP assets.

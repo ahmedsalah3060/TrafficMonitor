@@ -4,7 +4,6 @@ class CWineTaskbarDlg :
     public CTaskBarDlg
 {
 private:
-    // Í¨¹ý CTaskBarDlg ¼Ì³Ð
     void InitTaskbarWnd() override;
     void AdjustTaskbarWndPos(bool force_adjust) override;
     void ResetTaskbarPos() override;

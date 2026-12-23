@@ -30,7 +30,6 @@ void CTaskbarDefaultStyle::LoadConfig()
         wstring key_name = buff;
 
         bool specify_each_item_color_default = false;
-        //为预设2和预设3设置默认的文本颜色
         if (i == 1)
         {
             const wchar_t* str_default_text_color = L"4574711,16777215,5107653,16777215,16632499,16777215,16494036,16777215,14601983,16777215,16760992,10221779,13425662,16777215,4574711,16777215,";
@@ -62,7 +61,7 @@ void CTaskbarDefaultStyle::SaveConfig() const
 		wchar_t buff[64];
 		swprintf_s(buff, L"default%d_", i + 1);
 		wstring key_name = buff;
-        if (IsTaskBarStyleDataValid(m_default_style[i]))           //保存前检查当前颜色预设是否有效
+        if (IsTaskBarStyleDataValid(m_default_style[i]))
         {
             ini.SaveTaskbarWndColors(L"taskbar_default_style", (key_name + L"text_color").c_str(), m_default_style[i].text_colors);
             ini.WriteInt(L"taskbar_default_style", (key_name + L"back_color").c_str(), m_default_style[i].back_color);
@@ -72,9 +71,8 @@ void CTaskbarDefaultStyle::SaveConfig() const
         }
         else
         {
-            //写入日志
             CString log_str;
-            log_str.Format(_T("在保存预设%d时检测到背景色和文字颜色都为黑色，该预设未被保存。"), i);
+            log_str.Format(_T("Detected black background and text color when saving preset %d; preset was not saved."), i);
             CCommon::WriteLog(log_str, theApp.m_log_path.c_str());
             return;
         }
@@ -137,5 +135,5 @@ bool CTaskbarDefaultStyle::IsTaskBarStyleDataValid(const TaskBarStyleData& data)
         if (item.second.label != data.back_color || item.second.value != data.back_color)
             return true;
     }
-    return false;     //如果文本颜色全部等于背景颜色，则该颜色预设无效
+    return false;
 }

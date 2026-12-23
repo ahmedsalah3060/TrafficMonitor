@@ -1,4 +1,3 @@
-//一个简易的XML解析的类
 #pragma once
 #include "Common.h"
 

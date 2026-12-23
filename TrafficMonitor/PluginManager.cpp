@@ -11,7 +11,7 @@
 #include "Common.h"
 #include "TrafficMonitor.h"
 
-#define PLUGIN_UNSUPPORT_VERSION 0      //不被支持的插件版本
+#define PLUGIN_UNSUPPORT_VERSION 0
 
 CPluginManager::CPluginManager()
 {
@@ -19,7 +19,6 @@ CPluginManager::CPluginManager()
 
 CPluginManager::~CPluginManager()
 {
-    //卸载插件
     for (const auto& m : m_modules)
         FreeLibrary(m.plugin_module);
 }
@@ -34,29 +33,23 @@ static wstring WcharArrayToWString(const wchar_t* str)
 
 void CPluginManager::LoadPlugins()
 {
-    //从plugins目录下加载插件
     wstring plugin_dir;
     plugin_dir = CCommon::GetModuleDir() + L"plugins";
     vector<wstring> plugin_files;
-    CCommon::GetFiles((plugin_dir + L"\\*.dll").c_str(), plugin_files);		//获取Plugins目录下所有的dll文件的文件名
+    CCommon::GetFiles((plugin_dir + L"\\*.dll").c_str(), plugin_files);
     for (const auto& file : plugin_files)
     {
-        //插件信息
         m_modules.push_back(PluginInfo());
         PluginInfo& plugin_info{ m_modules.back() };
-        //插件dll的路径
         plugin_info.file_path = plugin_dir + file;
-        //插件文件名
         std::wstring file_name{ file };
         if (!file_name.empty() && (file_name[0] == L'\\' || file_name[0] == L'/'))
             file_name = file_name.substr(1);
-        //如果插件被禁用，则不加载插件
         if (theApp.m_cfg_data.plugin_disabled.Contains(file_name))
         {
             plugin_info.state = PluginState::PS_DISABLE;
             continue;
         }
-        //载入dll
         plugin_info.plugin_module = LoadLibrary(plugin_info.file_path.c_str());
         if (plugin_info.plugin_module == NULL)
         {
@@ -64,9 +57,7 @@ void CPluginManager::LoadPlugins()
             plugin_info.error_code = GetLastError();
             continue;
         }
-        // hook插件导入的User32.dll下的DrawText系列函数
         ReplacePluginDrawTextFunction(plugin_info.plugin_module);
-        //获取函数的入口地址
         pfTMPluginGetInstance TMPluginGetInstance = (pfTMPluginGetInstance)::GetProcAddress(plugin_info.plugin_module, "TMPluginGetInstance");
         if (TMPluginGetInstance == NULL)
         {
@@ -74,11 +65,9 @@ void CPluginManager::LoadPlugins()
             plugin_info.error_code = GetLastError();
             continue;
         }
-        //创建插件对象
         plugin_info.plugin = TMPluginGetInstance();
         if (plugin_info.plugin == nullptr)
             continue;
-        //检查插件版本
         int version = plugin_info.plugin->GetAPIVersion();
         if (version <= PLUGIN_UNSUPPORT_VERSION)
         {
@@ -86,29 +75,25 @@ void CPluginManager::LoadPlugins()
             continue;
         }
 
-        //调用初始化函数
         if (version >= 7)
         {
             plugin_info.plugin->OnInitialize(&theApp);
         }
 
-        //向插件传递配置文件的路径
         std::wstring config_dir = theApp.m_config_dir;
         config_dir += L"plugins\\";
         if (version >= 2)
         {
-            CreateDirectory(config_dir.c_str(), NULL);       //如果plugins不存在，则创建它
+            CreateDirectory(config_dir.c_str(), NULL);
             plugin_info.plugin->OnExtenedInfo(ITMPlugin::EI_CONFIG_DIR, config_dir.c_str());
         }
 
-        //获取插件信息
         for (int i{}; i < ITMPlugin::TMI_MAX; i++)
         {
             ITMPlugin::PluginInfoIndex index{ static_cast<ITMPlugin::PluginInfoIndex>(i) };
             plugin_info.properties[index] = WcharArrayToWString(plugin_info.plugin->GetInfo(index));
         }
 
-        //获取插件显示项目
         int index = 0;
         while (true)
         {
@@ -121,10 +106,8 @@ void CPluginManager::LoadPlugins()
             index++;
         }
     }
-    // hook MFC导入的User32.dll下的DrawText系列函数
     ReplaceMfcDrawTextFunction();
 
-    //初始化所有任务栏显示项目
     for (const auto& display_item : AllDisplayItems)
     {
         m_all_display_items_with_plugins.insert(display_item);
@@ -223,7 +206,7 @@ int CPluginManager::GetItemWidth(IPluginItem* pItem, CDC* pDC)
     ITMPlugin* plugin = GetPluginByItem(pItem);
     if (plugin != nullptr && plugin->GetAPIVersion() >= 3)
     {
-        width = pItem->GetItemWidthEx(pDC->GetSafeHdc());       //优先使用GetItemWidthEx接口获取宽度
+        width = pItem->GetItemWidthEx(pDC->GetSafeHdc());
     }
     if (width == 0)
     {
@@ -253,13 +236,6 @@ auto inline GetCLocale() noexcept
     return restlt;
 };
 
-/**
- * @brief 将输入的dll名称转大写
- *
- * @param dll_name 输入的dll名称
- * @param expected_length 期望的dll名称长度，不匹配则无操作
- * @return std::string 大写的dll名称
- */
 std::string UpperDllName(const char* dll_name, std::size_t expected_length)
 {
     std::string result{};
@@ -296,13 +272,6 @@ public:
         friend DllName;
 
     public:
-        /**
-         * @brief Construct a new Function Name Impl object
-         *
-         * @param function_name 函数名称
-         * @param on_function_find_handler 当查找到函数时执行的方法，
-         类型为std::function<void(void** pp_found_function_address, void* p_args)>
-         */
         FunctionNameImpl(const std::string& function_name, Handler on_function_find_handler)
             : m_function_name{function_name}, m_on_function_find_handler{on_function_find_handler}, m_p_function{}
         {
@@ -425,7 +394,6 @@ void CPluginManager::ReplacePluginDrawTextFunction(HMODULE plgin_dll_module) noe
     auto p_current_import_desc = reinterpret_cast<PIMAGE_IMPORT_DESCRIPTOR>(
         p_plugin_dll_module + import_table_offset);
 
-    //不区分大小写，需要输入的dll中导入表里User32.dll的4个函数
     static const char user32_dll_name[] = "User32.dll";
     static const DllName dll_names{ARR_ARRLENGTH(user32_dll_name),
                                    {{"DrawTextA", User32DrawTextManager::A::GetReplaceOperation()},
@@ -442,7 +410,6 @@ void CPluginManager::ReplacePluginDrawTextFunction(HMODULE plgin_dll_module) noe
         auto* p_matched_dll_name = dll_map.MatchDllName(p_import_dll_name);
         if (p_matched_dll_name != nullptr)
         {
-            //搜索IAT表
             auto p_current_chunk = reinterpret_cast<PIMAGE_THUNK_DATA>(
                 p_plugin_dll_module + p_current_import_desc->FirstThunk);
 

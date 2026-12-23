@@ -39,7 +39,6 @@ CString CStaticEx::GetString() const
 
 LRESULT CStaticEx::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-	// TODO: 在此添加专用代码和/或调用基类
 	if (message == WM_SETTEXT)
 	{
 		CRect rect;
@@ -59,8 +58,6 @@ END_MESSAGE_MAP()
 void CStaticEx::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
-					   // TODO: 在此处添加消息处理程序代码
-					   // 不为绘图消息调用 CStatic::OnPaint()
 	dc.SetTextColor(m_text_color);
 	dc.SetBkMode(TRANSPARENT);
 	dc.SelectObject(this->GetFont());
@@ -69,10 +66,10 @@ void CStaticEx::OnPaint()
 	if (m_draw_background_color)
 		dc.FillSolidRect(rect, m_back_color);
 	else
-		DrawThemeParentBackground(m_hWnd, dc.GetSafeHdc(), &rect);	//重绘控件区域以解决文字重叠的问题
+		DrawThemeParentBackground(m_hWnd, dc.GetSafeHdc(), &rect);
 	CSize text_size = dc.GetTextExtent(m_text);
-	UINT format{ DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX };		//CDC::DrawText()函数的文本格式
-	if (text_size.cx > rect.Width())		//如果文本宽度超过了矩形区域的宽度，设置了居中时左对齐
+	UINT format{ DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX };
+	if (text_size.cx > rect.Width())
 	{
 		if (m_align == Alignment::RIGHT)
 			format |= DT_RIGHT;
@@ -91,7 +88,6 @@ void CStaticEx::OnPaint()
 
 void CStaticEx::PreSubclassWindow()
 {
-	// TODO: 在此添加专用代码和/或调用基类
 	GetWindowText(m_text);
 
 	CStatic::PreSubclassWindow();
