@@ -11,6 +11,7 @@
 #include <QAction>
 #include <QActionGroup>
 #include <QApplication>
+#include <QCursor>
 #include <QDate>
 #include <QDateTime>
 #ifndef __APPLE__
@@ -165,6 +166,11 @@ TrayController::TrayController(const AppPaths& paths,
         ExecuteDoubleClickAction(act);
     });
     use_xfce_native_panel_ = XfcePanelHelper::IsXfcePanelAvailable();
+    if (MacosMenubarHelper::IsSupported()) {
+        macos_menubar_.SetClickCallback([this](bool /*right_click*/) {
+            ShowContextMenu(QCursor::pos());
+        });
+    }
 
     connect(&update_checker_, &UpdateChecker::checkFinished, this,
             [this](bool success, const UpdateReleaseInfo& info, const QString& err) {
@@ -213,7 +219,6 @@ TrayController::~TrayController() {
 
 void TrayController::Start() {
     elapsed_.start();
-    OnTick();
     if (QSystemTrayIcon::isSystemTrayAvailable() && config_.show_notify_icon) {
         tray_icon_.show();
     }
@@ -223,6 +228,7 @@ void TrayController::Start() {
     }
     dbus_service_.RegisterOnSessionBus();
     SyncTaskbarIntegration();
+    OnTick();
     if (config_.check_updates_on_startup) {
         CheckForUpdates(false);
     }
@@ -230,6 +236,13 @@ void TrayController::Start() {
 }
 
 void TrayController::SyncTaskbarIntegration() {
+    if (MacosMenubarHelper::IsSupported()) {
+        // Native macOS menu bar status item (NSStatusItem)
+        taskbar_window_.hide();
+        macos_menubar_.SetVisible(config_.show_taskbar_window);
+        return;
+    }
+
     if (use_xfce_native_panel_) {
         // Native Kali / XFCE panel embedding via xfce4-genmon-plugin
         taskbar_window_.hide();
@@ -263,6 +276,114 @@ void TrayController::SyncTaskbarIntegration() {
     if (config_.show_taskbar_window) {
         fullscreen_detector_.AddIgnoredWindow(static_cast<uint64_t>(taskbar_window_.winId()));
     }
+}
+
+void TrayController::UpdateMacosMenubar(const MonitorSnapshot& snap) {
+    if (!macos_menubar_.IsVisible()) {
+        return;
+    }
+    std::vector<MacosMenubarItem> items;
+    const QString pct = config_.hide_percent ? QString() : QStringLiteral("%");
+    auto custom_lbl = [&](DisplayItem item, const QString& fallback) -> std::string {
+        auto it = config_.display_text.find(item);
+        if (it != config_.display_text.end() && !it->second.empty()) {
+            return it->second;
+        }
+        return fallback.toStdString();
+    };
+
+    for (const auto& raw_item : config_.visible_items) {
+        std::string item = raw_item;
+        if (config_.swap_up_down) {
+            if (item == "up") {
+                item = "down";
+            } else if (item == "down") {
+                item = "up";
+            }
+        }
+
+        MacosMenubarItem mi;
+        if (item == "up") {
+            mi.label = custom_lbl(DisplayItem::Up, QStringLiteral("↑"));
+            mi.value = FloatingWindow::FormatSpeed(
+                           snap.net.tx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+                           config_.hide_unit, config_.separate_value_unit_with_space)
+                           .toStdString();
+        } else if (item == "down") {
+            mi.label = custom_lbl(DisplayItem::Down, QStringLiteral("↓"));
+            mi.value = FloatingWindow::FormatSpeed(
+                           snap.net.rx_bytes_per_sec, config_.unit_mode, config_.short_unit,
+                           config_.hide_unit, config_.separate_value_unit_with_space)
+                           .toStdString();
+        } else if (item == "total_speed") {
+            mi.label = custom_lbl(DisplayItem::TotalSpeed, QStringLiteral("↑↓"));
+            const double tot = snap.net.tx_bytes_per_sec + snap.net.rx_bytes_per_sec;
+            mi.value = FloatingWindow::FormatSpeed(tot, config_.unit_mode, config_.short_unit,
+                                                   config_.hide_unit,
+                                                   config_.separate_value_unit_with_space)
+                           .toStdString();
+        } else if (item == "cpu") {
+            mi.label = custom_lbl(DisplayItem::Cpu, QStringLiteral("CPU"));
+            mi.value = (QString::number(snap.sys.cpu_usage_percent, 'f', 0) + pct).toStdString();
+        } else if (item == "memory") {
+            mi.label = custom_lbl(
+                DisplayItem::Memory,
+                QString::fromStdString(current_lang_.GetClean("IDS_MEMORY_DISP", "MEM")));
+            mi.value = FloatingWindow::FormatMemory(snap.sys.memory, config_.memory_display_mode,
+                                                    config_.hide_percent)
+                           .toStdString();
+        } else if (item == "gpu_usage") {
+            mi.label = custom_lbl(DisplayItem::GpuUsage, QStringLiteral("GPU"));
+            mi.value = snap.hw.gpu_usage_percent.has_value()
+                           ? (QString::number(*snap.hw.gpu_usage_percent, 'f', 0) + pct)
+                                 .toStdString()
+                           : "--";
+        } else if (item == "hdd_usage") {
+            mi.label = custom_lbl(DisplayItem::HddUsage, QStringLiteral("HDD"));
+            mi.value = (QString::number(snap.sys.disk_usage_percent, 'f', 0) + pct).toStdString();
+        } else if (item == "cpu_temperature") {
+            mi.label = custom_lbl(DisplayItem::CpuTemp, QStringLiteral("CPU"));
+            mi.value = snap.hw.cpu_temp_c.has_value()
+                           ? (QString::number(*snap.hw.cpu_temp_c, 'f', 0) + "°C").toStdString()
+                           : "--";
+        } else if (item == "gpu_temperature") {
+            mi.label = custom_lbl(DisplayItem::GpuTemp, QStringLiteral("GPU"));
+            mi.value = snap.hw.gpu_temp_c.has_value()
+                           ? (QString::number(*snap.hw.gpu_temp_c, 'f', 0) + "°C").toStdString()
+                           : "--";
+        } else if (item == "hdd_temperature") {
+            mi.label = custom_lbl(DisplayItem::HddTemp, QStringLiteral("HDD"));
+            mi.value = snap.hw.hdd_temp_c.has_value()
+                           ? (QString::number(*snap.hw.hdd_temp_c, 'f', 0) + "°C").toStdString()
+                           : "--";
+        } else if (item == "main_board_temperature") {
+            mi.label = custom_lbl(DisplayItem::MainBoardTemp, QStringLiteral("MBD"));
+            mi.value = snap.hw.mainboard_temp_c.has_value()
+                           ? (QString::number(*snap.hw.mainboard_temp_c, 'f', 0) + "°C")
+                                 .toStdString()
+                           : "--";
+        } else if (item == "cpu_freq") {
+            mi.label = custom_lbl(DisplayItem::CpuFreq, QStringLiteral("Freq"));
+            mi.value = (QString::number(snap.sys.cpu_freq_mhz / 1000.0, 'f', 2) + " GHz")
+                           .toStdString();
+        } else if (item == "today_traffic") {
+            mi.label = custom_lbl(DisplayItem::TodayTraffic, QStringLiteral("Today"));
+            mi.value = FloatingWindow::FormatTrafficKib(snap.today_total_kib).toStdString();
+        } else {
+            continue;
+        }
+        items.push_back(std::move(mi));
+    }
+
+    for (const auto& pi : snap.plugin_items) {
+        items.push_back(MacosMenubarItem{pi.label, pi.value});
+    }
+
+    const std::string tooltip =
+        config_.show_tool_tip
+            ? FloatingWindow::BuildMonitorTooltip(snap, config_, current_lang_).toStdString()
+            : std::string{};
+    macos_menubar_.UpdateDisplay(items, config_.taskbar_horizontal_arrange, tooltip);
 }
 
 void TrayController::SaveState() {
@@ -481,6 +602,9 @@ void TrayController::OnTick() {
 
     window_.UpdateSnapshot(snap);
     taskbar_window_.UpdateSnapshot(snap);
+    if (MacosMenubarHelper::IsSupported() && config_.show_taskbar_window) {
+        UpdateMacosMenubar(snap);
+    }
     if (process_dialog_ && process_dialog_->isVisible()) {
         process_dialog_->UpdateSnapshot(snap.process_net);
     }

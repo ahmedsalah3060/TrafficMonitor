@@ -3,8 +3,11 @@ if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin" AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
 endif()
 project(trafficmonitor VERSION 1.86.0 LANGUAGES CXX)
-if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
+if(APPLE)
+    enable_language(OBJCXX)
+    if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+        set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0" CACHE STRING "Minimum macOS deployment version")
+    endif()
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -156,6 +159,14 @@ if(TM_BUILD_UI)
         src/platform/xfce_panel_helper.cpp
         src/core/update_checker.cpp
     )
+    if(APPLE)
+        target_sources(tm_platform PRIVATE src/platform/macos_menubar_helper.mm)
+        set_source_files_properties(src/platform/macos_menubar_helper.mm PROPERTIES
+            COMPILE_FLAGS "-fobjc-arc"
+        )
+    else()
+        target_sources(tm_platform PRIVATE src/platform/macos_menubar_helper.cpp)
+    endif()
     target_include_directories(tm_platform PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
     if(APPLE)
         target_link_libraries(tm_platform PUBLIC

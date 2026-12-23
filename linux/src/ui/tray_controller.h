@@ -12,6 +12,7 @@
 #include "platform/dbus_service.h"
 #include "platform/fullscreen_detector.h"
 #include "platform/hotkey_manager.h"
+#include "platform/macos_menubar_helper.h"
 #include "telemetry/hwmon_monitor.h"
 #include "telemetry/net_monitor.h"
 #include "telemetry/process_net_monitor.h"
@@ -67,6 +68,7 @@ private slots:
 
 private:
     void SyncTaskbarIntegration();
+    void UpdateMacosMenubar(const MonitorSnapshot& snap);
     void ExecuteDoubleClickAction(DoubleClickAction action);
     void ApplyConfig(const AppConfig& new_config);
     void RefreshTrayIcon();
@@ -109,6 +111,7 @@ private:
     DbusTelemetryService dbus_service_;
     FullscreenDetector fullscreen_detector_;
     HotkeyManager hotkey_manager_;
+    MacosMenubarHelper macos_menubar_;
     bool hidden_by_fullscreen_ = false;
     bool use_xfce_native_panel_ = false;
     QSystemTrayIcon tray_icon_;
